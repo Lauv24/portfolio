@@ -109,8 +109,9 @@ export function Hero() {
             height={0.55}
             glow={0.7}
             brightness={0.9}
-            layers={2}
-            opacity={0.55}
+            layers={1}
+            opacity={0.6}
+            dpr={1}
             mouseInteraction
           />
         </Suspense>
@@ -120,7 +121,7 @@ export function Hero() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.95fr_1.1fr] lg:gap-12">
         <div>
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 backdrop-blur">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/30 px-3 py-1.5">
               <span className="relative flex size-2">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-lime opacity-60 motion-reduce:animate-none" />
                 <span className="relative inline-flex size-2 rounded-full bg-lime" />
@@ -197,7 +198,7 @@ export function Hero() {
                 href={RESUME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-[14px] border border-white/15 bg-white/[0.03] px-6 text-base backdrop-blur transition-colors hover:border-lime/50 hover:text-lime"
+                className="inline-flex h-12 items-center gap-2 rounded-[14px] border border-white/15 bg-black/30 px-6 text-base transition-colors hover:border-lime/50 hover:text-lime"
               >
                 <Download className="size-4" aria-hidden /> Resume
               </a>
@@ -229,7 +230,7 @@ export function Hero() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.6, ease, delay: i * 0.08 }}
-            className="group relative bg-background/85 p-5 backdrop-blur transition-colors hover:bg-panel sm:p-6"
+            className="group relative bg-background/95 p-5 transition-colors hover:bg-panel sm:p-6"
           >
             <div className="font-display text-[1.65rem] leading-tight font-semibold tracking-tight whitespace-nowrap sm:text-4xl">
               {s.prefix}

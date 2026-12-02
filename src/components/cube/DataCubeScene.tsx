@@ -1,7 +1,7 @@
-import { Edges, Environment, Lightformer, RoundedBox, Sparkles } from '@react-three/drei'
+import { Edges, Environment, Lightformer, PerformanceMonitor, RoundedBox, Sparkles } from '@react-three/drei'
 import { Canvas, useFrame } from '@react-three/fiber'
 import type { MotionValue } from 'motion/react'
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 
 import { BARS } from '@/components/hero/chaos-data'
@@ -123,27 +123,24 @@ function Glass({ progress, cheap }: { progress: MotionValue<number>; cheap: bool
     const p = smooth(Math.min(1, Math.max(0, (progress.get() - 0.35) / 0.5)))
     if (group.current) group.current.scale.setScalar(0.82 + p * 0.18)
     if (edges.current) edges.current.opacity = 0.15 + p * 0.75
-    if (mat.current) mat.current.opacity = cheap ? 0.06 + p * 0.1 : 1
+    if (mat.current) mat.current.opacity = 0.07 + p * (cheap ? 0.09 : 0.13)
   })
   return (
     <group ref={group}>
       <RoundedBox args={[3.7, 2.7, 2.95]} radius={0.16} smoothness={4}>
-        {cheap ? (
-          <meshPhysicalMaterial ref={mat} color="#d9ff8a" transparent opacity={0.1} roughness={0.2} />
-        ) : (
-          <meshPhysicalMaterial
-            ref={mat}
-            transmission={1}
-            thickness={0.35}
-            roughness={0.06}
-            ior={1.25}
-            color="#f4ffe6"
-            attenuationColor="#c6f432"
-            attenuationDistance={14}
-            clearcoat={1}
-            specularIntensity={1}
-          />
-        )}
+        {/* Plain transparent glass: transmission looked similar but rendered the scene twice per frame. */}
+        <meshPhysicalMaterial
+          ref={mat}
+          color="#e9ffc2"
+          transparent
+          opacity={0.12}
+          roughness={0.08}
+          metalness={0.1}
+          clearcoat={1}
+          clearcoatRoughness={0.1}
+          envMapIntensity={1.6}
+          depthWrite={false}
+        />
         <Edges threshold={20} scale={1.001}>
           <lineBasicMaterial ref={edges} color="#c6f432" transparent opacity={0.2} toneMapped={false} />
         </Edges>
@@ -194,10 +191,12 @@ export default function DataCubeScene({
   active: boolean
   cheap: boolean
 }) {
+  const maxDpr = cheap ? 1 : 1.35
+  const [dpr, setDpr] = useState(maxDpr)
   return (
     <Canvas
-      frameloop={active ? 'always' : 'never'}
-      dpr={cheap ? [1, 1.25] : [1, 1.75]}
+      frameloop={active ? 'always' : 'demand'}
+      dpr={dpr}
       camera={{ position: [0, 2.2, 11.5], fov: 34 }}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       aria-hidden
@@ -207,7 +206,8 @@ export default function DataCubeScene({
       <pointLight position={[-4, 2, -3]} intensity={18} color="#2dd4bf" distance={12} />
       <pointLight position={[0, -2, 3]} intensity={10} color="#c6f432" distance={8} />
       {/* studio lighting built from shapes: no HDR file to download */}
-      <Environment resolution={256}>
+      <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(maxDpr)} />
+      <Environment resolution={128} frames={1}>
         <Lightformer form="rect" intensity={3} position={[0, 5, -6]} scale={[10, 3, 1]} />
         <Lightformer form="rect" intensity={1.5} color="#c6f432" position={[-6, 1, 2]} rotation-y={Math.PI / 2} scale={[6, 2, 1]} />
         <Lightformer form="ring" intensity={2} color="#2dd4bf" position={[6, 2, 3]} scale={3} />
@@ -216,7 +216,7 @@ export default function DataCubeScene({
         <Blocks progress={progress} />
         <Glass progress={progress} cheap={cheap} />
       </Rig>
-      <Sparkles count={cheap ? 40 : 90} scale={[12, 7, 10]} size={2.2} speed={0.35} opacity={0.5} color="#c6f432" />
+      <Sparkles count={cheap ? 30 : 60} scale={[12, 7, 10]} size={2.2} speed={0.35} opacity={0.5} color="#c6f432" />
     </Canvas>
   )
 }

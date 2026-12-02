@@ -50,7 +50,7 @@ export function ChaosBoard({ className }: { className?: string }) {
     <div
       ref={ref}
       className={cn(
-        'relative overflow-hidden rounded-2xl border bg-panel/85 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)] backdrop-blur-sm',
+        'relative overflow-hidden rounded-2xl border bg-panel/95 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)]',
         className,
       )}
     >

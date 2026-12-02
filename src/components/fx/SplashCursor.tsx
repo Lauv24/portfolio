@@ -882,6 +882,8 @@ function SplashCursor({
       gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
+      // An idle full-screen layer still costs the compositor every frame; take it out of the page.
+      canvas.style.visibility = 'hidden';
     };
 
     const pointers = new Map<string, Pointer>();
@@ -966,6 +968,7 @@ function SplashCursor({
     const wake = () => {
       lastActivity = performance.now();
       if (raf || disposed || lost) return;
+      canvas.style.visibility = 'visible';
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };

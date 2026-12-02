@@ -35,12 +35,36 @@ function useIsSmall() {
   return small
 }
 
+/** True once the hero intro is over and the browser is idle, so the 3D scene's shader compile never lands on it. */
+function useAfterIntro(ms = 3800) {
+  const [ok, setOk] = useState(false)
+  useEffect(() => {
+    let idle = 0
+    const t = window.setTimeout(() => {
+      if ('requestIdleCallback' in window) idle = window.requestIdleCallback(() => setOk(true), { timeout: 1500 })
+      else setOk(true)
+    }, ms)
+    // someone already well down the page should not wait
+    const early = () => {
+      if (window.scrollY > 500) setOk(true)
+    }
+    window.addEventListener('scroll', early, { passive: true })
+    return () => {
+      window.clearTimeout(t)
+      if (idle) window.cancelIdleCallback(idle)
+      window.removeEventListener('scroll', early)
+    }
+  }, [ms])
+  return ok
+}
+
 /** Cinematic scroll moment: scattered data blocks fly into a glass cube and become a chart. */
 export function DataCube() {
   const reduce = useReducedMotion()
   const small = useIsSmall()
   const section = useRef<HTMLElement>(null)
-  const near = useInView(section, { margin: '600px 0px 600px 0px' })
+  const near = useInView(section, { margin: '800px 0px 800px 0px' })
+  const afterIntro = useAfterIntro()
   const visible = useInView(section, { margin: '100px 0px 100px 0px' })
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] })
   const scrolled = useTransform(scrollYProgress, [0.05, 0.85], [0, 1], { clamp: true })
@@ -64,7 +88,7 @@ export function DataCube() {
       <div className={cn('overflow-hidden', reduce ? 'relative min-h-[80vh]' : 'sticky top-0 h-dvh')}>
         {/* the 3D scene */}
         <div className="absolute inset-0 max-md:top-[42%] max-md:bottom-[6%] md:left-[30%]">
-          {near && (
+          {near && afterIntro && (
             <Suspense fallback={null}>
               <DataCubeScene progress={progress} active={visible} cheap={small} />
             </Suspense>

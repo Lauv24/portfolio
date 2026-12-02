@@ -42,7 +42,7 @@ export function Effects() {
         intensity={0.55}
         size={0.9}
         trail={0.8}
-        quality="medium"
+        quality="low"
         zIndex={30}
         style={{ mixBlendMode: 'screen' }}
         intro
