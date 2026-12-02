@@ -88,7 +88,7 @@ export function Finale() {
     <section id="contact" className="relative scroll-mt-20 overflow-hidden pt-24 sm:pt-32">
       <Marquee />
       <div className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 sm:pt-28">
-        <Kicker n="06">contact</Kicker>
+        <Kicker n="08">output: contact</Kicker>
         <motion.h2
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}

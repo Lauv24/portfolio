@@ -82,14 +82,49 @@ function Reveal({ children, delay = 0, className }: { children: ReactNode; delay
   )
 }
 
+const ROLES = [
+  ['Data Analyst', '#2dd4bf'],
+  ['Business Analyst', '#a78bfa'],
+  ['BI Developer', '#ffb454'],
+  ['AI Engineer', '#c6f432'],
+] as const
+
+/** All four roles, always visible; a highlight walks across them so the eye reads each one. */
+function RoleLine() {
+  const reduce = useReducedMotion()
+  const [on, setOn] = useState(0)
+  useEffect(() => {
+    if (reduce) return
+    const id = window.setInterval(() => setOn((x) => (x + 1) % ROLES.length), 1600)
+    return () => window.clearInterval(id)
+  }, [reduce])
+  return (
+    <ul className="mt-6 flex flex-wrap gap-2" aria-label="Roles">
+      {ROLES.map(([r, c], i) => (
+        <li
+          key={r}
+          className="relative rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors duration-500 sm:text-sm"
+          style={{
+            borderColor: on === i ? c : 'rgba(255,255,255,.12)',
+            color: on === i ? c : 'var(--muted-foreground)',
+            background: on === i ? c + '14' : 'transparent',
+          }}
+        >
+          {r}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 const STATS = [
-  { value: 144, prefix: 'INR ', suffix: 'M', label: 'in active purchase orders on live revenue dashboards, 30+ clients' },
-  { value: 2, prefix: '', suffix: 'M+', label: 'daily UPI, RuPay and IMPS payments analysed for fraud at NPCI' },
-  { value: 14, prefix: '', suffix: '+', label: 'usage dashboards specified from scratch; 9 built to production' },
-  { value: 15, prefix: '', suffix: ' min', label: 'refresh on a Billing Master merged from 3 production databases' },
+  { value: 2, prefix: '', suffix: 'M+', label: 'Data Analyst: UPI, RuPay and IMPS payments a day analysed for fraud at NPCI' },
+  { value: 15, prefix: '', suffix: '', label: 'Business Analyst: products I wrote the metric and event specs for' },
+  { value: 9, prefix: '', suffix: '', label: 'BI Developer: dashboards taken to production, tracking INR 144M in POs' },
+  { value: 4, prefix: '', suffix: '', label: 'AI Engineer: open-source AI tools, plus 2 document agents in production' },
 ]
 
-const WORDS = ['I', 'turn', '§messy', 'into', '§clear', 'and', 'systems', 'that', 'run', 'themselves.']
+const WORDS = ['I', 'take', 'data', 'from', '§messy', 'to', '§clear']
 
 export function Hero() {
   const reduce = useReducedMotion()
@@ -134,19 +169,19 @@ export function Hero() {
           </Reveal>
 
           <h1
-            className="mt-6 font-display text-[clamp(2.5rem,5.2vw,4.1rem)] leading-[1.02] font-semibold tracking-[-0.035em] [perspective:800px]"
-            aria-label="I turn messy operations into clear numbers and systems that run themselves."
+            className="mt-6 font-display text-[clamp(3rem,7vw,5.6rem)] leading-[1.02] font-semibold tracking-[-0.035em] [perspective:800px]"
+            aria-label="I take data from raw to running."
           >
             <span aria-hidden>
               {WORDS.map((w, i) => (
                 <span key={i}>
                   <Word i={i}>
                     {w === '§messy' ? (
-                      <MessyWord text="messy operations" />
+                      <MessyWord text="raw" />
                     ) : w === '§clear' ? (
                       <span className="relative inline-block">
                         <span className="bg-[linear-gradient(110deg,var(--lime)_35%,#f4ffd0_50%,var(--lime)_65%)] bg-[length:250%_100%] bg-clip-text text-transparent motion-safe:animate-[shine_5s_ease-in-out_3s_infinite]">
-                          clear numbers
+                          running.
                         </span>
                         <svg
                           viewBox="0 0 300 12"
@@ -174,11 +209,14 @@ export function Hero() {
             </span>
           </h1>
 
+          <Reveal delay={0.55}>
+            <RoleLine />
+          </Reveal>
+
           <Reveal delay={0.7}>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              AI-native analytics and BI engineer. I take unclear processes and numbers nobody trusts, and turn them
-              into dashboards, agents and products that run on their own. I test each one until I can tell you exactly
-              where it still fails.
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              One person across the whole pipeline. I analyse the data, define what to measure, build the dashboards,
+              and automate the rest with AI agents. I test each one until I can tell you exactly where it still fails.
             </p>
           </Reveal>
 
@@ -249,10 +287,10 @@ export function Hero() {
 
       <div className="mt-12 flex justify-center">
         <a
-          href="#what"
+          href="#pipeline"
           className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-mono text-xs text-muted-foreground transition-colors hover:text-lime"
         >
-          <ArrowDown className="size-4 motion-safe:animate-bounce" aria-hidden /> scroll: four verbs, five systems, four tools
+          <ArrowDown className="size-4 motion-safe:animate-bounce" aria-hidden /> follow the data through the pipeline
         </a>
       </div>
     </section>

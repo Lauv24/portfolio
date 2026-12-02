@@ -16,55 +16,6 @@ function useTick(on: boolean, ms: number) {
 
 const play = (on: boolean) => ({ animationPlayState: on ? 'running' : 'paused' }) as const
 
-/* ---------------- 01 Measure: an event stream feeding a chart ---------------- */
-
-const EVENTS = ['po_created', 'invoice_sent', 'ticket_closed', 'stage_changed', 'report_viewed', 'asset_scanned', 'payment_logged', 'visitor_in']
-
-export function MeasureViz() {
-  const [ref, live] = useLive<HTMLDivElement>()
-  const t = useTick(live, 1300)
-  const bars = Array.from({ length: 7 }, (_, i) => 0.25 + (((Math.sin(i * 1.7 + t * 0.9) + 1) / 2) * 0.7 + (i === 6 ? 0.05 : 0)))
-  const list = [...EVENTS, ...EVENTS]
-  return (
-    <div ref={ref} className="grid h-full grid-cols-[1fr_1.3fr] gap-3 font-mono text-[11px]">
-      <div className="relative overflow-hidden rounded-xl border border-white/10 bg-black/40 [mask-image:linear-gradient(transparent,#000_20%,#000_80%,transparent)]">
-        <ul className="animate-[stream_9s_linear_infinite] space-y-2 p-3" style={play(live)}>
-          {list.map((e, i) => (
-            <li key={i} className="flex items-center gap-2 text-muted-foreground">
-              <span className="size-1.5 rounded-full bg-lime" />
-              <span className="truncate">{e}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="flex flex-col rounded-xl border border-white/10 bg-black/40 p-3">
-        <div className="flex justify-between text-muted-foreground">
-          <span>weekly active · spec v3</span>
-          <span className="text-lime">live</span>
-        </div>
-        <div className="mt-3 flex flex-1 items-end gap-1.5">
-          {bars.map((h, i) => (
-            <motion.div
-              key={i}
-              className="flex-1 origin-bottom rounded-t-md bg-gradient-to-t from-lime/30 to-lime"
-              style={{ height: '100%' }}
-              animate={{ scaleY: h }}
-              transition={{ duration: 0.9, ease }}
-            />
-          ))}
-        </div>
-        <div className="mt-2 flex justify-between text-[10px] text-muted-foreground/70">
-          {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => (
-            <span key={i} className="flex-1 text-center">
-              {d}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
-
 /* ---------------- 02 Automate: documents through a scanner into rows ---------------- */
 
 const DOCS = [
@@ -254,6 +205,69 @@ export function DetectViz() {
           <span className="opacity-80">velocity · new device · odd hour</span>
         </div>
         <p className="text-[10px] text-muted-foreground/70">illustrative, not NPCI data</p>
+      </div>
+    </div>
+  )
+}
+
+/* ---------------- Spec: a vague ask becomes a spec a developer can build ---------------- */
+
+const SPEC: [string, string][] = [
+  ['metric', 'Weekly active sites'],
+  ['event', 'asset_scanned'],
+  ['logic', 'distinct site_id, last 7 days'],
+  ['chart', 'line, split by product'],
+  ['owner', 'dev → UAT → prod'],
+]
+
+export function SpecViz() {
+  const [ref, live] = useLive<HTMLDivElement>()
+  const t = useTick(live, 900)
+  const step = t % (SPEC.length + 4) // fill five rows, hold, restart
+  const filled = Math.min(step, SPEC.length)
+  const signed = step >= SPEC.length + 1
+  return (
+    <div ref={ref} className="grid h-full content-center items-center gap-3 font-mono text-[11px] sm:grid-cols-[0.8fr_1.4fr] sm:gap-4">
+      <motion.div
+        animate={{ rotate: signed ? -2 : -6, opacity: signed ? 0.45 : 1 }}
+        transition={{ duration: 0.6, ease }}
+        className="rounded-xl border border-white/15 bg-panel-2 p-2.5 text-muted-foreground sm:p-3"
+      >
+        <span className="text-[10px] tracking-wider text-[#a78bfa] uppercase">the ask</span>
+        <p className="mt-1 font-sans text-xs leading-snug text-foreground sm:mt-2 sm:text-sm">"Can we see how much people use the app?"</p>
+      </motion.div>
+      <div className="relative rounded-xl border border-white/10 bg-black/40 p-3">
+        <div className="flex justify-between text-muted-foreground">
+          <span>spec · usage v1</span>
+          <AnimatePresence>
+            {signed && (
+              <motion.span
+                initial={{ scale: 1.8, opacity: 0, rotate: -12 }}
+                animate={{ scale: 1, opacity: 1, rotate: -6 }}
+                exit={{ opacity: 0 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 18 }}
+                className="rounded border border-ok px-1 text-[10px] font-semibold text-ok"
+              >
+                SIGNED OFF
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </div>
+        <ul className="mt-2 grid gap-1 sm:gap-1.5">
+          {SPEC.map(([k, v], i) => (
+            <li key={k} className="grid grid-cols-[3.5rem_1fr] gap-2 border-b border-white/5 pb-1.5">
+              <span className="text-muted-foreground">{k}</span>
+              <motion.span
+                className="truncate text-[#a78bfa]"
+                animate={{ opacity: i < filled ? 1 : 0, x: i < filled ? 0 : -8 }}
+                transition={{ duration: 0.4, ease }}
+              >
+                {v}
+              </motion.span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2 text-[10px] text-muted-foreground/70">sample spec</p>
       </div>
     </div>
   )

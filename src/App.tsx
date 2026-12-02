@@ -5,12 +5,11 @@ import { Hero } from '@/components/hero/Hero'
 import { Backdrop } from '@/components/site/Backdrop'
 import { Nav } from '@/components/site/Nav'
 import { ResumeDialog } from '@/components/site/ResumeDialog'
-import { Capabilities } from '@/components/story/Capabilities'
 import { BigFooter, Finale } from '@/components/story/Finale'
 import { Journey } from '@/components/story/Journey'
-import { Lab } from '@/components/story/Lab'
+import { Pipeline } from '@/components/story/Pipeline'
 import { Rules } from '@/components/story/Rules'
-import { WorkReel } from '@/components/story/WorkReel'
+import { Toolbox } from '@/components/story/Toolbox'
 
 function App() {
   return (
@@ -26,9 +25,8 @@ function App() {
       <main id="main">
         <Hero />
         <DataCube />
-        <Capabilities />
-        <WorkReel />
-        <Lab />
+        <Pipeline />
+        <Toolbox />
         <Rules />
         <Journey />
         <Finale />

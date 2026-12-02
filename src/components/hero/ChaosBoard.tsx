@@ -9,7 +9,7 @@ import { BARS, CHIPS, ROWS, scatterFor, type Chip } from './chaos-data'
 type Phase = 'mess' | 'order'
 
 const KIND_ICON = [FileText, Mail, IndianRupee, CircleHelp] as const
-const COLS = ['ref', 'client', 'value ₹', 'status'] as const
+const COLS = ['source', 'field', 'value', 'result'] as const
 
 const spring = { type: 'spring', stiffness: 140, damping: 20, mass: 0.9 } as const
 
@@ -62,7 +62,7 @@ export function ChaosBoard({ className }: { className?: string }) {
             <i className="size-2.5 rounded-full bg-white/10" />
             <i className="size-2.5 rounded-full bg-white/10" />
           </span>
-          <span className="ml-1 text-foreground/80">billing_master</span>
+          <span className="ml-1 text-foreground/80">raw_to_running</span>
         </div>
         <div className="flex items-center gap-3">
           <span className="flex items-center gap-1.5">
@@ -72,7 +72,7 @@ export function ChaosBoard({ className }: { className?: string }) {
                 ordered ? 'bg-lime shadow-[0_0_10px_var(--lime)]' : 'bg-warn',
               )}
             />
-            {ordered ? 'validated' : 'inbox: 16 unread'}
+            {ordered ? 'validated' : 'raw: 4 sources'}
           </span>
           <span className="hidden rounded-full bg-white/5 px-2 py-0.5 sm:inline">sample data</span>
         </div>
@@ -93,7 +93,7 @@ export function ChaosBoard({ className }: { className?: string }) {
           </div>
 
           {/* the table the mess lands in */}
-          <div className="space-y-1.5" role="table" aria-label="Purchase orders written to the sheet (sample data)">
+          <div className="space-y-1.5" role="table" aria-label="Raw inputs turned into clean rows (sample data)">
             {ROWS.map((row, ri) => (
               <div
                 key={ri}
@@ -137,11 +137,11 @@ export function ChaosBoard({ className }: { className?: string }) {
             </svg>
             <div className="text-right font-mono text-[11px] leading-5 text-muted-foreground">
               <div>
-                <span className="tabular text-foreground">{ordered ? 3 : 0}</span> written
+                <span className="tabular text-foreground">{ordered ? 4 : 0}</span> sources cleaned
               </div>
               <div>
                 <span className={cn('tabular', ordered ? 'text-bad' : 'text-foreground')}>{ordered ? 1 : 0}</span>{' '}
-                duplicate blocked
+                fraud flag raised
               </div>
               <div>
                 <span className="tabular text-lime">0</span> typed by hand
@@ -159,7 +159,7 @@ export function ChaosBoard({ className }: { className?: string }) {
 
       <div className="flex items-center justify-between border-t px-4 py-2.5">
         <p className="font-mono text-[11px] text-muted-foreground">
-          {ordered ? 'messy inbox → clean rows, no copy and paste' : 'reading PDFs, scans and forwards…'}
+          {ordered ? 'csv, notes, sheets, scans → one clean table' : 'reading dumps, notes, sheets and scans…'}
         </p>
         <button
           type="button"

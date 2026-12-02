@@ -47,7 +47,7 @@ function Rule({ i, text, incident }: { i: number; text: string; incident: string
 export function Rules() {
   return (
     <section id="rules" className="relative mx-auto max-w-7xl scroll-mt-20 px-4 py-24 sm:px-6 sm:py-32">
-      <Kicker n="04">how I build</Kicker>
+      <Kicker n="06">how I build</Kicker>
       <p className="mt-5 max-w-xl text-muted-foreground">Five rules. Each one exists because something broke without it.</p>
       <ol className="mt-10 border-b border-white/10">
         {RULES.map(([t, inc], i) => (

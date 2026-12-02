@@ -48,7 +48,7 @@ export function Journey() {
 
   return (
     <section id="experience" className="relative mx-auto max-w-7xl scroll-mt-20 px-4 py-24 sm:px-6 sm:py-32">
-      <Kicker n="05" color="#ff6b6b">
+      <Kicker n="07" color="#ff6b6b">
         experience
       </Kicker>
       <SplitTitle text="Payments at national scale, then everything at a SaaS." className="mt-5 max-w-4xl text-4xl leading-[1.05] sm:text-6xl" />

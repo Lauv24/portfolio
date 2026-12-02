@@ -5,12 +5,12 @@ import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from '
 import { GithubIcon } from '@/components/site/BrandIcons'
 import { cn } from '@/lib/utils'
 
-import { ease, Kicker, SplitTitle } from './kit'
+import { ease } from './kit'
 
 type Line = [text: string, cls?: string]
 
 /** Prints its lines one by one the first time it scrolls into view. */
-function Terminal({ title, lines, speed = 110, className }: { title: string; lines: Line[]; speed?: number; className?: string }) {
+export function Terminal({ title, lines, speed = 110, className }: { title: string; lines: Line[]; speed?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const seen = useInView(ref, { once: true, amount: 0.4 })
   const reduce = useReducedMotion()
@@ -44,7 +44,7 @@ function Terminal({ title, lines, speed = 110, className }: { title: string; lin
 }
 
 /** Bento card with a soft light that follows the pointer (two CSS variables, no re-render). */
-function Card({ children, className, glow }: { children: ReactNode; className?: string; glow: string }) {
+export function Card({ children, className, glow }: { children: ReactNode; className?: string; glow: string }) {
   const move = (e: PointerEvent<HTMLElement>) => {
     const r = e.currentTarget.getBoundingClientRect()
     e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
@@ -70,7 +70,7 @@ function Card({ children, className, glow }: { children: ReactNode; className?: 
   )
 }
 
-function Head({ name, tag, color, line }: { name: string; tag: string; color: string; line: string }) {
+export function Head({ name, tag, color, line }: { name: string; tag: string; color: string; line: string }) {
   return (
     <div className="relative">
       <p className="font-mono text-[11px] tracking-[0.2em] uppercase" style={{ color }}>
@@ -82,7 +82,7 @@ function Head({ name, tag, color, line }: { name: string; tag: string; color: st
   )
 }
 
-function Stats({ items, color }: { items: [string, string][]; color: string }) {
+export function Stats({ items, color }: { items: [string, string][]; color: string }) {
   return (
     <dl className="relative mt-5 grid grid-cols-3 gap-3">
       {items.map(([v, l]) => (
@@ -100,7 +100,7 @@ function Stats({ items, color }: { items: [string, string][]; color: string }) {
   )
 }
 
-function Links({ repo, live, extra }: { repo: string; live?: string; extra?: [string, string] }) {
+export function Links({ repo, live, extra }: { repo: string; live?: string; extra?: [string, string] }) {
   const cls =
     'inline-flex min-h-10 items-center gap-2 rounded-full border border-white/15 px-4 text-sm transition-colors hover:border-lime hover:text-lime'
   return (
@@ -190,63 +190,53 @@ function Meters() {
   )
 }
 
-export function Lab() {
+export function AireviewCard({ className }: { className?: string }) {
   return (
-    <section id="lab" className="relative mx-auto max-w-7xl scroll-mt-20 px-4 py-24 sm:px-6 sm:py-32">
-      <Kicker n="03" color="#a78bfa">
-        the lab
-      </Kicker>
-      <SplitTitle text="Open source, measured, and live." className="mt-5 max-w-4xl text-4xl leading-[1.05] sm:text-6xl lg:text-7xl" />
-      <p className="mt-5 max-w-xl text-muted-foreground">
-        Four tools on my GitHub. Every number below comes from the project's own benchmark in its README, not from a slide.
-      </p>
-
-      <div className="mt-12 grid gap-4 lg:grid-cols-6">
-        <Card glow="#c6f432" className="lg:col-span-4">
-          <div className="grid gap-6 xl:grid-cols-[0.9fr_1.5fr]">
-            <div className="flex flex-col">
-              <Head name="aireview" tag="code review · v2.0.0" color="#c6f432" line="An AI reviewer for your diff, with team rules, --fix, a GitHub Action, and terminal, JSON, SARIF or HTML output. Zero dependencies." />
-              <Stats color="#c6f432" items={[['12/12', 'planted bugs caught'], ['5/5', 'cross-file bugs'], ['0', 'dependencies']]} />
-              <Links repo="https://github.com/Lauv24/aireview" extra={['Live PR review', 'https://github.com/Lauv24/aireview/pull/2']} />
-            </div>
-            <Terminal title="~/shop" lines={AIREVIEW} speed={120} className="self-start" />
-          </div>
-        </Card>
-
-        <Card glow="#2dd4bf" className="lg:col-span-2">
-          <Head name="Spend reconciliation" tag="reconciliation" color="#2dd4bf" line="Drop in a price book and a purchase log, any column names. It flags overcharges, odd sizes, duplicates and drift." />
-          <Meters />
-          <p className="relative mt-4 font-mono text-[11px] text-muted-foreground">
-            101,000 lines, 4,000 planted problems · 1,010,000 lines in 13 s · drift caught 24/24
-          </p>
-          <Links repo="https://github.com/Lauv24/SpreadSheet-Automation" live="https://spend-reconciliation.streamlit.app" />
-        </Card>
-
-        <Card glow="#a78bfa" className="lg:col-span-3">
-          <Head name="Mnemo" tag="memory for LLM apps" color="#a78bfa" line="Turns conversations into facts, updates them when you change your mind, and recalls them in a new chat. Ships an MCP server." />
-          <Terminal title="mnemo chat" lines={MNEMO} speed={160} className="relative mt-5" />
-          <Stats color="#a78bfa" items={[['22/23', 'scenarios pass'], ['11/22', 'naive baseline'], ['0.24→0.50', 'recall precision']]} />
-          <Links repo="https://github.com/Lauv24/mnemo" live="https://mnemo-memory.streamlit.app" />
-        </Card>
-
-        <Card glow="#ffb454" className="lg:col-span-3">
-          <Head name="Drone analyst" tag="vision + telemetry" color="#ffb454" line="An AI analyst for a docked security drone: fuses telemetry with video frames, logs what it sees and raises alerts." />
-          <Terminal title="patrol.log · simulated day" lines={DRONE} speed={420} className="relative mt-5" />
-          <Stats color="#ffb454" items={[['995', 'frames, one day'], ['~10k', 'frame benchmark'], ['42', 'tests']]} />
-          <p className="relative mt-3 font-mono text-[11px] text-muted-foreground">Gemini · CLIP / BLIP · YOLOv8n · offline fallbacks</p>
-          <Links repo="https://github.com/Lauv24/drone-security-analyst-agent" />
-        </Card>
+    <Card glow="#c6f432" className={className}>
+      <div className="grid gap-6 xl:grid-cols-[0.9fr_1.5fr]">
+        <div className="flex flex-col">
+          <Head name="aireview" tag="open source · code review · v2.0.0" color="#c6f432" line="An AI reviewer for your diff, with team rules, --fix, a GitHub Action, and terminal, JSON, SARIF or HTML output. Zero dependencies." />
+          <Stats color="#c6f432" items={[['12/12', 'planted bugs caught'], ['5/5', 'cross-file bugs'], ['0', 'dependencies']]} />
+          <Links repo="https://github.com/Lauv24/aireview" extra={['Live PR review', 'https://github.com/Lauv24/aireview/pull/2']} />
+        </div>
+        <Terminal title="~/shop" lines={AIREVIEW} speed={120} className="self-start" />
       </div>
+    </Card>
+  )
+}
 
-      <motion.p
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        className="mt-6 rounded-2xl border border-dashed border-white/15 px-5 py-4 text-center font-mono text-xs text-muted-foreground"
-      >
-        All four fall back through <span className="text-foreground">FreeLLMAPI</span> and <span className="text-foreground">OmniRoute</span> when a
-        model provider runs out, so the demos keep answering.
-      </motion.p>
-    </section>
+export function SpendCard({ className }: { className?: string }) {
+  return (
+    <Card glow="#2dd4bf" className={className}>
+      <Head name="Spend reconciliation" tag="open source · reconciliation" color="#2dd4bf" line="Drop in a price book and a purchase log, any column names. It maps the columns, checks the data in SQL, and flags overcharges, odd sizes, duplicates and drift." />
+      <Meters />
+      <p className="relative mt-4 font-mono text-[11px] text-muted-foreground">
+        101,000 lines, 4,000 planted problems · 1,010,000 lines in 13 s · drift caught 24/24
+      </p>
+      <Links repo="https://github.com/Lauv24/SpreadSheet-Automation" live="https://spend-reconciliation.streamlit.app" />
+    </Card>
+  )
+}
+
+export function MnemoCard({ className }: { className?: string }) {
+  return (
+    <Card glow="#a78bfa" className={className}>
+      <Head name="Mnemo" tag="open source · memory for LLM apps" color="#a78bfa" line="Turns conversations into facts, updates them when you change your mind, and recalls them in a new chat. Ships an MCP server." />
+      <Terminal title="mnemo chat" lines={MNEMO} speed={160} className="relative mt-5" />
+      <Stats color="#a78bfa" items={[['22/23', 'scenarios pass'], ['11/22', 'naive baseline'], ['0.24→0.50', 'recall precision']]} />
+      <Links repo="https://github.com/Lauv24/mnemo" live="https://mnemo-memory.streamlit.app" />
+    </Card>
+  )
+}
+
+export function DroneCard({ className }: { className?: string }) {
+  return (
+    <Card glow="#ffb454" className={className}>
+      <Head name="Drone analyst" tag="open source · vision + telemetry" color="#ffb454" line="An AI analyst for a docked security drone: fuses telemetry with video frames, logs what it sees and raises alerts." />
+      <Terminal title="patrol.log · simulated day" lines={DRONE} speed={420} className="relative mt-5" />
+      <Stats color="#ffb454" items={[['995', 'frames, one day'], ['~10k', 'frame benchmark'], ['42', 'tests']]} />
+      <p className="relative mt-3 font-mono text-[11px] text-muted-foreground">Gemini · CLIP / BLIP · YOLOv8n · offline fallbacks</p>
+      <Links repo="https://github.com/Lauv24/drone-security-analyst-agent" />
+    </Card>
   )
 }

@@ -1,6 +1,6 @@
-// Sample data only: the same made-up POs the finance-agent demo uses.
-// Each chip starts as the messy thing that arrives in an inbox and
-// lands as the clean value that gets written to the sheet.
+// Sample data only. One row per role: a raw payment dump (analyst), a vague
+// request (business analyst), a stray spreadsheet (BI) and a scanned PO (AI).
+// Each chip starts as the messy thing that arrives and lands as the clean value.
 
 export type Tone = 'plain' | 'ok' | 'bad'
 
@@ -25,39 +25,39 @@ const chip = (id: string, messy: string, clean: string, tone: Tone = 'plain'): C
 
 export const ROWS: Row[] = [
   {
-    type: 'PO',
+    type: 'TXN',
     cells: [
-      chip('r1-ref', 'PO_SAMPLE-0042.pdf', 'SAMPLE-0042'),
-      chip('r1-client', 'Fwd: Re: PO attached', 'Sample Traders'),
-      chip('r1-value', 'Rs.125000/-', '1,25,000'),
-      chip('r1-status', 'unread', 'row written', 'ok'),
+      chip('r1-src', 'upi_dump_0412.csv', 'UPI payment'),
+      chip('r1-what', 'MRCH_77??', 'Merchant 77'),
+      chip('r1-val', '9999.00 x6', '6 in 2 min'),
+      chip('r1-out', 'unscored', 'flag: velocity', 'bad'),
+    ],
+  },
+  {
+    type: 'SPEC',
+    cells: [
+      chip('r2-src', 'call_notes.docx', 'Event spec'),
+      chip('r2-what', '"track usage?"', 'asset_scanned'),
+      chip('r2-val', 'every click??', 'per site/day'),
+      chip('r2-out', 'vague ask', 'spec signed off', 'ok'),
+    ],
+  },
+  {
+    type: 'KPI',
+    cells: [
+      chip('r3-src', 'Sheet1 (3).xlsx', 'Revenue table'),
+      chip('r3-what', 'clnt grp: ?', 'Client group A'),
+      chip('r3-val', '1.25L', '1,25,000'),
+      chip('r3-out', 'no chart', 'on dashboard', 'ok'),
     ],
   },
   {
     type: 'PO',
     cells: [
-      chip('r2-ref', 'scan_0412.jpg', 'SAMPLE-0063'),
-      chip('r2-client', 'photo, 12° tilt', 'Arvind Fabricators'),
-      chip('r2-value', '86.5k??', '86,500'),
-      chip('r2-status', 'no text layer', 'read by OCR', 'ok'),
-    ],
-  },
-  {
-    type: 'PO',
-    cells: [
-      chip('r3-ref', 'doc_final_v3.pdf', 'SAMPLE-0077'),
-      chip('r3-client', '"Hi, attached"', 'Kiran Steel Works'),
-      chip('r3-value', '2,40,000.00 INR', '2,40,000'),
-      chip('r3-status', 'no PO wording', 'found by content', 'ok'),
-    ],
-  },
-  {
-    type: 'PO',
-    cells: [
-      chip('r4-ref', 'PO_SAMPLE-0042 (again)', 'SAMPLE-0042'),
-      chip('r4-client', 'RE: RE: resent', 'Sample Traders'),
-      chip('r4-value', '1.25L', '1,25,000'),
-      chip('r4-status', '???', 'duplicate: blocked', 'bad'),
+      chip('r4-src', 'scan_0412.jpg', 'SAMPLE-0063'),
+      chip('r4-what', '"Hi, attached"', 'Kiran Steel Works'),
+      chip('r4-val', '86.5k??', '86,500'),
+      chip('r4-out', 'no text layer', 'read by OCR + LLM', 'ok'),
     ],
   },
 ]
@@ -96,5 +96,5 @@ export function scatterFor(id: string, round: number): Scatter {
   }
 }
 
-// Monthly PO value, sample data (INR lakh).
+// A clean monthly trend, sample data.
 export const BARS = [38, 52, 44, 61, 57, 73, 66, 82, 77, 91, 86, 100]
