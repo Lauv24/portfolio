@@ -49,20 +49,20 @@ function Row({ icon, label, value, href, copy, onClick, i }: { icon: ReactNode; 
         onClick={onClick}
         target={ext ? '_blank' : undefined}
         rel={ext ? 'noreferrer' : undefined}
-        className="relative flex min-h-20 items-center gap-4 overflow-hidden px-2 py-5 sm:min-h-28 sm:gap-8 sm:px-4"
+        className={`relative flex min-h-20 items-center gap-3 overflow-hidden px-2 py-5 sm:min-h-28 sm:gap-8 sm:px-4 ${copy ? 'pr-14 sm:pr-24' : ''}`}
       >
         {/* fill wipes in from the left on hover */}
         <span aria-hidden className="absolute inset-0 origin-left scale-x-0 bg-lime transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-x-100" />
         <span className="relative grid size-10 shrink-0 place-items-center rounded-full border border-white/15 text-lime transition-colors group-hover:border-background/30 group-hover:text-background [&_svg]:size-4">
           {icon}
         </span>
-        <span className="relative w-24 shrink-0 font-mono text-xs tracking-wider text-muted-foreground uppercase transition-colors group-hover:text-background/70 sm:w-32">
+        <span className="relative hidden w-32 shrink-0 font-mono text-xs tracking-wider text-muted-foreground uppercase transition-colors group-hover:text-background/70 sm:block">
           {label}
         </span>
-        <span className="relative min-w-0 flex-1 truncate font-display text-xl font-semibold transition-colors group-hover:text-background sm:text-4xl">
+        <span className="relative min-w-0 flex-1 truncate font-display text-base font-semibold min-[400px]:text-lg transition-colors group-hover:text-background sm:text-4xl">
           {value}
         </span>
-        <ArrowUpRight className="relative size-6 shrink-0 text-muted-foreground transition-all group-hover:rotate-45 group-hover:text-background sm:size-8" aria-hidden />
+        {!copy && <ArrowUpRight className="relative size-6 shrink-0 text-muted-foreground transition-all group-hover:rotate-45 group-hover:text-background sm:size-8" aria-hidden />}
       </a>
       {copy && (
         <button
@@ -74,7 +74,7 @@ function Row({ icon, label, value, href, copy, onClick, i }: { icon: ReactNode; 
             })
           }}
           aria-label={done ? `${label} copied` : `Copy ${label}`}
-          className="absolute top-1/2 right-14 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-background/60 text-muted-foreground transition-colors hover:text-lime sm:right-20"
+          className="absolute top-1/2 right-2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-background/60 text-muted-foreground transition-colors hover:text-lime sm:right-4"
         >
           {done ? <Check className="size-4 text-ok" /> : <Copy className="size-4" />}
         </button>
@@ -85,9 +85,10 @@ function Row({ icon, label, value, href, copy, onClick, i }: { icon: ReactNode; 
 
 export function Finale() {
   return (
-    <section id="contact" className="relative scroll-mt-20 overflow-hidden pt-24 sm:pt-32">
+    <section className="relative overflow-hidden pt-24 sm:pt-32">
       <Marquee />
       <div className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 sm:pt-28">
+        <span id="contact" className="block scroll-mt-6" />
         <Kicker n="08">output: contact</Kicker>
         <motion.h2
           initial={{ opacity: 0, y: 40 }}

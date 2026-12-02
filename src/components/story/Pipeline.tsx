@@ -59,7 +59,7 @@ const STAGES: StageDef[] = [
           'Engineered behavioural profiling features that cut false positives by double-digit percentages.',
           'Automated the reporting, cutting manual effort by 40%.',
         ],
-        tools: ['SQL', 'Python', 'Power BI', 'Apache Superset'],
+        tools: ['SQL', 'Python', 'Apache Superset'],
         span: 'lg:col-span-3',
       },
     ],
@@ -135,7 +135,7 @@ const STAGES: StageDef[] = [
         title: 'Three fraud dashboards',
         line: 'RuPay and UPI 360 Analytics, Fraud vs Non-Fraud, and Model Performance.',
         stats: [['3', 'dashboards'], ['−40%', 'manual reporting']],
-        tools: ['Power BI', 'Apache Superset'],
+        tools: ['Apache Superset', 'SQL'],
         span: 'lg:col-span-2',
       },
     ],
@@ -259,16 +259,18 @@ function Rail({ active, target }: { active: number; target: React.RefObject<HTML
         className="absolute inset-0 origin-top"
         style={{ scaleY: reduce ? 1 : p, background: 'linear-gradient(#2dd4bf, #a78bfa 35%, #ffb454 62%, #c6f432 88%)' }}
       />
-      {/* data packets streaming down the pipe */}
-      {[0, 1, 2, 3, 4].map((k) => (
-        <div
-          key={k}
-          className="absolute inset-0 animate-[travel_9s_linear_infinite]"
-          style={{ animationDelay: `${-k * 1.8}s`, animationPlayState: live ? 'running' : 'paused' }}
-        >
-          <span className="absolute -left-[2px] size-[5px] rounded-full bg-white/50" />
-        </div>
-      ))}
+      {/* data packets streaming down the pipe. Clipped, or their slide adds blank page below the footer */}
+      <div className="absolute inset-y-0 -left-1 w-[9px] overflow-hidden">
+        {[0, 1, 2, 3, 4].map((k) => (
+          <div
+            key={k}
+            className="absolute inset-0 animate-[travel_9s_linear_infinite]"
+            style={{ animationDelay: `${-k * 1.8}s`, animationPlayState: live ? 'running' : 'paused' }}
+          >
+            <span className="absolute left-[2px] size-[5px] rounded-full bg-white/50" />
+          </div>
+        ))}
+      </div>
       {/* the head: follows your scroll and changes shape per stage */}
       <motion.div style={{ y: reduce ? 0 : y }} className="absolute -top-4 -left-4">
         <motion.div
@@ -382,13 +384,14 @@ function Stage({ s, i }: { s: StageDef; i: number }) {
   }, [center, i, setActive])
 
   return (
-    <section id={s.id} ref={ref} className="relative scroll-mt-20 py-20 sm:py-28">
+    <section ref={ref} className="relative py-20 sm:py-28">
       {/* the node where this stage sits on the rail */}
       <span
         aria-hidden
         className="absolute top-[5.6rem] -left-[calc(1rem+5px)] size-[11px] rounded-full border-2 bg-background sm:top-[7.6rem] sm:-left-[calc(1.5rem+5px)] lg:-left-[calc(2rem+5px)]"
         style={{ borderColor: s.color }}
       />
+      <span id={s.id} className="block scroll-mt-6" />
       <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-center">
         <div>
           <motion.p
@@ -457,7 +460,7 @@ export function Pipeline() {
   const inPipe = useInView(ref, { margin: '-30% 0px -30% 0px' })
 
   return (
-    <div id="pipeline" className="relative mx-auto max-w-7xl scroll-mt-20 px-4 pt-16 sm:px-6">
+    <div id="pipeline" className="relative mx-auto max-w-7xl px-4 pt-16 sm:px-6">
       {/* the page itself takes on the colour of the stage you are reading; one fixed layer, colour fades by CSS */}
       <div
         aria-hidden
