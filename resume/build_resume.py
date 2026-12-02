@@ -63,12 +63,12 @@ PROJECTS = [
     ("Mnemo", "memory layer for LLM apps", "Python, Qdrant, SQLite, MCP, Streamlit", "mnemo-memory.streamlit.app",
      "Designed a memory layer that recalls user facts across chats; passed 22/23 evaluation scenarios vs 11/22 for a naive baseline, doubled recall precision (0.24 to 0.50) and shipped an MCP server."),
     ("Drone Security Analyst Agent", "vision AI agent", "Python, Gemini, YOLOv8", "github.com/Lauv24/drone-security-analyst-agent",
-     "Built an agent that fuses drone telemetry with video to log events, raise alerts and answer questions; validated with 42 tests and a 10,000-frame benchmark."),
+     "Built an agent that fuses drone telemetry with video to log events, raise alerts and answer questions; tested with 42 tests and a 10,000-frame benchmark."),
 ]
 
 SKILLS = [
     ("Data Analysis", "SQL, Python, Pandas, DuckDB, Excel, Google Workspace, statistics, anomaly detection, fraud analytics"),
-    ("Business Intelligence", "Power BI, Tableau, Looker Studio, Apache Superset, data visualization, dashboard design, KPI definition"),
+    ("Business Intelligence", "Power BI, Tableau, Looker Studio, Apache Superset, data visualization, dashboard design, KPIs"),
     ("Business Analysis", "requirements gathering, metric definition, event taxonomy, wireframing, UAT, stakeholder management"),
     ("Soft Skills", "Communication, Problem Solving, Critical Thinking, Leadership, Teamwork, Collaboration, Time Management, Attention to Detail, Adaptability, Mentoring, Public Speaking"),
     ("AI and Automation", "LLM agents, Claude API, prompt engineering, RAG, vector search, MCP, OCR, n8n, Apps Script"),
