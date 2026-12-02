@@ -81,7 +81,7 @@ EDUCATION = [
 SCHOOL = "HSC, KJ Somaiya College of Science and Commerce (2020) | SSC, DAV Public School, Airoli (2018)"
 
 CERTS = "Data Analysis and Visualization (Accenture) | Power BI Simulation (PwC) | AWS Data Analytics (AICTE) | Career Essentials in Generative AI (Microsoft)"
-LEADERSHIP = "School Captain and College Captain; captained the football team at both | Ran a hands-on Claude AI workshop for colleagues at Lockated | Volunteer, Arham Yuva Seva Group (2 years)"
+LEADERSHIP = "School Captain and College Captain | Football Team Captain at school and college | Ran a hands-on Claude AI workshop for colleagues at Lockated | Volunteer, Arham Yuva Seva Group (2 years)"
 
 BLUE_HEX = "1F3F8F"
 
