@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState
 
 import { cn } from '@/lib/utils'
 
+import { CountUp } from './fx'
 import { ease, SplitTitle } from './kit'
 import { AireviewCard, Card, DroneCard, MnemoCard, SpendCard } from './Lab'
 import { AutomateViz, BuildViz, DetectViz, SpecViz } from './visuals'
@@ -310,7 +311,7 @@ function WorkCard({ w, color }: { w: Work; color: string }) {
               <dt className="sr-only">{l}</dt>
               <dd>
                 <b className="block font-display text-2xl font-semibold" style={{ color }}>
-                  {v}
+                  <CountUp value={v} />
                 </b>
                 <span className="text-[11px] text-muted-foreground">{l}</span>
               </dd>
@@ -418,7 +419,7 @@ function Stage({ s, i }: { s: StageDef; i: number }) {
                 <dt className="sr-only">{l}</dt>
                 <dd>
                   <b className="block font-display text-xl font-semibold whitespace-nowrap sm:text-3xl" style={{ color: s.color }}>
-                    {v}
+                    <CountUp value={v} />
                   </b>
                   <span className="text-xs leading-tight text-muted-foreground">{l}</span>
                 </dd>
@@ -453,9 +454,21 @@ function Stage({ s, i }: { s: StageDef; i: number }) {
 export function Pipeline() {
   const ref = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
+  const inPipe = useInView(ref, { margin: '-30% 0px -30% 0px' })
 
   return (
     <div id="pipeline" className="relative mx-auto max-w-7xl scroll-mt-20 px-4 pt-16 sm:px-6">
+      {/* the page itself takes on the colour of the stage you are reading; one fixed layer, colour fades by CSS */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 -z-[5] transition-[opacity,color] duration-1000"
+        style={{
+          color: STAGES[active].color,
+          opacity: inPipe ? 1 : 0,
+          background:
+            'radial-gradient(60% 50% at 85% 20%, color-mix(in srgb, currentColor 11%, transparent), transparent 70%), radial-gradient(50% 45% at 5% 90%, color-mix(in srgb, currentColor 7%, transparent), transparent 70%)',
+        }}
+      />
       <div className="pl-8 sm:pl-12 lg:pl-16">
         <motion.p
           initial={{ opacity: 0 }}

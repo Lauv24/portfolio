@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from '
 import { GithubIcon } from '@/components/site/BrandIcons'
 import { cn } from '@/lib/utils'
 
+import { CountUp } from './fx'
 import { ease } from './kit'
 
 type Line = [text: string, cls?: string]
@@ -90,7 +91,7 @@ export function Stats({ items, color }: { items: [string, string][]; color: stri
           <dt className="sr-only">{l}</dt>
           <dd>
             <b className="block font-display text-xl font-semibold sm:text-2xl" style={{ color }}>
-              {v}
+              <CountUp value={v} />
             </b>
             <span className="text-[11px] leading-tight text-muted-foreground">{l}</span>
           </dd>

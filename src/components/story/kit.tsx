@@ -3,6 +3,8 @@ import { useRef, type ReactNode } from 'react'
 
 import { cn } from '@/lib/utils'
 
+import { Scramble } from './fx'
+
 export const ease = [0.22, 1, 0.36, 1] as const
 
 /** In view right now (not once): loops use it to stop when you scroll away. */
@@ -17,9 +19,12 @@ export function useLive<T extends Element>(margin = '0px') {
 export function SplitTitle({ text, className, as = 'h2' }: { text: string; className?: string; as?: 'h2' | 'h3' }) {
   const words = text.split(' ')
   const Tag = as === 'h2' ? motion.h2 : motion.h3
+  const ref = useRef<HTMLHeadingElement>(null)
+  const seen = useInView(ref, { once: true, amount: 0.4 })
   // the trigger sits on the heading: each word starts clipped by its line, so it never counts as in view itself
   return (
     <Tag
+      ref={ref}
       className={cn('font-display font-semibold tracking-tight', className)}
       aria-label={text}
       initial="off"
@@ -32,7 +37,7 @@ export function SplitTitle({ text, className, as = 'h2' }: { text: string; class
             className="inline-block"
             variants={{ off: { y: '105%' }, on: { y: 0, transition: { duration: 0.8, ease, delay: i * 0.05 } } }}
           >
-            {w}
+            <Scramble text={w} start={seen} delay={150 + i * 70} />
             {i < words.length - 1 ? ' ' : ''}
           </motion.span>
         </span>

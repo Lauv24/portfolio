@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/
 import { Download, Menu, X } from 'lucide-react'
 import { useState } from 'react'
 
+import { openCommands } from '@/components/site/CommandBar'
 import { Button } from '@/components/ui/button'
 import { openResume } from '@/lib/resume'
 import { RESUME_URL, SECTIONS } from '@/lib/site'
@@ -48,6 +49,15 @@ export function Nav() {
         </ul>
 
         <div className="ml-auto flex items-center gap-1.5 md:ml-0">
+          <button
+            type="button"
+            onClick={openCommands}
+            aria-label="Open command bar"
+            title="Command bar (/ or Ctrl+K)"
+            className="hidden h-10 items-center gap-2 rounded-xl border border-white/10 px-3 font-mono text-xs text-muted-foreground transition-colors hover:border-lime/40 hover:text-lime lg:inline-flex"
+          >
+            <kbd className="rounded border border-white/15 px-1.5 leading-5">/</kbd> jump
+          </button>
           <Button asChild variant="ghost" size="sm" className="hidden h-10 sm:inline-flex">
             <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" onClick={openResume}>
               <Download aria-hidden /> Resume

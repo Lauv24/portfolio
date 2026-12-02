@@ -4,6 +4,7 @@ import { DataCube } from '@/components/cube/DataCube'
 import { Hero } from '@/components/hero/Hero'
 import { Backdrop } from '@/components/site/Backdrop'
 import { Nav } from '@/components/site/Nav'
+import { CommandBar } from '@/components/site/CommandBar'
 import { ResumeDialog } from '@/components/site/ResumeDialog'
 import { BigFooter, Finale } from '@/components/story/Finale'
 import { Journey } from '@/components/story/Journey'
@@ -33,6 +34,7 @@ function App() {
       </main>
       <BigFooter />
       <ResumeDialog />
+      <CommandBar />
     </MotionConfig>
   )
 }
