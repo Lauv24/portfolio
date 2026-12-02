@@ -1,0 +1,288 @@
+"""Build Manav_Gandhi_Resume.pdf and .docx from one source.
+
+Why not print HTML from a browser: browsers embed fonts as Type0/CID subsets, and some ATS
+parsers (ResumeGo, older Taleo-style systems) reject those as "non-standard fonts". This script
+writes the PDF with the standard Helvetica font (base-14, WinAnsi text) so every parser can read it,
+and a .docx with plain paragraphs (no tables, text boxes, headers or images).
+
+Run:  python build_resume.py      (needs: pip install reportlab python-docx)
+"""
+
+from pathlib import Path
+
+HERE = Path(__file__).parent
+
+NAME = "Manav Gandhi"
+HEADLINE = "Data Analyst | Business Analyst | BI Developer | AI Engineer"
+CONTACT = [
+    ("Mumbai, India", None),
+    ("+91 88502 97701", None),
+    ("manavhdgandhi@gmail.com", "mailto:manavhdgandhi@gmail.com"),
+    ("linkedin.com/in/manav-gandhi-083a96284", "https://www.linkedin.com/in/manav-gandhi-083a96284"),
+    ("github.com/Lauv24", "https://github.com/Lauv24"),
+    ("manavhdgandhi.vercel.app", "https://manavhdgandhi.vercel.app"),
+]
+
+SUMMARY = (
+    "Data Analyst and AI Engineer with 1.5+ years of experience across payments fraud analytics (NPCI) and SaaS "
+    "operations (Lockated). Skilled in SQL, Python, Power BI and Looker Studio, with hands-on business analysis "
+    "(requirements, metrics, UAT) and production LLM agents and automation. Author of 4 open-source AI tools, "
+    "each with a published benchmark."
+)
+
+EXPERIENCE = [
+    {
+        "title": "Data Management Executive",
+        "dates": "Feb 2026 - Present",
+        "org": "Lockated / GoPhygital Innovations, Mumbai | Analytics, BI and Automation",
+        "bullets": [
+            ("Business analysis:", "defined metrics, event taxonomy, instrumentation logic and chart wireframes for 14+ dashboards across a 15-product SaaS suite before developer handoff; took each build through UAT to production."),
+            ("BI development:", "built 9 operational dashboards (200+ hours, the largest build load on a 5-analyst team) and Looker Studio revenue dashboards tracking INR 144M in active purchase orders across 30+ clients, fed by nightly table rebuilds."),
+            ("AI agents:", "built 2 LLM document agents (PO intake, expense invoices) on Gmail and Zimbra: OCR and LLM extraction into validated rows across 2 entities, content-based classification, duplicate blocking and prompt-injection resistance."),
+            ("CRM and agentic AI:", "built a production CRM from zero (Apps Script REST API, proposal engine, PDF automation) with a self-service BI module, natural-language-to-chart and a Claude API workflow that emails clients on stage changes."),
+            ("Billing automation:", "automated invoicing with 7 triggers across 2 entities (de-duplication, expired-PO recovery, reminders, TAT tracking, daily AWS SES report); merged 3 production databases into a Billing Master refreshed every 15 minutes."),
+            (None, "Designed and delivered an internal hands-on Claude workshop for beginners."),
+        ],
+    },
+    {
+        "title": "Data Analyst, Fraud Detection and Payment Analytics",
+        "dates": "Dec 2024 - Dec 2025",
+        "org": "National Payments Corporation of India (NPCI), Mumbai | Paid Internship",
+        "bullets": [
+            (None, "Analysed 1.5-2 million daily UPI, RuPay and IMPS transactions; engineered behavioural profiling features that reduced fraud false positives by double-digit percentages."),
+            (None, "Deployed 3 enterprise Power BI and Apache Superset dashboards (RuPay and UPI 360, Fraud vs Non-Fraud, Model Performance) and automated reporting, cutting manual effort by 40%."),
+        ],
+    },
+]
+
+PROJECTS = [
+    ("aireview", "AI code reviewer and GitHub Action", "Python, LLM APIs, SARIF", "github.com/Lauv24/aireview",
+     "Reviews git diffs against team rules and proposes fixes; caught 12/12 planted bugs and 5/5 cross-file bugs on a 14-change benchmark, with zero dependencies and multi-provider LLM fallback."),
+    ("Spend Reconciliation", "AI data-quality pipeline", "Python, DuckDB SQL, LLMs, Streamlit", "spend-reconciliation.streamlit.app",
+     "Automated column mapping, SQL reconciliation and anomaly detection at 99.1% precision and 99.3% recall on 101,000 lines; processed 1,010,000 lines in 13 seconds and caught spend drift (PSI) in 24/24 cases."),
+    ("Mnemo", "memory layer for LLM apps", "Python, Qdrant, SQLite, MCP, Streamlit", "mnemo-memory.streamlit.app",
+     "Extracts, updates and recalls user facts across chats; passed 22/23 evaluation scenarios vs 11/22 for a naive baseline, doubled recall precision (0.24 to 0.50) and shipped an MCP server."),
+    ("Drone Security Analyst Agent", "vision AI agent", "Python, Gemini, YOLOv8", "github.com/Lauv24/drone-security-analyst-agent",
+     "Fuses drone telemetry with video frames to log events, raise alerts and answer questions; validated with 42 tests and a 10,000-frame benchmark."),
+]
+
+SKILLS = [
+    ("Data Analysis", "SQL, Python, Pandas, DuckDB, Excel, Google Sheets, statistics, anomaly detection, fraud analytics"),
+    ("Business Intelligence", "Power BI, Looker Studio, Apache Superset, data visualization, dashboard design, KPI definition"),
+    ("Business Analysis", "requirements gathering, metric definition, event taxonomy, wireframing, UAT, stakeholder management"),
+    ("AI and Automation", "LLM agents, Claude API, prompt engineering, RAG, vector search, MCP, OCR, n8n, Apps Script"),
+    ("Data Engineering", "MySQL, MS SQL Server, Supabase, SQLite, ETL, REST APIs, JavaScript, Streamlit, Git, GitHub Actions"),
+]
+
+EDUCATION = [
+    ("Bachelor of Engineering, Computer Science (Honors: Cyber Security)", "A.P. Shah Institute of Technology, Mumbai University | CGPA 8.40", "2024"),
+]
+SCHOOL = "HSC, KJ Somaiya College of Science and Commerce (2020) | SSC, DAV Public School, Airoli (2018)"
+
+CERTS = "Data Analysis and Visualization (Accenture) | Power BI Simulation (PwC) | AWS Data Analytics (AICTE) | Career Essentials in Generative AI (Microsoft)"
+LEADERSHIP = "School Captain and College Captain, football captain at both | Volunteer, Arham Yuva Seva Group (2 years)"
+
+BLUE_HEX = "1F3F8F"
+
+
+# ---------------------------------------------------------------- PDF
+def build_pdf(path: Path, size: float) -> int:
+    from reportlab.lib.colors import HexColor
+    from reportlab.lib.enums import TA_RIGHT
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import ParagraphStyle
+    from reportlab.lib.units import mm
+    from reportlab.platypus import HRFlowable, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+
+    blue = HexColor("#" + BLUE_HEX)
+    lead = size * 1.24
+    body = ParagraphStyle("b", fontName="Helvetica", fontSize=size, leading=lead)
+    bullet = ParagraphStyle("li", parent=body, leftIndent=11, bulletIndent=2, spaceBefore=0.6, bulletFontName="Symbol")
+    h1 = ParagraphStyle("h1", fontName="Helvetica-Bold", fontSize=21, leading=23)
+    head = ParagraphStyle("hl", fontName="Helvetica-Bold", fontSize=10.5, leading=13, textColor=blue)
+    contact = ParagraphStyle("c", parent=body, fontSize=size - 0.6, leading=lead)
+    h2 = ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=10.3, leading=12, textColor=blue, spaceBefore=5)
+    role = ParagraphStyle("r", parent=body, fontName="Helvetica-Bold", fontSize=size + 0.5, leading=lead + 0.5)
+    right = ParagraphStyle("rr", parent=role, alignment=TA_RIGHT)
+    org = ParagraphStyle("o", parent=body, fontName="Helvetica-Oblique")
+
+    esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;")
+    link = lambda t, u: f'<a href="{u}" color="#{BLUE_HEX}">{esc(t)}</a>'
+
+    doc = SimpleDocTemplate(str(path), pagesize=A4, leftMargin=12 * mm, rightMargin=12 * mm, topMargin=10 * mm, bottomMargin=9 * mm,
+                            title=f"{NAME} - Resume", author=NAME, subject=HEADLINE)
+    W = A4[0] - 24 * mm
+
+    def section(t):
+        return [Paragraph(t.upper(), h2), HRFlowable(width="100%", thickness=0.8, color=HexColor("#9AA6C4"), spaceBefore=1, spaceAfter=2)]
+
+    def row(left, right_text, top=3):
+        t = Table([[Paragraph(left, role), Paragraph(right_text, right)]], colWidths=[W * 0.74, W * 0.26], hAlign="LEFT")
+        t.setStyle(TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                               ("TOPPADDING", (0, 0), (-1, -1), top), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
+        return t
+
+    s = [Paragraph(NAME, h1), Spacer(1, 5), Paragraph(HEADLINE, head),
+         Paragraph(" | ".join(link(t, u) if u else esc(t) for t, u in CONTACT), contact)]
+    s += section("Summary") + [Paragraph(esc(SUMMARY), body)]
+    s += section("Experience")
+    for i, job in enumerate(EXPERIENCE):
+        s += [row(esc(job["title"]), esc(job["dates"]), 0 if i == 0 else 4), Paragraph(esc(job["org"]), org)]
+        for lead_in, text in job["bullets"]:
+            s.append(Paragraph((f"<b>{esc(lead_in)}</b> " if lead_in else "") + esc(text), bullet, bulletText="•"))
+    s += section("Projects")
+    for i, (name, what, stack, url, text) in enumerate(PROJECTS):
+        if i:
+            s.append(Spacer(1, 2))
+        s.append(Paragraph(f"<b>{esc(name)}</b>: {esc(what)} | {esc(stack)} | {link(url, 'https://' + url)}", body))
+        s.append(Paragraph(esc(text), bullet, bulletText="•"))
+    s += section("Skills")
+    s += [Paragraph(f"<b>{esc(k)}:</b> {esc(v)}", body) for k, v in SKILLS]
+    s += section("Education")
+    for deg, school, yr in EDUCATION:
+        s += [row(esc(deg), yr, 0), Paragraph(esc(school), body)]
+    s.append(Paragraph(esc(SCHOOL), body))
+    s += section("Certifications") + [Paragraph(esc(CERTS), body)]
+    s += section("Leadership") + [Paragraph(esc(LEADERSHIP), body)]
+
+    pages = []
+    doc.build(s, onLaterPages=lambda c, d: pages.append(1))
+    return 1 + len(pages)
+
+
+# ---------------------------------------------------------------- DOCX
+def build_docx(path: Path) -> None:
+    from docx import Document
+    from docx.enum.text import WD_TAB_ALIGNMENT
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    from docx.shared import Mm, Pt, RGBColor
+
+    blue = RGBColor.from_string(BLUE_HEX)
+    d = Document()
+    sec = d.sections[0]
+    sec.page_width, sec.page_height = Mm(210), Mm(297)
+    sec.left_margin = sec.right_margin = Mm(12)
+    sec.top_margin, sec.bottom_margin = Mm(10), Mm(9)
+    usable = sec.page_width - sec.left_margin - sec.right_margin
+
+    st = d.styles["Normal"]
+    st.font.name, st.font.size = "Arial", Pt(9.5)
+    st.element.rPr.rFonts.set(qn("w:eastAsia"), "Arial")
+    st.paragraph_format.space_after = Pt(0)
+    st.paragraph_format.space_before = Pt(0)
+    st.paragraph_format.line_spacing = 1.0
+
+    def para(space_before=0):
+        p = d.add_paragraph()
+        p.paragraph_format.space_before = Pt(space_before)
+        return p
+
+    def run(p, text, bold=False, italic=False, color=None, size=None):
+        r = p.add_run(text)
+        r.bold, r.italic = bold, italic
+        if color is not None:
+            r.font.color.rgb = color
+        if size:
+            r.font.size = Pt(size)
+        return r
+
+    def hyperlink(p, text, url):
+        rid = p.part.relate_to(url, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink", is_external=True)
+        h = OxmlElement("w:hyperlink")
+        h.set(qn("r:id"), rid)
+        r = OxmlElement("w:r")
+        rpr = OxmlElement("w:rPr")
+        c = OxmlElement("w:color")
+        c.set(qn("w:val"), BLUE_HEX)
+        rpr.append(c)
+        r.append(rpr)
+        t = OxmlElement("w:t")
+        t.text = text
+        r.append(t)
+        h.append(r)
+        p._p.append(h)
+
+    def heading(text):
+        p = para(6)
+        run(p, text.upper(), bold=True, color=blue, size=10.5)
+        pbdr = OxmlElement("w:pBdr")
+        b = OxmlElement("w:bottom")
+        for k, v in (("w:val", "single"), ("w:sz", "6"), ("w:space", "1"), ("w:color", "9AA6C4")):
+            b.set(qn(k), v)
+        pbdr.append(b)
+        p._p.get_or_add_pPr().append(pbdr)
+        p.paragraph_format.space_after = Pt(2)
+
+    def bullet(lead_in, text):
+        p = d.add_paragraph(style="List Bullet")
+        p.paragraph_format.space_after = Pt(0)
+        p.paragraph_format.left_indent = Mm(4)
+        if lead_in:
+            run(p, lead_in + " ", bold=True)
+        run(p, text)
+
+    def right_row(left, right_text, bold_left=True, space_before=3):
+        p = para(space_before)
+        p.paragraph_format.tab_stops.add_tab_stop(usable, WD_TAB_ALIGNMENT.RIGHT)
+        run(p, left, bold=bold_left)
+        run(p, "\t" + right_text, bold=True)
+        return p
+
+    p = para()
+    run(p, NAME, bold=True, size=20)
+    p = para()
+    run(p, HEADLINE, bold=True, color=blue, size=10.5)
+    p = para()
+    for i, (t, u) in enumerate(CONTACT):
+        if i:
+            run(p, " | ")
+        hyperlink(p, t, u) if u else run(p, t)
+
+    heading("Summary")
+    run(para(), SUMMARY)
+    heading("Experience")
+    for i, job in enumerate(EXPERIENCE):
+        right_row(job["title"], job["dates"], space_before=0 if i == 0 else 4)
+        run(para(), job["org"], italic=True)
+        for lead_in, text in job["bullets"]:
+            bullet(lead_in, text)
+    heading("Projects")
+    for i, (name, what, stack, url, text) in enumerate(PROJECTS):
+        p = para(2 if i else 0)
+        run(p, name, bold=True)
+        run(p, f": {what} | {stack} | ")
+        hyperlink(p, url, "https://" + url)
+        bullet(None, text)
+    heading("Skills")
+    for k, v in SKILLS:
+        p = para()
+        run(p, k + ": ", bold=True)
+        run(p, v)
+    heading("Education")
+    for deg, school, yr in EDUCATION:
+        p = para()
+        p.paragraph_format.tab_stops.add_tab_stop(usable, WD_TAB_ALIGNMENT.RIGHT)
+        run(p, deg, bold=True)
+        run(p, f", {school}")
+        run(p, "\t" + yr, bold=True)
+    run(para(), SCHOOL)
+    heading("Certifications")
+    run(para(), CERTS)
+    heading("Leadership")
+    run(para(), LEADERSHIP)
+
+    d.core_properties.title = f"{NAME} - Resume"
+    d.core_properties.author = NAME
+    d.save(str(path))
+
+
+if __name__ == "__main__":
+    pdf = HERE / "Manav_Gandhi_Resume.pdf"
+    for size in (9.6, 9.5, 9.4, 9.3, 9.2, 9.1, 9.0):
+        n = build_pdf(pdf, size)
+        if n == 1:
+            break
+    print(f"PDF: {pdf.name} at {size}pt, {n} page(s)")
+    build_docx(HERE / "Manav_Gandhi_Resume.docx")
+    print("DOCX: Manav_Gandhi_Resume.docx")
