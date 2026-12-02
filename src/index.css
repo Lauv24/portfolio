@@ -161,3 +161,23 @@
   0%, 60%, 100% { background-position: 100% 0; }
   30% { background-position: 0% 0; }
 }
+
+/* story section loops (paused off-screen via animation-play-state) */
+@keyframes stream {
+  to { transform: translateY(-50%); }
+}
+@keyframes blip {
+  0% { opacity: 1; transform: scale(1.8); }
+  25% { opacity: 0.6; transform: scale(1); }
+  100% { opacity: 0.18; transform: scale(1); }
+}
+@keyframes marquee-x {
+  to { transform: translateX(-50%); }
+}
+@keyframes caret {
+  50% { opacity: 0; }
+}
+@keyframes travel {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
+}

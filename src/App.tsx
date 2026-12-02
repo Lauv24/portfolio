@@ -3,13 +3,14 @@ import { MotionConfig } from 'motion/react'
 import { DataCube } from '@/components/cube/DataCube'
 import { Hero } from '@/components/hero/Hero'
 import { Backdrop } from '@/components/site/Backdrop'
-import { Contact, Footer } from '@/components/sections/Contact'
-import { Experience } from '@/components/sections/Experience'
-import { Projects } from '@/components/sections/Projects'
-import { Rules } from '@/components/sections/Rules'
 import { Nav } from '@/components/site/Nav'
 import { ResumeDialog } from '@/components/site/ResumeDialog'
-import { Work } from '@/components/work/Work'
+import { Capabilities } from '@/components/story/Capabilities'
+import { BigFooter, Finale } from '@/components/story/Finale'
+import { Journey } from '@/components/story/Journey'
+import { Lab } from '@/components/story/Lab'
+import { Rules } from '@/components/story/Rules'
+import { WorkReel } from '@/components/story/WorkReel'
 
 function App() {
   return (
@@ -25,13 +26,14 @@ function App() {
       <main id="main">
         <Hero />
         <DataCube />
-        <Work />
-        <Projects />
+        <Capabilities />
+        <WorkReel />
+        <Lab />
         <Rules />
-        <Experience />
-        <Contact />
+        <Journey />
+        <Finale />
       </main>
-      <Footer />
+      <BigFooter />
       <ResumeDialog />
     </MotionConfig>
   )

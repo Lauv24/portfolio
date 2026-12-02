@@ -249,11 +249,10 @@ export function Hero() {
 
       <div className="mt-12 flex justify-center">
         <a
-          href="#work"
+          href="#what"
           className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-mono text-xs text-muted-foreground transition-colors hover:text-lime"
         >
-          <ArrowDown className="size-4 motion-safe:animate-bounce" aria-hidden /> see the work: every section has a
-          working demo
+          <ArrowDown className="size-4 motion-safe:animate-bounce" aria-hidden /> scroll: four verbs, five systems, four tools
         </a>
       </div>
     </section>
