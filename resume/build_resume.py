@@ -24,7 +24,7 @@ CONTACT = [
 ]
 
 SUMMARY = (
-    "Data Analyst and AI Engineer with 1.5+ years of experience across payments fraud analytics (NPCI) and SaaS "
+    "AI-native Data Analyst and AI Engineer with 1.5+ years of experience across payments fraud analytics (NPCI) and SaaS "
     "operations (Lockated). Skilled in SQL, Python, statistical analysis, data interpretation and data storytelling, "
     "with hands-on business analysis, data strategy and production LLM agents. Author of 4 "
     "open-source AI tools with published benchmarks."
