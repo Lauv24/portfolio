@@ -41,7 +41,7 @@ EXPERIENCE = [
             (None, "Developed 2 LLM document agents (PO intake, expense invoices) on Gmail and Zimbra that turn scanned PDFs into validated rows across 2 entities, with duplicate blocking and prompt-injection resistance."),
             (None, "Engineered a production CRM from zero (Apps Script REST API, proposal engine, PDF automation) with a self-service report builder, natural-language-to-chart and a Claude API workflow that emails clients."),
             (None, "Automated invoicing with 7 triggers across 2 entities (de-duplication, expired-PO recovery, reminders, TAT tracking) and merged 3 production databases into a Billing Master refreshed every 15 minutes."),
-            (None, "Mentored and guided colleagues on dashboards and reporting, and led an internal hands-on Claude workshop training beginners to use AI tools."),
+            (None, "Mentored and guided colleagues on dashboards and reporting; led an internal hands-on Claude workshop for beginners."),
         ],
     },
     {
