@@ -3,6 +3,7 @@ import { Download, Menu, X } from 'lucide-react'
 import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
+import { openResume } from '@/lib/resume'
 import { RESUME_URL, SECTIONS } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
@@ -48,7 +49,7 @@ export function Nav() {
 
         <div className="ml-auto flex items-center gap-1.5 md:ml-0">
           <Button asChild variant="ghost" size="sm" className="hidden h-10 sm:inline-flex">
-            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">
+            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" onClick={openResume}>
               <Download aria-hidden /> Resume
             </a>
           </Button>

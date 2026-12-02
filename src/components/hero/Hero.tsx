@@ -9,6 +9,7 @@ import { BorderBeam } from '@/components/ui/border-beam'
 import { NumberTicker } from '@/components/ui/number-ticker'
 import { ShimmerLink } from '@/components/ui/shimmer-link'
 import { Spotlight } from '@/components/ui/spotlight'
+import { openResume } from '@/lib/resume'
 import { RESUME_URL } from '@/lib/site'
 
 import { ChaosBoard } from './ChaosBoard'
@@ -196,6 +197,7 @@ export function Hero() {
             <Magnet padding={60} magnetStrength={3}>
               <a
                 href={RESUME_URL}
+                onClick={openResume}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex h-12 items-center gap-2 rounded-[14px] border border-white/15 bg-black/30 px-6 text-base transition-colors hover:border-lime/50 hover:text-lime"

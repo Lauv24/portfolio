@@ -3,7 +3,13 @@ import { MotionConfig } from 'motion/react'
 import { DataCube } from '@/components/cube/DataCube'
 import { Hero } from '@/components/hero/Hero'
 import { Backdrop } from '@/components/site/Backdrop'
+import { Contact, Footer } from '@/components/sections/Contact'
+import { Experience } from '@/components/sections/Experience'
+import { Projects } from '@/components/sections/Projects'
+import { Rules } from '@/components/sections/Rules'
 import { Nav } from '@/components/site/Nav'
+import { ResumeDialog } from '@/components/site/ResumeDialog'
+import { Work } from '@/components/work/Work'
 
 function App() {
   return (
@@ -19,13 +25,14 @@ function App() {
       <main id="main">
         <Hero />
         <DataCube />
-        {/* Next: work demos, projects, rules, experience, contact. */}
-        <section id="work" className="mx-auto max-w-7xl px-4 pb-32 sm:px-6">
-          <div className="rounded-2xl border border-dashed p-10 text-center font-mono text-sm text-muted-foreground">
-            preview build: the six demos, projects, rules, experience and contact come next
-          </div>
-        </section>
+        <Work />
+        <Projects />
+        <Rules />
+        <Experience />
+        <Contact />
       </main>
+      <Footer />
+      <ResumeDialog />
     </MotionConfig>
   )
 }
