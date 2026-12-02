@@ -51,8 +51,9 @@ function Belt() {
 
 export function Toolbox() {
   return (
-    <section id="toolbox" className="relative scroll-mt-20 py-24 sm:py-32">
+    <section className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <span id="toolbox" className="block scroll-mt-6" />
         <Kicker n="05">toolbox</Kicker>
         <SplitTitle text="What I reach for, by role." className="mt-5 max-w-4xl text-4xl leading-[1.05] sm:text-6xl" />
 

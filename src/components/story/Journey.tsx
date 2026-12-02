@@ -47,7 +47,8 @@ export function Journey() {
   const line = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
   return (
-    <section id="experience" className="relative mx-auto max-w-7xl scroll-mt-20 px-4 py-24 sm:px-6 sm:py-32">
+    <section className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32">
+      <span id="experience" className="block scroll-mt-6" />
       <Kicker n="07" color="#ff6b6b">
         experience
       </Kicker>

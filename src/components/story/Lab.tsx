@@ -33,12 +33,15 @@ export function Terminal({ title, lines, speed = 110, className }: { title: stri
         <span className="ml-2 font-mono text-[11px] text-muted-foreground">{title}</span>
       </div>
       <pre className="overflow-x-auto p-3 font-mono text-[11px] leading-relaxed sm:text-xs" aria-label={lines.map((l) => l[0]).join('\n')}>
-        {lines.slice(0, shown).map(([t, c], i) => (
-          <div key={i} className={cn('min-h-[1.2em] whitespace-pre-wrap break-words', c ?? 'text-muted-foreground')}>
+        {/* every line is laid out from the start (just invisible), so printing never changes the page height */}
+        {lines.map(([t, c], i) => (
+          <div key={i} className={cn('min-h-[1.2em] whitespace-pre-wrap break-words', c ?? 'text-muted-foreground', i >= shown && 'invisible')}>
             {t}
+            {i === shown - 1 && shown < lines.length && (
+              <span className="ml-1 inline-block h-3.5 w-2 animate-[caret_1s_steps(1)_infinite] bg-lime align-middle" />
+            )}
           </div>
         ))}
-        {shown < lines.length && <span className="inline-block h-3.5 w-2 animate-[caret_1s_steps(1)_infinite] bg-lime align-middle" />}
       </pre>
     </div>
   )

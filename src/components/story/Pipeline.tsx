@@ -382,13 +382,14 @@ function Stage({ s, i }: { s: StageDef; i: number }) {
   }, [center, i, setActive])
 
   return (
-    <section id={s.id} ref={ref} className="relative scroll-mt-20 py-20 sm:py-28">
+    <section ref={ref} className="relative py-20 sm:py-28">
       {/* the node where this stage sits on the rail */}
       <span
         aria-hidden
         className="absolute top-[5.6rem] -left-[calc(1rem+5px)] size-[11px] rounded-full border-2 bg-background sm:top-[7.6rem] sm:-left-[calc(1.5rem+5px)] lg:-left-[calc(2rem+5px)]"
         style={{ borderColor: s.color }}
       />
+      <span id={s.id} className="block scroll-mt-6" />
       <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-center">
         <div>
           <motion.p
@@ -457,7 +458,7 @@ export function Pipeline() {
   const inPipe = useInView(ref, { margin: '-30% 0px -30% 0px' })
 
   return (
-    <div id="pipeline" className="relative mx-auto max-w-7xl scroll-mt-20 px-4 pt-16 sm:px-6">
+    <div id="pipeline" className="relative mx-auto max-w-7xl px-4 pt-16 sm:px-6">
       {/* the page itself takes on the colour of the stage you are reading; one fixed layer, colour fades by CSS */}
       <div
         aria-hidden

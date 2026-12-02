@@ -46,7 +46,8 @@ function Rule({ i, text, incident }: { i: number; text: string; incident: string
 
 export function Rules() {
   return (
-    <section id="rules" className="relative mx-auto max-w-7xl scroll-mt-20 px-4 py-24 sm:px-6 sm:py-32">
+    <section className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32">
+      <span id="rules" className="block scroll-mt-6" />
       <Kicker n="06">how I build</Kicker>
       <p className="mt-5 max-w-xl text-muted-foreground">Five rules. Each one exists because something broke without it.</p>
       <ol className="mt-10 border-b border-white/10">
