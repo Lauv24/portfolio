@@ -25,9 +25,9 @@ CONTACT = [
 
 SUMMARY = (
     "Data Analyst and AI Engineer with 1.5+ years of experience across payments fraud analytics (NPCI) and SaaS "
-    "operations (Lockated). Skilled in SQL, Python, Power BI and Looker Studio, with hands-on business analysis "
-    "(requirements, metrics, UAT) and production LLM agents and automation. Author of 4 open-source AI tools, "
-    "each with a published benchmark."
+    "operations (Lockated). Skilled in SQL, Python, statistical analysis, data interpretation and data storytelling, "
+    "with hands-on business analysis, data strategy and production LLM agents. Author of 4 "
+    "open-source AI tools with published benchmarks."
 )
 
 EXPERIENCE = [
@@ -36,7 +36,7 @@ EXPERIENCE = [
         "dates": "Feb 2026 - Present",
         "org": "Lockated / GoPhygital Innovations, Mumbai | Analytics, BI and Automation",
         "bullets": [
-            (None, "Led requirements for 14+ dashboards across a 15-product SaaS suite, defining metrics, event taxonomy, instrumentation logic and wireframes, and took each build through UAT to production."),
+            (None, "Led data strategy and requirements for 14+ dashboards across a 15-product SaaS suite, defining metrics, event taxonomy, instrumentation logic and wireframes, and took each build through UAT to production."),
             (None, "Built 9 operational dashboards (200+ hours, the largest build load on a 5-analyst team) and Looker Studio revenue dashboards tracking INR 144M in active purchase orders across 30+ clients."),
             (None, "Developed 2 LLM document agents (PO intake, expense invoices) on Gmail and Zimbra that turn scanned PDFs into validated rows across 2 entities, with duplicate blocking and prompt-injection resistance."),
             (None, "Engineered a production CRM from zero (Apps Script REST API, proposal engine, PDF automation) with a self-service report builder, natural-language-to-chart and a Claude API workflow that emails clients."),
@@ -49,8 +49,8 @@ EXPERIENCE = [
         "dates": "Dec 2024 - Dec 2025",
         "org": "National Payments Corporation of India (NPCI), Mumbai | Paid Internship",
         "bullets": [
-            (None, "Analysed 1.5-2 million daily UPI, RuPay and IMPS transactions; engineered behavioural profiling features that reduced fraud false positives by double-digit percentages."),
-            (None, "Deployed 3 enterprise Power BI and Apache Superset dashboards (RuPay and UPI 360, Fraud vs Non-Fraud, Model Performance) and automated reporting, cutting manual effort by 40%."),
+            (None, "Applied statistical analysis and data mining to 1.5-2 million daily UPI, RuPay and IMPS transactions; engineered behavioural profiling features that reduced fraud false positives by double-digit percentages."),
+            (None, "Deployed 3 enterprise Apache Superset dashboards (RuPay and UPI 360, Fraud vs Non-Fraud, Model Performance) and automated reporting, cutting manual effort by 40%."),
         ],
     },
 ]
@@ -63,11 +63,11 @@ PROJECTS = [
     ("Mnemo", "memory layer for LLM apps", "Python, Qdrant, SQLite, MCP, Streamlit", "mnemo-memory.streamlit.app",
      "Designed a memory layer that recalls user facts across chats; passed 22/23 evaluation scenarios vs 11/22 for a naive baseline, doubled recall precision (0.24 to 0.50) and shipped an MCP server."),
     ("Drone Security Analyst Agent", "vision AI agent", "Python, Gemini, YOLOv8", "github.com/Lauv24/drone-security-analyst-agent",
-     "Built an agent that fuses drone telemetry with video to log events, raise alerts and answer questions; tested with 42 tests and a 10,000-frame benchmark."),
+     "Built an agent that fuses drone telemetry with video to log events, raise alerts and answer questions; covered by 42 tests and a 10,000-frame benchmark."),
 ]
 
 SKILLS = [
-    ("Data Analysis", "SQL, Python, Pandas, DuckDB, Excel, Google Workspace, statistics, anomaly detection, fraud analytics"),
+    ("Data Analysis", "SQL, Python, Pandas, Excel, Google Workspace, statistical analysis, data mining, anomaly detection"),
     ("Business Intelligence", "Power BI, Tableau, Looker Studio, Apache Superset, data visualization, dashboard design, KPIs"),
     ("Business Analysis", "requirements gathering, metric definition, event taxonomy, wireframing, UAT, stakeholder management"),
     ("Soft Skills", "Communication, Problem Solving, Critical Thinking, Leadership, Teamwork, Collaboration, Time Management, Attention to Detail, Adaptability, Mentoring, Public Speaking"),

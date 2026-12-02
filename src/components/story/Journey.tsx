@@ -27,9 +27,9 @@ const STOPS: Stop[] = [
     points: [
       'Analysed 1.5 to 2 million UPI, RuPay and IMPS transactions a day.',
       'Behavioural profiling features cut false positives by double-digit percentages.',
-      'Three enterprise dashboards on Power BI and Superset; automated reporting saved 40% of manual effort.',
+      'Three enterprise dashboards on Apache Superset; automated reporting saved 40% of manual effort.',
     ],
-    tags: ['Power BI', 'Apache Superset', 'SQL', 'Python'],
+    tags: ['Apache Superset', 'SQL', 'Python'],
   },
   {
     when: 'Graduated 2024',
