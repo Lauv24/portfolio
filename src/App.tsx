@@ -26,12 +26,12 @@ function App() {
           <a href="mailto:manavhdgandhi@gmail.com">Email me</a>
         </Button>
         <Button asChild variant="outline">
-          <a href="https://github.com/Lauv24" target="_blank" rel="noopener">
+          <a href="https://github.com/Lauv24" target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
         </Button>
         <Button asChild variant="outline">
-          <a href="https://www.linkedin.com/in/manav-gandhi-083a96284" target="_blank" rel="noopener">
+          <a href="https://www.linkedin.com/in/manav-gandhi-083a96284" target="_blank" rel="noopener noreferrer">
             LinkedIn
           </a>
         </Button>
