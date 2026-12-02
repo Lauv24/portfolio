@@ -15,7 +15,7 @@ HERE = Path(__file__).parent
 NAME = "Manav Gandhi"
 HEADLINE = "Data Analyst | Business Analyst | BI Developer | AI Engineer"
 CONTACT = [
-    ("Mumbai, India", None),
+    ("Mumbai, India (IST, UTC+5:30)", None),
     ("+91 8850297701", None),
     ("manavhdgandhi@gmail.com", "mailto:manavhdgandhi@gmail.com"),
     ("linkedin.com/in/manav-gandhi-083a96284", "https://www.linkedin.com/in/manav-gandhi-083a96284"),
@@ -36,12 +36,12 @@ EXPERIENCE = [
         "dates": "Feb 2026 - Present",
         "org": "Lockated / GoPhygital Innovations, Mumbai | Analytics, BI and Automation",
         "bullets": [
-            ("Business analysis:", "defined metrics, event taxonomy, instrumentation logic and chart wireframes for 14+ dashboards across a 15-product SaaS suite before developer handoff; took each build through UAT to production."),
-            ("BI development:", "built 9 operational dashboards (200+ hours, the largest build load on a 5-analyst team) and Looker Studio revenue dashboards tracking INR 144M in active purchase orders across 30+ clients, fed by nightly table rebuilds."),
-            ("AI agents:", "built 2 LLM document agents (PO intake, expense invoices) on Gmail and Zimbra: OCR and LLM extraction into validated rows across 2 entities, content-based classification, duplicate blocking and prompt-injection resistance."),
-            ("CRM and agentic AI:", "built a production CRM from zero (Apps Script REST API, proposal engine, PDF automation) with a self-service BI module, natural-language-to-chart and a Claude API workflow that emails clients on stage changes."),
-            ("Billing automation:", "automated invoicing with 7 triggers across 2 entities (de-duplication, expired-PO recovery, reminders, TAT tracking, daily AWS SES report); merged 3 production databases into a Billing Master refreshed every 15 minutes."),
-            (None, "Designed and delivered an internal hands-on Claude workshop for beginners."),
+            (None, "Defined metrics, event taxonomy, instrumentation logic and chart wireframes for 14+ dashboards across a 15-product SaaS suite; led each build from developer handoff through UAT to production."),
+            (None, "Built 9 operational dashboards (200+ hours, the largest build load on a 5-analyst team) and Looker Studio revenue dashboards tracking INR 144M in active purchase orders across 30+ clients."),
+            (None, "Developed 2 LLM document agents (PO intake, expense invoices) on Gmail and Zimbra that turn scanned PDFs into validated rows across 2 entities, with duplicate blocking and prompt-injection resistance."),
+            (None, "Engineered a production CRM from zero (Apps Script REST API, proposal engine, PDF automation) with a self-service BI module, natural-language-to-chart and a Claude API workflow that emails clients."),
+            (None, "Automated invoicing with 7 triggers across 2 entities (de-duplication, expired-PO recovery, reminders, TAT tracking) and merged 3 production databases into a Billing Master refreshed every 15 minutes."),
+            (None, "Led an internal hands-on Claude workshop, training beginner colleagues to use AI tools in daily work."),
         ],
     },
     {
@@ -57,17 +57,17 @@ EXPERIENCE = [
 
 PROJECTS = [
     ("aireview", "AI code reviewer and GitHub Action", "Python, LLM APIs, SARIF", "github.com/Lauv24/aireview",
-     "Reviews git diffs against team rules and proposes fixes; caught 12/12 planted bugs and 5/5 cross-file bugs on a 14-change benchmark, with zero dependencies and multi-provider LLM fallback."),
+     "Built a reviewer that checks git diffs against team rules and proposes fixes; caught 12/12 planted bugs and 5/5 cross-file bugs on a 14-change benchmark, with multi-provider LLM fallback."),
     ("Spend Reconciliation", "AI data-quality pipeline", "Python, DuckDB SQL, LLMs, Streamlit", "spend-reconciliation.streamlit.app",
      "Automated column mapping, SQL reconciliation and anomaly detection at 99.1% precision and 99.3% recall on 101,000 lines; processed 1,010,000 lines in 13 seconds and caught spend drift (PSI) in 24/24 cases."),
     ("Mnemo", "memory layer for LLM apps", "Python, Qdrant, SQLite, MCP, Streamlit", "mnemo-memory.streamlit.app",
-     "Extracts, updates and recalls user facts across chats; passed 22/23 evaluation scenarios vs 11/22 for a naive baseline, doubled recall precision (0.24 to 0.50) and shipped an MCP server."),
+     "Designed a memory layer that recalls user facts across chats; passed 22/23 evaluation scenarios vs 11/22 for a naive baseline, doubled recall precision (0.24 to 0.50) and shipped an MCP server."),
     ("Drone Security Analyst Agent", "vision AI agent", "Python, Gemini, YOLOv8", "github.com/Lauv24/drone-security-analyst-agent",
-     "Fuses drone telemetry with video frames to log events, raise alerts and answer questions; validated with 42 tests and a 10,000-frame benchmark."),
+     "Built an agent that fuses drone telemetry with video to log events, raise alerts and answer questions; validated with 42 tests and a 10,000-frame benchmark."),
 ]
 
 SKILLS = [
-    ("Data Analysis", "SQL, Python, Pandas, DuckDB, Excel, Google Sheets, statistics, anomaly detection, fraud analytics"),
+    ("Data Analysis", "SQL, Python, Pandas, DuckDB, Excel, Google Workspace, statistics, anomaly detection, fraud analytics"),
     ("Business Intelligence", "Power BI, Looker Studio, Apache Superset, data visualization, dashboard design, KPI definition"),
     ("Business Analysis", "requirements gathering, metric definition, event taxonomy, wireframing, UAT, stakeholder management"),
     ("Soft Skills", "Communication, Problem Solving, Critical Thinking, Leadership, Teamwork, Collaboration, Time Management, Attention to Detail, Adaptability, Mentoring, Public Speaking"),
