@@ -15,7 +15,7 @@ HERE = Path(__file__).parent
 NAME = "Manav Gandhi"
 HEADLINE = "Data Analyst | Business Analyst | BI Developer | AI Engineer"
 CONTACT = [
-    ("Mumbai, India (IST, UTC+5:30)", None),
+    ("Mumbai, India", None),
     ("+91 8850297701", None),
     ("manavhdgandhi@gmail.com", "mailto:manavhdgandhi@gmail.com"),
     ("linkedin.com/in/manav-gandhi-083a96284", "https://www.linkedin.com/in/manav-gandhi-083a96284"),
@@ -124,7 +124,8 @@ def build_pdf(path: Path, size: float) -> int:
         return t
 
     s = [Paragraph(NAME, h1), Spacer(1, 5), Paragraph(HEADLINE, head),
-         Paragraph(" | ".join(link(t, u) if u else esc(t) for t, u in CONTACT), contact)]
+         Paragraph(" | ".join(link(t, u) if u else esc(t) for t, u in CONTACT[:3]), contact),
+         Paragraph(" | ".join(link(t, u) for t, u in CONTACT[3:]), contact)]
     s += section("Summary") + [Paragraph(esc(SUMMARY), body)]
     s += section("Experience")
     for i, job in enumerate(EXPERIENCE):
@@ -233,11 +234,12 @@ def build_docx(path: Path) -> None:
     run(p, NAME, bold=True, size=20)
     p = para()
     run(p, HEADLINE, bold=True, color=blue, size=10.5)
-    p = para()
-    for i, (t, u) in enumerate(CONTACT):
-        if i:
-            run(p, " | ")
-        hyperlink(p, t, u) if u else run(p, t)
+    for group in (CONTACT[:3], CONTACT[3:]):
+        p = para()
+        for i, (t, u) in enumerate(group):
+            if i:
+                run(p, " | ")
+            hyperlink(p, t, u) if u else run(p, t)
 
     heading("Summary")
     run(para(), SUMMARY)
