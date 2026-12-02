@@ -36,12 +36,12 @@ EXPERIENCE = [
         "dates": "Feb 2026 - Present",
         "org": "Lockated / GoPhygital Innovations, Mumbai | Analytics, BI and Automation",
         "bullets": [
-            (None, "Defined metrics, event taxonomy, instrumentation logic and chart wireframes for 14+ dashboards across a 15-product SaaS suite; led each build from developer handoff through UAT to production."),
+            (None, "Led requirements for 14+ dashboards across a 15-product SaaS suite, defining metrics, event taxonomy, instrumentation logic and wireframes, and took each build through UAT to production."),
             (None, "Built 9 operational dashboards (200+ hours, the largest build load on a 5-analyst team) and Looker Studio revenue dashboards tracking INR 144M in active purchase orders across 30+ clients."),
             (None, "Developed 2 LLM document agents (PO intake, expense invoices) on Gmail and Zimbra that turn scanned PDFs into validated rows across 2 entities, with duplicate blocking and prompt-injection resistance."),
             (None, "Engineered a production CRM from zero (Apps Script REST API, proposal engine, PDF automation) with a self-service report builder, natural-language-to-chart and a Claude API workflow that emails clients."),
             (None, "Automated invoicing with 7 triggers across 2 entities (de-duplication, expired-PO recovery, reminders, TAT tracking) and merged 3 production databases into a Billing Master refreshed every 15 minutes."),
-            (None, "Mentored and guided colleagues on dashboards and reporting; led an internal hands-on Claude workshop for beginners."),
+            (None, "Led an internal hands-on Claude workshop for beginners and mentored colleagues on dashboards and reporting."),
         ],
     },
     {
@@ -142,7 +142,6 @@ def build_pdf(path: Path, size: float) -> int:
     s += section("Education")
     for deg, school, yr in EDUCATION:
         s += [row(esc(deg), yr, 0), Paragraph(esc(school), body)]
-    s.append(Paragraph(esc(SCHOOL), body))
     s += section("Certifications") + [Paragraph(esc(CERTS), body)]
     s += section("Leadership") + [Paragraph(esc(LEADERSHIP), body)]
 
@@ -267,7 +266,6 @@ def build_docx(path: Path) -> None:
         run(p, deg, bold=True)
         run(p, f", {school}")
         run(p, "\t" + yr, bold=True)
-    run(para(), SCHOOL)
     heading("Certifications")
     run(para(), CERTS)
     heading("Leadership")
