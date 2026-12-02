@@ -1,50 +1,30 @@
-import { motion } from 'motion/react'
+import { MotionConfig } from 'motion/react'
 
-import { Button } from '@/components/ui/button'
-import { Marquee } from '@/components/ui/marquee'
+import { Hero } from '@/components/hero/Hero'
+import { Backdrop } from '@/components/site/Backdrop'
+import { Nav } from '@/components/site/Nav'
 
-const projects = ['aireview', 'mnemo', 'SpreadSheet-Automation', 'drone-security-analyst-agent']
-
-// Starter page for the setup phase. The real portfolio is built later.
 function App() {
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-8 bg-background px-6 text-foreground">
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: 'easeOut' }}
-        className="max-w-xl text-center"
+    <MotionConfig reducedMotion="user">
+      <a
+        href="#main"
+        className="sr-only z-[60] rounded-lg bg-lime px-4 py-2 text-background focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Manav Gandhi</h1>
-        <p className="mt-4 text-lg text-muted-foreground">
-          AI-native analytics and BI engineer, Mumbai. A new portfolio is on the way.
-        </p>
-      </motion.div>
-
-      <div className="flex flex-wrap justify-center gap-3">
-        <Button asChild>
-          <a href="mailto:manavhdgandhi@gmail.com">Email me</a>
-        </Button>
-        <Button asChild variant="outline">
-          <a href="https://github.com/Lauv24" target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
-        </Button>
-        <Button asChild variant="outline">
-          <a href="https://www.linkedin.com/in/manav-gandhi-083a96284" target="_blank" rel="noopener noreferrer">
-            LinkedIn
-          </a>
-        </Button>
-      </div>
-
-      <Marquee pauseOnHover className="max-w-xl [--duration:25s]">
-        {projects.map((name) => (
-          <span key={name} className="rounded-full border px-4 py-1 text-sm text-muted-foreground">
-            {name}
-          </span>
-        ))}
-      </Marquee>
-    </main>
+        Skip to content
+      </a>
+      <Backdrop />
+      <Nav />
+      <main id="main">
+        <Hero />
+        {/* Next: work demos, projects, rules, experience, contact. */}
+        <section id="work" className="mx-auto max-w-7xl px-4 pb-32 sm:px-6">
+          <div className="rounded-2xl border border-dashed p-10 text-center font-mono text-sm text-muted-foreground">
+            preview build: the six demos, projects, rules, experience and contact come next
+          </div>
+        </section>
+      </main>
+    </MotionConfig>
   )
 }
 
