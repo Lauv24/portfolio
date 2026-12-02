@@ -86,9 +86,16 @@ export function CountUp({ value, duration = 1.4 }: { value: string; duration?: n
     return () => c.stop()
   }, [seen, animated, value, duration])
 
+  // The invisible copy holds the final width, so the count-up never re-wraps text
+  // and shifts the page while someone is scrolling to a section below.
   return (
-    <span ref={ref} className="tabular-nums">
-      {value}
+    <span className="inline-grid tabular-nums">
+      <span aria-hidden className="invisible [grid-area:1/1]">
+        {value}
+      </span>
+      <span ref={ref} className="[grid-area:1/1]">
+        {value}
+      </span>
     </span>
   )
 }

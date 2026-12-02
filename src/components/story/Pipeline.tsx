@@ -259,16 +259,18 @@ function Rail({ active, target }: { active: number; target: React.RefObject<HTML
         className="absolute inset-0 origin-top"
         style={{ scaleY: reduce ? 1 : p, background: 'linear-gradient(#2dd4bf, #a78bfa 35%, #ffb454 62%, #c6f432 88%)' }}
       />
-      {/* data packets streaming down the pipe */}
-      {[0, 1, 2, 3, 4].map((k) => (
-        <div
-          key={k}
-          className="absolute inset-0 animate-[travel_9s_linear_infinite]"
-          style={{ animationDelay: `${-k * 1.8}s`, animationPlayState: live ? 'running' : 'paused' }}
-        >
-          <span className="absolute -left-[2px] size-[5px] rounded-full bg-white/50" />
-        </div>
-      ))}
+      {/* data packets streaming down the pipe. Clipped, or their slide adds blank page below the footer */}
+      <div className="absolute inset-y-0 -left-1 w-[9px] overflow-hidden">
+        {[0, 1, 2, 3, 4].map((k) => (
+          <div
+            key={k}
+            className="absolute inset-0 animate-[travel_9s_linear_infinite]"
+            style={{ animationDelay: `${-k * 1.8}s`, animationPlayState: live ? 'running' : 'paused' }}
+          >
+            <span className="absolute left-[2px] size-[5px] rounded-full bg-white/50" />
+          </div>
+        ))}
+      </div>
       {/* the head: follows your scroll and changes shape per stage */}
       <motion.div style={{ y: reduce ? 0 : y }} className="absolute -top-4 -left-4">
         <motion.div
