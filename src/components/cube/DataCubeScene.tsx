@@ -191,7 +191,7 @@ export default function DataCubeScene({
   active: boolean
   cheap: boolean
 }) {
-  const maxDpr = cheap ? 1 : 1.35
+  const maxDpr = 1
   const [dpr, setDpr] = useState(maxDpr)
   return (
     <Canvas
@@ -206,7 +206,7 @@ export default function DataCubeScene({
       <pointLight position={[-4, 2, -3]} intensity={18} color="#2dd4bf" distance={12} />
       <pointLight position={[0, -2, 3]} intensity={10} color="#c6f432" distance={8} />
       {/* studio lighting built from shapes: no HDR file to download */}
-      <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(maxDpr)} />
+      <PerformanceMonitor onDecline={() => setDpr(0.75)} onIncline={() => setDpr(maxDpr)} />
       <Environment resolution={128} frames={1}>
         <Lightformer form="rect" intensity={3} position={[0, 5, -6]} scale={[10, 3, 1]} />
         <Lightformer form="rect" intensity={1.5} color="#c6f432" position={[-6, 1, 2]} rotation-y={Math.PI / 2} scale={[6, 2, 1]} />
@@ -216,7 +216,7 @@ export default function DataCubeScene({
         <Blocks progress={progress} />
         <Glass progress={progress} cheap={cheap} />
       </Rig>
-      <Sparkles count={cheap ? 30 : 60} scale={[12, 7, 10]} size={2.2} speed={0.35} opacity={0.5} color="#c6f432" />
+      <Sparkles count={cheap ? 24 : 40} scale={[12, 7, 10]} size={2.2} speed={0.35} opacity={0.5} color="#c6f432" />
     </Canvas>
   )
 }

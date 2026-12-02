@@ -3,7 +3,6 @@ import { MotionConfig } from 'motion/react'
 import { DataCube } from '@/components/cube/DataCube'
 import { Hero } from '@/components/hero/Hero'
 import { Backdrop } from '@/components/site/Backdrop'
-import { Effects } from '@/components/site/Effects'
 import { Nav } from '@/components/site/Nav'
 
 function App() {
@@ -16,7 +15,6 @@ function App() {
         Skip to content
       </a>
       <Backdrop />
-      <Effects />
       <Nav />
       <main id="main">
         <Hero />

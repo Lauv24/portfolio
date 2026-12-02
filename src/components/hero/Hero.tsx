@@ -111,7 +111,7 @@ export function Hero() {
             brightness={0.9}
             layers={1}
             opacity={0.6}
-            dpr={1}
+            dpr={0.5}
             mouseInteraction
           />
         </Suspense>
@@ -217,7 +217,6 @@ export function Hero() {
           <TiltCard className="rounded-2xl" max={6}>
             <ChaosBoard />
             <BorderBeam size={120} duration={7} colorFrom="#c6f432" colorTo="#2dd4bf" borderWidth={1.5} />
-            <BorderBeam size={120} duration={7} delay={3.5} colorFrom="#2dd4bf" colorTo="#c6f432" borderWidth={1.5} />
           </TiltCard>
         </motion.div>
       </div>

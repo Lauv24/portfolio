@@ -35,7 +35,8 @@ function useIsSmall() {
   return small
 }
 
-/** True once the hero intro is over and the browser is idle, so the 3D scene's shader compile never lands on it. */
+/** True once the hero intro is over and the browser is idle. The 3D scene is built then (it sleeps until
+ * scrolled to), so neither the intro nor the scroll ever pays for its shader compile. */
 function useAfterIntro(ms = 3800) {
   const [ok, setOk] = useState(false)
   useEffect(() => {
@@ -63,7 +64,6 @@ export function DataCube() {
   const reduce = useReducedMotion()
   const small = useIsSmall()
   const section = useRef<HTMLElement>(null)
-  const near = useInView(section, { margin: '800px 0px 800px 0px' })
   const afterIntro = useAfterIntro()
   const visible = useInView(section, { margin: '100px 0px 100px 0px' })
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] })
@@ -88,7 +88,7 @@ export function DataCube() {
       <div className={cn('overflow-hidden', reduce ? 'relative min-h-[80vh]' : 'sticky top-0 h-dvh')}>
         {/* the 3D scene */}
         <div className="absolute inset-0 max-md:top-[42%] max-md:bottom-[6%] md:left-[30%]">
-          {near && afterIntro && (
+          {afterIntro && (
             <Suspense fallback={null}>
               <DataCubeScene progress={progress} active={visible} cheap={small} />
             </Suspense>
