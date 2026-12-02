@@ -70,7 +70,7 @@ SKILLS = [
     ("Data Analysis", "SQL, Python, Pandas, DuckDB, Excel, Google Sheets, statistics, anomaly detection, fraud analytics"),
     ("Business Intelligence", "Power BI, Looker Studio, Apache Superset, data visualization, dashboard design, KPI definition"),
     ("Business Analysis", "requirements gathering, metric definition, event taxonomy, wireframing, UAT, stakeholder management"),
-    ("Soft Skills", "communication, problem solving, leadership, teamwork, cross-functional collaboration, mentoring, presentation"),
+    ("Soft Skills", "Communication, Problem Solving, Critical Thinking, Leadership, Teamwork, Collaboration, Time Management, Attention to Detail, Adaptability, Mentoring, Public Speaking"),
     ("AI and Automation", "LLM agents, Claude API, prompt engineering, RAG, vector search, MCP, OCR, n8n, Apps Script"),
     ("Data Engineering", "MySQL, MS SQL Server, Supabase, SQLite, ETL, REST APIs, JavaScript, Streamlit, Git, GitHub Actions"),
 ]
