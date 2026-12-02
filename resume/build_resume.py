@@ -16,7 +16,7 @@ NAME = "Manav Gandhi"
 HEADLINE = "Data Analyst | Business Analyst | BI Developer | AI Engineer"
 CONTACT = [
     ("Mumbai, India", None),
-    ("+91 88502 97701", None),
+    ("+91 8850297701", None),
     ("manavhdgandhi@gmail.com", "mailto:manavhdgandhi@gmail.com"),
     ("linkedin.com/in/manav-gandhi-083a96284", "https://www.linkedin.com/in/manav-gandhi-083a96284"),
     ("github.com/Lauv24", "https://github.com/Lauv24"),
@@ -70,6 +70,7 @@ SKILLS = [
     ("Data Analysis", "SQL, Python, Pandas, DuckDB, Excel, Google Sheets, statistics, anomaly detection, fraud analytics"),
     ("Business Intelligence", "Power BI, Looker Studio, Apache Superset, data visualization, dashboard design, KPI definition"),
     ("Business Analysis", "requirements gathering, metric definition, event taxonomy, wireframing, UAT, stakeholder management"),
+    ("Soft Skills", "communication, problem solving, leadership, teamwork, cross-functional collaboration, mentoring, presentation"),
     ("AI and Automation", "LLM agents, Claude API, prompt engineering, RAG, vector search, MCP, OCR, n8n, Apps Script"),
     ("Data Engineering", "MySQL, MS SQL Server, Supabase, SQLite, ETL, REST APIs, JavaScript, Streamlit, Git, GitHub Actions"),
 ]
