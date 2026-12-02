@@ -1,0 +1,4 @@
+Source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+Commit: 1edeab8d34078fe4d785c80889de447ed1c9fa86 (.claude/skills/ui-ux-pro-max)
+License: MIT
+Reviewed 2026-12-02: SKILL.md and references read in full; scripts are stdlib-only, no network, no subprocess, write only under --output-dir. tests/ omitted.
