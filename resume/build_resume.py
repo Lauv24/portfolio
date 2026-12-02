@@ -39,9 +39,9 @@ EXPERIENCE = [
             (None, "Defined metrics, event taxonomy, instrumentation logic and chart wireframes for 14+ dashboards across a 15-product SaaS suite; led each build from developer handoff through UAT to production."),
             (None, "Built 9 operational dashboards (200+ hours, the largest build load on a 5-analyst team) and Looker Studio revenue dashboards tracking INR 144M in active purchase orders across 30+ clients."),
             (None, "Developed 2 LLM document agents (PO intake, expense invoices) on Gmail and Zimbra that turn scanned PDFs into validated rows across 2 entities, with duplicate blocking and prompt-injection resistance."),
-            (None, "Engineered a production CRM from zero (Apps Script REST API, proposal engine, PDF automation) with a self-service BI module, natural-language-to-chart and a Claude API workflow that emails clients."),
+            (None, "Engineered a production CRM from zero (Apps Script REST API, proposal engine, PDF automation) with a self-service report builder, natural-language-to-chart and a Claude API workflow that emails clients."),
             (None, "Automated invoicing with 7 triggers across 2 entities (de-duplication, expired-PO recovery, reminders, TAT tracking) and merged 3 production databases into a Billing Master refreshed every 15 minutes."),
-            (None, "Led an internal hands-on Claude workshop, training beginner colleagues to use AI tools in daily work."),
+            (None, "Mentored and guided colleagues on dashboards and reporting, and led an internal hands-on Claude workshop training beginners to use AI tools."),
         ],
     },
     {
@@ -68,7 +68,7 @@ PROJECTS = [
 
 SKILLS = [
     ("Data Analysis", "SQL, Python, Pandas, DuckDB, Excel, Google Workspace, statistics, anomaly detection, fraud analytics"),
-    ("Business Intelligence", "Power BI, Looker Studio, Apache Superset, data visualization, dashboard design, KPI definition"),
+    ("Business Intelligence", "Power BI, Tableau, Looker Studio, Apache Superset, data visualization, dashboard design, KPI definition"),
     ("Business Analysis", "requirements gathering, metric definition, event taxonomy, wireframing, UAT, stakeholder management"),
     ("Soft Skills", "Communication, Problem Solving, Critical Thinking, Leadership, Teamwork, Collaboration, Time Management, Attention to Detail, Adaptability, Mentoring, Public Speaking"),
     ("AI and Automation", "LLM agents, Claude API, prompt engineering, RAG, vector search, MCP, OCR, n8n, Apps Script"),
@@ -76,7 +76,7 @@ SKILLS = [
 ]
 
 EDUCATION = [
-    ("Bachelor of Engineering, Computer Science (Honors: Cyber Security)", "A.P. Shah Institute of Technology, Mumbai University | CGPA 8.40", "2024"),
+    ("Bachelor of Engineering, Computer Science (Honors: Cyber Security)", "A.P. Shah Institute of Technology, Mumbai University | CGPA 8.40", "Aug 2024"),
 ]
 SCHOOL = "HSC, KJ Somaiya College of Science and Commerce (2020) | SSC, DAV Public School, Airoli (2018)"
 
