@@ -26,7 +26,7 @@ CONTACT = [
 SUMMARY = (
     "AI-native Data Analyst and AI Engineer with 1.5+ years of experience across payments fraud analytics (NPCI) and SaaS "
     "operations (Lockated). Skilled in SQL, Python, statistical analysis, data interpretation and data storytelling, "
-    "with hands-on business analysis, data strategy and production LLM agents. Author of 4 "
+    "with hands-on experience in business analysis, data strategy and production LLM agents. Author of 4 "
     "open-source AI tools with published benchmarks."
 )
 
@@ -39,9 +39,9 @@ EXPERIENCE = [
             (None, "Led data strategy and requirements for 14+ dashboards across a 15-product SaaS suite, defining metrics, event taxonomy, instrumentation logic and wireframes, and took each build through UAT to production."),
             (None, "Built 9 operational dashboards (200+ hours, the largest build load on a 5-analyst team) and Looker Studio revenue dashboards tracking INR 144M in active purchase orders across 30+ clients."),
             (None, "Developed 2 LLM document agents (PO intake, expense invoices) on Gmail and Zimbra that turn scanned PDFs into validated rows across 2 entities, with duplicate blocking and prompt-injection resistance."),
-            (None, "Engineered a production CRM from zero (Apps Script REST API, proposal engine, PDF automation) with a self-service report builder, natural-language-to-chart and a Claude API workflow that emails clients."),
+            (None, "Engineered a production CRM from scratch (Apps Script REST API, proposal engine, PDF automation) with a self-service report builder, natural-language-to-chart and a Claude API workflow that emails clients."),
             (None, "Automated invoicing with 7 triggers across 2 entities (de-duplication, expired-PO recovery, reminders, TAT tracking) and merged 3 production databases into a Billing Master refreshed every 15 minutes."),
-            (None, "Led an internal hands-on Claude workshop for beginners and mentored colleagues on dashboards and reporting."),
+            (None, "Ran a hands-on Claude AI workshop for colleagues new to AI, and mentored teammates on dashboards and reporting."),
         ],
     },
     {
@@ -81,7 +81,7 @@ EDUCATION = [
 SCHOOL = "HSC, KJ Somaiya College of Science and Commerce (2020) | SSC, DAV Public School, Airoli (2018)"
 
 CERTS = "Data Analysis and Visualization (Accenture) | Power BI Simulation (PwC) | AWS Data Analytics (AICTE) | Career Essentials in Generative AI (Microsoft)"
-LEADERSHIP = "School Captain and College Captain, football captain at both | Volunteer, Arham Yuva Seva Group (2 years)"
+LEADERSHIP = "School Captain and College Captain; captained the football team at both | Ran a hands-on Claude AI workshop for colleagues at Lockated | Volunteer, Arham Yuva Seva Group (2 years)"
 
 BLUE_HEX = "1F3F8F"
 
