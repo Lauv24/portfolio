@@ -171,9 +171,11 @@ html.light {
   --coral: #c92a2a;
   color-scheme: light;
 }
-/* colour changes glide when you flip the theme, but never on first paint */
-html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
-  transition: background-color .35s ease, border-color .35s ease, color .35s ease, fill .35s ease !important;
+/* theme switch: the browser snapshots the page and the new theme grows out of the button as a circle (see lib/theme.ts) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @layer base {

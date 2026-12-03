@@ -209,7 +209,10 @@ function ThemeToggle() {
   return (
     <button
       type="button"
-      onClick={toggleTheme}
+      onClick={(e) => {
+        const r = e.currentTarget.getBoundingClientRect()
+        toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 })
+      }}
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
       className="relative grid size-10 place-items-center overflow-hidden rounded-xl border border-white/10 text-muted-foreground transition-colors hover:border-lime/50 hover:text-lime"
