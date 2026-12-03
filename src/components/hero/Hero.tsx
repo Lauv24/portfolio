@@ -83,10 +83,10 @@ function Reveal({ children, delay = 0, className }: { children: ReactNode; delay
 }
 
 const ROLES = [
-  ['Data Analyst', '#2dd4bf'],
-  ['Business Analyst', '#a78bfa'],
-  ['BI Developer', '#ffb454'],
-  ['AI Engineer', '#c6f432'],
+  ['Data Analyst', 'var(--teal)'],
+  ['Business Analyst', 'var(--violet)'],
+  ['BI Developer', 'var(--amber)'],
+  ['AI Engineer', 'var(--lime)'],
 ] as const
 
 /** All four roles, always visible; a highlight walks across them so the eye reads each one. */
@@ -105,9 +105,9 @@ function RoleLine() {
           key={r}
           className="relative rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors duration-500 sm:text-sm"
           style={{
-            borderColor: on === i ? c : 'rgba(255,255,255,.12)',
+            borderColor: on === i ? c : 'color-mix(in srgb, var(--color-white) 12%, transparent)',
             color: on === i ? c : 'var(--muted-foreground)',
-            background: on === i ? c + '14' : 'transparent',
+            background: on === i ? `color-mix(in srgb, ${c} 8%, transparent)` : 'transparent',
           }}
         >
           {r}
@@ -256,7 +256,7 @@ export function Hero() {
           <div aria-hidden className="absolute -inset-8 -z-10 rounded-[2rem] bg-lime/15 blur-3xl" />
           <TiltCard className="rounded-2xl" max={6}>
             <ChaosBoard />
-            <BorderBeam size={120} duration={7} colorFrom="#c6f432" colorTo="#2dd4bf" borderWidth={1.5} />
+            <BorderBeam size={120} duration={7} colorFrom="#c6f432" colorTo="var(--teal)" borderWidth={1.5} />
           </TiltCard>
         </motion.div>
       </div>

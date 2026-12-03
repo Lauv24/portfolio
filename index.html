@@ -12,6 +12,15 @@
     <meta property="og:title" content="Manav Gandhi | Data Analyst, Business Analyst, BI Developer &amp; AI Engineer" />
     <meta property="og:description" content="I take data from raw to running: analysis, specs, dashboards and AI agents. Fraud analytics at NPCI, automation and LLM agents at Lockated." />
     <meta name="twitter:card" content="summary" />
+    <script>
+      // apply the saved theme before first paint, so there is no flash
+      try {
+        if (localStorage.getItem('mg-theme') === 'light') {
+          document.documentElement.classList.replace('dark', 'light')
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f5f6f1')
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
