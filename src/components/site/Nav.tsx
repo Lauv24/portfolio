@@ -108,14 +108,14 @@ export function Nav() {
 
 const HINT_KEY = 'mg-jump-hint-seen'
 
-/** The search / jump button. On a first visit it pulses and a small card points at it, so people know it exists. */
+/** The search / jump button. Its "/" key glows now and then so it never goes unnoticed, and once per visit a small card points at it. */
 function JumpButton() {
   const [hint, setHint] = useState(false)
   // a keyboard and mouse, so "/" is worth mentioning
   const [keys] = useState(() => matchMedia('(pointer: fine)').matches)
 
   const done = () => {
-    localStorage.setItem(HINT_KEY, '1')
+    sessionStorage.setItem(HINT_KEY, '1')
     setHint(false)
   }
   const open = () => {
@@ -124,7 +124,7 @@ function JumpButton() {
   }
 
   useEffect(() => {
-    if (localStorage.getItem(HINT_KEY)) return
+    if (sessionStorage.getItem(HINT_KEY)) return
     const show = window.setTimeout(() => setHint(true), 2200)
     const hide = window.setTimeout(done, 2200 + 9000)
     const onKey = (e: KeyboardEvent) => {
@@ -147,13 +147,15 @@ function JumpButton() {
         title="Search and jump anywhere (/ or Ctrl+K)"
         className={cn(
           'relative inline-flex h-10 items-center gap-2 rounded-xl border text-xs transition-colors hover:border-lime/50 hover:text-lime max-md:w-10 max-md:justify-center md:px-3',
-          hint ? 'border-lime/60 text-lime' : 'border-white/10 text-muted-foreground',
+          hint ? 'border-lime/60 text-lime' : 'border-lime/25 text-foreground/80',
         )}
       >
         {hint && <span aria-hidden className="absolute -inset-1 animate-ping rounded-2xl border border-lime/50 motion-reduce:hidden" />}
-        <Search className="size-4 md:size-3.5" aria-hidden />
+        <Search className="size-4 text-lime md:size-3.5" aria-hidden />
+        {/* phones: a small live dot says "this does something" */}
+        <span aria-hidden className="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-lime motion-safe:animate-pulse md:hidden" />
         <span className="hidden md:inline">Jump to</span>
-        <kbd className="hidden rounded border border-white/15 px-1.5 font-mono leading-5 md:inline">/</kbd>
+        <kbd className="hidden rounded border border-lime/40 px-1.5 font-mono leading-5 text-lime motion-safe:animate-[keyglow_4s_ease-in-out_infinite] md:inline">/</kbd>
       </button>
       <AnimatePresence>
         {hint && (
