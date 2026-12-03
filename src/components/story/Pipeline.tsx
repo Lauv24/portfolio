@@ -41,7 +41,7 @@ const STAGES: StageDef[] = [
     n: '01',
     stage: 'Collect & clean',
     role: 'Data Analyst',
-    color: '#2dd4bf',
+    color: 'var(--teal)',
     line: "Find the pattern in millions of rows, and the one row that doesn't fit it.",
     stats: [
       ['1.5–2M', 'transactions a day at NPCI'],
@@ -70,7 +70,7 @@ const STAGES: StageDef[] = [
     n: '02',
     stage: 'Define & spec',
     role: 'Business Analyst',
-    color: '#a78bfa',
+    color: 'var(--violet)',
     line: 'Turn a vague ask into a spec a developer can build without guessing.',
     stats: [
       ['15', 'products in the suite I specify for'],
@@ -105,7 +105,7 @@ const STAGES: StageDef[] = [
     n: '03',
     stage: 'Visualise',
     role: 'BI Developer',
-    color: '#ffb454',
+    color: 'var(--amber)',
     line: 'Dashboards people actually open, and a studio so they can build their own.',
     stats: [
       ['9', 'dashboards to production, ~200+ hours'],
@@ -145,7 +145,7 @@ const STAGES: StageDef[] = [
     n: '04',
     stage: 'Automate with AI',
     role: 'AI Engineer',
-    color: '#c6f432',
+    color: 'var(--lime)',
     line: 'Agents that read the documents nobody wants to, and tools that check the code before it ships.',
     stats: [
       ['2', 'document agents in production'],
@@ -257,7 +257,7 @@ function Rail({ active, target }: { active: number; target: React.RefObject<HTML
       <div className="absolute inset-0 bg-white/10" />
       <motion.div
         className="absolute inset-0 origin-top"
-        style={{ scaleY: reduce ? 1 : p, background: 'linear-gradient(#2dd4bf, #a78bfa 35%, #ffb454 62%, #c6f432 88%)' }}
+        style={{ scaleY: reduce ? 1 : p, background: 'linear-gradient(var(--teal), var(--violet) 35%, var(--amber) 62%, var(--lime) 88%)' }}
       />
       {/* data packets streaming down the pipe. Clipped, or their slide adds blank page below the footer */}
       <div className="absolute inset-y-0 -left-1 w-[9px] overflow-hidden">
@@ -274,7 +274,7 @@ function Rail({ active, target }: { active: number; target: React.RefObject<HTML
       {/* the head: follows your scroll and changes shape per stage */}
       <motion.div style={{ y: reduce ? 0 : y }} className="absolute -top-4 -left-4">
         <motion.div
-          animate={{ backgroundColor: color, boxShadow: `0 0 24px 6px ${color}66` }}
+          animate={{ backgroundColor: color, boxShadow: `0 0 24px 6px color-mix(in srgb, ${color} 40%, transparent)` }}
           transition={{ duration: 0.5 }}
           className="grid size-8 place-items-center rounded-full text-background"
         >
@@ -417,7 +417,7 @@ function Stage({ s, i }: { s: StageDef; i: number }) {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, ease, delay: 0.1 + k * 0.08 }}
                 className="border-l pl-3"
-                style={{ borderColor: s.color + '55' }}
+                style={{ borderColor: `color-mix(in srgb, ${s.color} 33%, transparent)` }}
               >
                 <dt className="sr-only">{l}</dt>
                 <dd>

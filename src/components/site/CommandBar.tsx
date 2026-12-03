@@ -1,11 +1,12 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowRight, Check, Copy, CornerDownLeft, ExternalLink, FileText, Phone, Search } from 'lucide-react'
+import { ArrowRight, Check, Copy, CornerDownLeft, ExternalLink, FileText, Phone, Search, SunMoon } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
 import { GithubIcon, LinkedinIcon } from '@/components/site/BrandIcons'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { openResume } from '@/lib/resume'
 import { CONTACT } from '@/lib/site'
+import { toggleTheme } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 
 const EVT = 'mg:open-commands'
@@ -25,13 +26,14 @@ const open = (url: string) => () => {
 const dot = (c: string) => <span className="size-2 rounded-full" style={{ background: c }} />
 
 const CMDS: Cmd[] = [
-  { id: 'analyst', group: 'Jump to', label: 'Data Analyst', hint: 'stage 01', keys: 'analyst data sql fraud npci', icon: dot('#2dd4bf'), run: go('analyst') },
-  { id: 'ba', group: 'Jump to', label: 'Business Analyst', hint: 'stage 02', keys: 'ba business spec requirements', icon: dot('#a78bfa'), run: go('ba') },
-  { id: 'bi', group: 'Jump to', label: 'BI Developer', hint: 'stage 03', keys: 'bi dashboards power looker', icon: dot('#ffb454'), run: go('bi') },
-  { id: 'ai', group: 'Jump to', label: 'AI Engineer', hint: 'stage 04', keys: 'ai agents llm claude open source', icon: dot('#c6f432'), run: go('ai') },
+  { id: 'analyst', group: 'Jump to', label: 'Data Analyst', hint: 'stage 01', keys: 'analyst data sql fraud npci', icon: dot('var(--teal)'), run: go('analyst') },
+  { id: 'ba', group: 'Jump to', label: 'Business Analyst', hint: 'stage 02', keys: 'ba business spec requirements', icon: dot('var(--violet)'), run: go('ba') },
+  { id: 'bi', group: 'Jump to', label: 'BI Developer', hint: 'stage 03', keys: 'bi dashboards power looker', icon: dot('var(--amber)'), run: go('bi') },
+  { id: 'ai', group: 'Jump to', label: 'AI Engineer', hint: 'stage 04', keys: 'ai agents llm claude open source', icon: dot('var(--lime)'), run: go('ai') },
   { id: 'toolbox', group: 'Jump to', label: 'Toolbox', hint: 'skills', keys: 'skills tools stack', icon: <ArrowRight />, run: go('toolbox') },
   { id: 'experience', group: 'Jump to', label: 'Experience', hint: 'timeline', keys: 'experience jobs education', icon: <ArrowRight />, run: go('experience') },
   { id: 'contact', group: 'Jump to', label: 'Contact', keys: 'contact hire', icon: <ArrowRight />, run: go('contact') },
+  { id: 'theme', group: 'Do', label: 'Switch light / dark theme', keys: 'theme light dark mode colour color', icon: <SunMoon />, run: () => toggleTheme() },
   { id: 'resume', group: 'Do', label: 'Open resume', keys: 'resume cv pdf', icon: <FileText />, run: () => openResume() },
   { id: 'email', group: 'Do', label: 'Copy email', hint: CONTACT.email, keys: 'email mail copy', icon: <Copy />, run: copy(CONTACT.email, 'Email copied') },
   { id: 'phone', group: 'Do', label: 'Copy phone', hint: CONTACT.phoneDisplay, keys: 'phone call number copy', icon: <Phone />, run: copy(CONTACT.phone, 'Phone copied') },
