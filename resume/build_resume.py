@@ -15,7 +15,7 @@ HERE = Path(__file__).parent
 NAME = "Manav Gandhi"
 HEADLINE = "Data Analyst | Business Analyst | BI Developer | AI Engineer"
 CONTACT = [
-    ("Mumbai, India", None),
+    ("Mumbai, India (IST)", None),
     ("+91 8850297701", None),
     ("manavhdgandhi@gmail.com", "mailto:manavhdgandhi@gmail.com"),
     ("linkedin.com/in/manav-gandhi-083a96284", "https://www.linkedin.com/in/manav-gandhi-083a96284"),
@@ -59,7 +59,7 @@ PROJECTS = [
     ("aireview", "AI code reviewer and GitHub Action", "Python, LLM APIs, SARIF", "github.com/Lauv24/aireview",
      "Built a tool that reviews git changes against team rules and suggests fixes, with fallback across LLM providers; caught 12/12 planted bugs and 5/5 cross-file bugs in a 14-change benchmark."),
     ("LLM from scratch", "GPT transformer built by hand", "Python, PyTorch, CUDA", "github.com/Lauv24/llm-from-scratch",
-     "Hand-wrote a BPE tokenizer and 3.4M-parameter GPT, trained on 61M tokens; RoPE/SwiGLU cut loss 2.9% vs GPT-2 style."),
+     "Implemented a BPE tokenizer and 3.4M-parameter GPT, trained on 61M tokens; RoPE/SwiGLU cut loss 2.9% vs GPT-2 style."),
     ("Spend Reconciliation", "AI data-quality pipeline", "Python, DuckDB SQL, LLMs, Streamlit", "spend-reconciliation.streamlit.app",
      "Automated column mapping, SQL reconciliation and anomaly detection, reaching 99.1% precision and 99.3% recall on 101,000 lines; processed 1,010,000 lines in 13 seconds and detected spend drift (PSI) in 24/24 cases."),
     ("Mnemo", "memory layer for LLM apps", "Python, Qdrant, SQLite, MCP, Streamlit", "mnemo-memory.streamlit.app",
@@ -73,7 +73,7 @@ SKILLS = [
     ("Business Intelligence", "Power BI, Tableau, Looker Studio, Apache Superset, data visualization, dashboard design, KPIs"),
     ("Business Analysis", "requirements gathering, metric definition, event taxonomy, wireframing, UAT, stakeholder management"),
     ("Soft Skills", "Communication, Problem Solving, Critical Thinking, Leadership, Teamwork, Collaboration, Time Management, Attention to Detail, Adaptability, Mentoring, Public Speaking"),
-    ("AI and Automation", "LLM agents, Claude API, PyTorch, prompt engineering, RAG, vector search, MCP, OCR, n8n, Apps Script"),
+    ("AI and Automation", "LLM agents, Claude API, PyTorch, deep learning, prompt engineering, RAG, vector search, MCP, OCR, n8n, Apps Script"),
     ("Data Engineering", "MySQL, MS SQL Server, Supabase, SQLite, ETL, REST APIs, JavaScript, Streamlit, Git, GitHub Actions"),
 ]
 
