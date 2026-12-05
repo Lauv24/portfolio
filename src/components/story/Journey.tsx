@@ -10,7 +10,7 @@ const STOPS: Stop[] = [
     when: 'Feb 2026 — now',
     role: 'Data Management Executive',
     org: 'Lockated / GoPhygital Innovations · Mumbai',
-    color: '#c6f432',
+    color: 'var(--lime)',
     points: [
       'Own analytics for a 15-product suite: metrics, events, instrumentation and chart specs. 14+ dashboards specified.',
       'Largest individual build load on a 5-analyst team: 9 dashboards to production, about 200+ hours.',
@@ -23,7 +23,7 @@ const STOPS: Stop[] = [
     when: 'Dec 2024 — Dec 2025',
     role: 'Data Analyst, Fraud & Payment Analytics',
     org: 'NPCI · Mumbai · paid internship',
-    color: '#ff6b6b',
+    color: 'var(--coral)',
     points: [
       'Analysed 1.5 to 2 million UPI, RuPay and IMPS transactions a day.',
       'Behavioural profiling features cut false positives by double-digit percentages.',
@@ -35,7 +35,7 @@ const STOPS: Stop[] = [
     when: 'Graduated 2024',
     role: 'BE Computer Science, Honors in Cyber Security',
     org: 'A.P. Shah Institute of Technology · CGPA 8.40',
-    color: '#2dd4bf',
+    color: 'var(--teal)',
     points: ['Certifications from Accenture, PwC, AICTE and Microsoft.'],
   },
 ]
@@ -49,7 +49,7 @@ export function Journey() {
   return (
     <section className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32">
       <span id="experience" className="block scroll-mt-6" />
-      <Kicker n="07" color="#ff6b6b">
+      <Kicker n="07" color="var(--coral)">
         experience
       </Kicker>
       <SplitTitle text="Payments at national scale, then everything at a SaaS." className="mt-5 max-w-4xl text-4xl leading-[1.05] sm:text-6xl" />
@@ -59,7 +59,7 @@ export function Journey() {
         <motion.div
           aria-hidden
           style={{ scaleY: reduce ? 1 : line }}
-          className="absolute top-2 bottom-2 left-[7px] w-px origin-top bg-gradient-to-b from-lime via-[#ff6b6b] to-[#2dd4bf] sm:left-[11px]"
+          className="absolute top-2 bottom-2 left-[7px] w-px origin-top bg-gradient-to-b from-lime via-(--coral) to-(--teal) sm:left-[11px]"
         />
         {STOPS.map((s) => (
           <motion.li
@@ -73,7 +73,7 @@ export function Journey() {
             <span
               aria-hidden
               className="absolute top-1.5 -left-8 size-[15px] rounded-full border-2 bg-background sm:-left-12 sm:size-[23px]"
-              style={{ borderColor: s.color, boxShadow: `0 0 20px ${s.color}66` }}
+              style={{ borderColor: s.color, boxShadow: `0 0 20px color-mix(in srgb, ${s.color} 40%, transparent)` }}
             />
             <p className="font-mono text-sm" style={{ color: s.color }}>
               {s.when}
