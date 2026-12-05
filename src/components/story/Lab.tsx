@@ -233,6 +233,42 @@ export function MnemoCard({ className }: { className?: string }) {
   )
 }
 
+const LLM: Line[] = [
+  ['$ python generate.py --run modern_6L --prompt "Once upon a time"', 'text-foreground'],
+  ['run modern_6L: iter 7500, best val loss 1.7392', 'text-muted-foreground/60'],
+  [''],
+  ['Once upon a time, there was a little girl named Lily. She lived in a', 'text-[#60a5fa]'],
+  ['pretty house with her mommy and daddy. Lily had a big, red ball that', 'text-[#60a5fa]'],
+  ['she loved to play with.', 'text-[#60a5fa]'],
+  ['One day, Lily\'s ball rolled to the park. Lily was very happy. ...', 'text-[#60a5fa]'],
+  [''],
+  ['val loss on 5.48M held-out tokens', 'text-foreground'],
+  ['  bigram baseline     3.597'],
+  ['  GPT-2 style         1.769'],
+  ['  modern (RoPE etc.)  1.717   2.9% lower, same size and data', 'text-ok'],
+]
+
+export function LlmCard({ className }: { className?: string }) {
+  return (
+    <Card glow="#60a5fa" className={className}>
+      <div className="grid gap-6 xl:grid-cols-[0.9fr_1.5fr]">
+        <div className="flex flex-col">
+          <Head
+            name="LLM from scratch"
+            tag="open source · GPT built by hand"
+            color="#60a5fa"
+            line="A small GPT trained on a 2 GB laptop GPU. Hand-written BPE tokenizer, attention, RoPE, RMSNorm, SwiGLU and KV cache in plain PyTorch, and a fair GPT-2 vs LLaMA-style comparison."
+          />
+          <Stats color="#60a5fa" items={[['3.4M', 'parameters'], ['61M', 'training tokens'], ['29', 'tests']]} />
+          <p className="relative mt-3 font-mono text-[11px] text-muted-foreground">PyTorch · TinyStories · MX330 2 GB · no Hugging Face</p>
+          <Links repo="https://github.com/Lauv24/llm-from-scratch" extra={['Results', 'https://github.com/Lauv24/llm-from-scratch#results']} />
+        </div>
+        <Terminal title="llm-from-scratch" lines={LLM} speed={130} className="self-start" />
+      </div>
+    </Card>
+  )
+}
+
 export function DroneCard({ className }: { className?: string }) {
   return (
     <Card glow="#ffb454" className={className}>
