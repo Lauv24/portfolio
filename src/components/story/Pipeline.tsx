@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 
 import { CountUp } from './fx'
 import { ease, SplitTitle } from './kit'
-import { AireviewCard, Card, DroneCard, MnemoCard, SpendCard } from './Lab'
+import { AireviewCard, Card, DroneCard, LlmCard, MnemoCard, SpendCard } from './Lab'
 import { AutomateViz, BuildViz, DetectViz, SpecViz } from './visuals'
 
 /* ---------------------------------------------------------------- content */
@@ -187,6 +187,7 @@ const STAGES: StageDef[] = [
         <AireviewCard className="lg:col-span-6" />
         <MnemoCard className="lg:col-span-3" />
         <DroneCard className="lg:col-span-3" />
+        <LlmCard className="lg:col-span-6" />
       </>
     ),
   },

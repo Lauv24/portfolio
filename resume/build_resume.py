@@ -15,7 +15,7 @@ HERE = Path(__file__).parent
 NAME = "Manav Gandhi"
 HEADLINE = "Data Analyst | Business Analyst | BI Developer | AI Engineer"
 CONTACT = [
-    ("Mumbai, India", None),
+    ("Mumbai, India (IST)", None),
     ("+91 8850297701", None),
     ("manavhdgandhi@gmail.com", "mailto:manavhdgandhi@gmail.com"),
     ("linkedin.com/in/manav-gandhi-083a96284", "https://www.linkedin.com/in/manav-gandhi-083a96284"),
@@ -26,8 +26,8 @@ CONTACT = [
 SUMMARY = (
     "AI-native Data Analyst and AI Engineer with 1.5+ years of experience in payments fraud analytics (NPCI) and SaaS "
     "operations (Lockated). Skilled in SQL, Python, statistical analysis, data interpretation and storytelling, "
-    "with hands-on experience in business analysis, data strategy and production LLM agents. Built 4 "
-    "open-source AI tools with published benchmarks."
+    "with hands-on experience in business analysis, data strategy and production LLM agents. Built 5 "
+    "open-source AI projects with published benchmarks."
 )
 
 EXPERIENCE = [
@@ -58,6 +58,8 @@ EXPERIENCE = [
 PROJECTS = [
     ("aireview", "AI code reviewer and GitHub Action", "Python, LLM APIs, SARIF", "github.com/Lauv24/aireview",
      "Built a tool that reviews git changes against team rules and suggests fixes, with fallback across LLM providers; caught 12/12 planted bugs and 5/5 cross-file bugs in a 14-change benchmark."),
+    ("LLM from scratch", "GPT transformer built by hand", "Python, PyTorch, CUDA", "github.com/Lauv24/llm-from-scratch",
+     "Implemented a BPE tokenizer and 3.4M-parameter GPT, trained on 61M tokens; RoPE/SwiGLU cut loss 2.9% vs GPT-2 style."),
     ("Spend Reconciliation", "AI data-quality pipeline", "Python, DuckDB SQL, LLMs, Streamlit", "spend-reconciliation.streamlit.app",
      "Automated column mapping, SQL reconciliation and anomaly detection, reaching 99.1% precision and 99.3% recall on 101,000 lines; processed 1,010,000 lines in 13 seconds and detected spend drift (PSI) in 24/24 cases."),
     ("Mnemo", "memory layer for LLM apps", "Python, Qdrant, SQLite, MCP, Streamlit", "mnemo-memory.streamlit.app",
@@ -71,7 +73,7 @@ SKILLS = [
     ("Business Intelligence", "Power BI, Tableau, Looker Studio, Apache Superset, data visualization, dashboard design, KPIs"),
     ("Business Analysis", "requirements gathering, metric definition, event taxonomy, wireframing, UAT, stakeholder management"),
     ("Soft Skills", "Communication, Problem Solving, Critical Thinking, Leadership, Teamwork, Collaboration, Time Management, Attention to Detail, Adaptability, Mentoring, Public Speaking"),
-    ("AI and Automation", "LLM agents, Claude API, prompt engineering, RAG, vector search, MCP, OCR, n8n, Apps Script"),
+    ("AI and Automation", "LLM agents, Claude API, PyTorch, deep learning, prompt engineering, RAG, vector search, MCP, OCR, n8n, Apps Script"),
     ("Data Engineering", "MySQL, MS SQL Server, Supabase, SQLite, ETL, REST APIs, JavaScript, Streamlit, Git, GitHub Actions"),
 ]
 
@@ -81,7 +83,7 @@ EDUCATION = [
 SCHOOL = "HSC, KJ Somaiya College of Science and Commerce (2020) | SSC, DAV Public School, Airoli (2018)"
 
 CERTS = "Data Analysis and Visualization (Accenture) | Power BI Simulation (PwC) | AWS Data Analytics (AICTE) | Career Essentials in Generative AI (Microsoft)"
-LEADERSHIP = "School Captain and College Captain | Football Team Captain at school and college | Ran a hands-on Claude AI workshop for colleagues at Lockated | Volunteer, Arham Yuva Seva Group (2 years)"
+LEADERSHIP = "School and College Captain | Football Team Captain at school and college | Volunteer, Arham Yuva Seva Group (2 years)"
 
 BLUE_HEX = "1F3F8F"
 
@@ -110,7 +112,7 @@ def build_pdf(path: Path, size: float) -> int:
     esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;")
     link = lambda t, u: f'<a href="{u}" color="#{BLUE_HEX}">{esc(t)}</a>'
 
-    doc = SimpleDocTemplate(str(path), pagesize=A4, leftMargin=12 * mm, rightMargin=12 * mm, topMargin=10 * mm, bottomMargin=9 * mm,
+    doc = SimpleDocTemplate(str(path), pagesize=A4, leftMargin=12 * mm, rightMargin=12 * mm, topMargin=9 * mm, bottomMargin=8 * mm,
                             title=f"{NAME} - Resume", author=NAME, subject=HEADLINE)
     W = A4[0] - 24 * mm
 
@@ -164,7 +166,7 @@ def build_docx(path: Path) -> None:
     sec = d.sections[0]
     sec.page_width, sec.page_height = Mm(210), Mm(297)
     sec.left_margin = sec.right_margin = Mm(12)
-    sec.top_margin, sec.bottom_margin = Mm(10), Mm(9)
+    sec.top_margin, sec.bottom_margin = Mm(9), Mm(8)
     usable = sec.page_width - sec.left_margin - sec.right_margin
 
     st = d.styles["Normal"]
