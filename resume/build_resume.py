@@ -16,7 +16,7 @@ NAME = "Manav Gandhi"
 HEADLINE = "Data Analyst | Business Analyst | BI Developer | AI Engineer"
 CONTACT = [
     ("Mumbai, India (IST)", None),
-    ("+91 8850297701", None),
+    ("+91-8850297701", None),
     ("manavhdgandhi@gmail.com", "mailto:manavhdgandhi@gmail.com"),
     ("linkedin.com/in/manav-gandhi-083a96284", "https://www.linkedin.com/in/manav-gandhi-083a96284"),
     ("github.com/Lauv24", "https://github.com/Lauv24"),
