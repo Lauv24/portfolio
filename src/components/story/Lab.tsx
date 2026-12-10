@@ -269,6 +269,40 @@ export function LlmCard({ className }: { className?: string }) {
   )
 }
 
+const RAG: Line[] = [
+  ['$ ask "insert a row, but do something else if it already exists?"', 'text-foreground'],
+  ['bm25 3.6 ms · bge-large 1.0 s · rrf fused, top 5 sent to the model', 'text-muted-foreground/60'],
+  [''],
+  ['Use INSERT ... ON CONFLICT. DO NOTHING skips the row; DO UPDATE', 'text-[#f472b6]'],
+  ['changes the existing one, using EXCLUDED for the new values [2][4]', 'text-[#f472b6]'],
+  [''],
+  ['nDCG@10 on 56 held-out questions', 'text-foreground'],
+  ['  keyword search (BM25)   0.618'],
+  ['  hybrid, BM25 + vectors  0.712   +0.094, p = 0.001', 'text-ok'],
+  ['  answers fully correct   82%     all 5 off-topic questions refused', 'text-ok'],
+]
+
+export function RagCard({ className }: { className?: string }) {
+  return (
+    <Card glow="#f472b6" className={className}>
+      <div className="grid gap-6 xl:grid-cols-[0.9fr_1.5fr]">
+        <div className="flex flex-col">
+          <Head
+            name="RAG from scratch"
+            tag="open source · search built by hand"
+            color="#f472b6"
+            line="Ask the pandas and PostgreSQL docs a question and get a cited answer. BM25, vector search and rank fusion written by hand, measured on 101 labelled questions with a test set scored once. Also answers questions about your own PDF, scanned pages included."
+          />
+          <Stats color="#f472b6" items={[['2,002', 'doc passages'], ['+0.094', 'nDCG@10 vs BM25'], ['82%', 'fully correct']]} />
+          <p className="relative mt-3 font-mono text-[11px] text-muted-foreground">BM25 · bge-large · RRF · LLM judge · OCR · runs on a laptop CPU</p>
+          <Links repo="https://github.com/Lauv24/rag-from-scratch" extra={['Results', 'https://github.com/Lauv24/rag-from-scratch/blob/main/results/FINAL.md']} />
+        </div>
+        <Terminal title="rag-from-scratch" lines={RAG} speed={130} className="self-start" />
+      </div>
+    </Card>
+  )
+}
+
 export function DroneCard({ className }: { className?: string }) {
   return (
     <Card glow="#ffb454" className={className}>
