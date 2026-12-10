@@ -26,7 +26,7 @@ CONTACT = [
 SUMMARY = (
     "AI-native Data Analyst and AI Engineer with 1.5+ years of experience in payments fraud analytics (NPCI) and SaaS "
     "operations (Lockated). Skilled in SQL, Python, statistical analysis, data interpretation and storytelling, "
-    "with hands-on experience in business analysis, data strategy and production LLM agents. Built 5 "
+    "with hands-on experience in business analysis, data strategy and production LLM agents. Built 6 "
     "open-source AI projects with published benchmarks."
 )
 
@@ -60,12 +60,14 @@ PROJECTS = [
      "Built a tool that reviews git changes against team rules and suggests fixes, with fallback across LLM providers; caught 12/12 planted bugs and 5/5 cross-file bugs in a 14-change benchmark."),
     ("LLM from scratch", "GPT transformer built by hand", "Python, PyTorch, CUDA", "github.com/Lauv24/llm-from-scratch",
      "Implemented a BPE tokenizer and 3.4M-parameter GPT, trained on 61M tokens; RoPE/SwiGLU cut loss 2.9% vs GPT-2 style."),
+    ("RAG from scratch", "cited Q&A over docs", "Python, BM25, embeddings, LLMs", "github.com/Lauv24/rag-from-scratch",
+     "Hand-wrote BM25, vector search and rank fusion; +0.094 nDCG@10 over keyword search (p = 0.001), 82% answers correct."),
     ("Spend Reconciliation", "AI data-quality pipeline", "Python, DuckDB SQL, LLMs, Streamlit", "spend-reconciliation.streamlit.app",
      "Automated column mapping, SQL reconciliation and anomaly detection, reaching 99.1% precision and 99.3% recall on 101,000 lines; processed 1,010,000 lines in 13 seconds and detected spend drift (PSI) in 24/24 cases."),
     ("Mnemo", "memory layer for LLM apps", "Python, Qdrant, SQLite, MCP, Streamlit", "mnemo-memory.streamlit.app",
-     "Designed a memory layer that recalls user facts across chats; passed 22/23 test scenarios (a basic baseline passed 11/22), doubled recall precision from 0.24 to 0.50 and shipped it as an MCP server."),
+     "Recalls user facts across chats; passed 22/23 scenarios (baseline 11/22), doubled recall precision to 0.50 as an MCP server."),
     ("Drone Security Analyst Agent", "vision AI agent", "Python, Gemini, YOLOv8", "github.com/Lauv24/drone-security-analyst-agent",
-     "Built an agent that fuses drone telemetry with video to log events, raise alerts and answer questions; verified with 42 automated tests and a 10,000-frame benchmark."),
+     "Fuses drone telemetry with video to log events, raise alerts and answer questions; 42 tests, 10,000-frame benchmark."),
 ]
 
 SKILLS = [
