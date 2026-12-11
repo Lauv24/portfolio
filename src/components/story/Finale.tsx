@@ -85,7 +85,7 @@ function Row({ icon, label, value, href, copy, onClick, i }: { icon: ReactNode; 
 
 export function Finale() {
   return (
-    <section className="relative overflow-hidden pt-24 sm:pt-32">
+    <section className="relative overflow-hidden pt-14 sm:pt-32">
       <Marquee />
       <div className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 sm:pt-28">
         <span id="contact" className="block scroll-mt-6" />

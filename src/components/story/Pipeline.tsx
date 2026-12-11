@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 
 import { cn } from '@/lib/utils'
 
@@ -9,6 +9,12 @@ import { AireviewCard, Card, DroneCard, LlmCard, MnemoCard, RagCard, SpendCard }
 import { AutomateViz, BuildViz, DetectViz, SpecViz } from './visuals'
 
 /* ---------------------------------------------------------------- content */
+
+/**
+ * One card in a Swipe row: on phones each card is most of the screen wide, with the next one peeking in.
+ * The fade-in waits for a card to be 20% on screen, which a peeking card never is, so on phones it is skipped.
+ */
+const SLIDE = 'max-sm:w-[86%] max-sm:shrink-0 max-sm:snap-start max-sm:!opacity-100 max-sm:![transform:none]'
 
 type Work = {
   tag: string
@@ -183,13 +189,13 @@ const STAGES: StageDef[] = [
       },
     ],
     extra: (
-      <>
-        <AireviewCard className="lg:col-span-6" />
-        <MnemoCard className="lg:col-span-3" />
-        <DroneCard className="lg:col-span-3" />
-        <LlmCard className="lg:col-span-6" />
-        <RagCard className="lg:col-span-6" />
-      </>
+      <Swipe label="5 open-source projects">
+        <AireviewCard className={cn('lg:col-span-6', SLIDE)} />
+        <MnemoCard className={cn('lg:col-span-3', SLIDE)} />
+        <DroneCard className={cn('lg:col-span-3', SLIDE)} />
+        <LlmCard className={cn('lg:col-span-6', SLIDE)} />
+        <RagCard className={cn('lg:col-span-6', SLIDE)} />
+      </Swipe>
     ),
   },
 ]
@@ -300,7 +306,30 @@ function Rail({ active, target }: { active: number; target: React.RefObject<HTML
 
 /* ---------------------------------------------------------------- stage */
 
+/** On phones, a row you swipe sideways instead of a long stack; from 640px up it is the usual grid. */
+function Swipe({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="grid gap-4 lg:col-span-6 lg:grid-cols-6">
+      <p className="flex items-center justify-between font-mono text-[11px] text-muted-foreground sm:hidden">
+        {label}
+        <span aria-hidden>swipe →</span>
+      </p>
+      <div
+        role="region"
+        aria-label={label}
+        className="grid gap-4 lg:col-span-6 lg:grid-cols-6 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:pb-3"
+      >
+        {children}
+      </div>
+    </div>
+  )
+}
+
 function WorkCard({ w, color }: { w: Work; color: string }) {
+  // on phones the bullet lists wait behind a button, so the page stays short
+  const [more, setMore] = useState(false)
+  const id = useId()
+  const hasMore = Boolean(w.points || w.fixed || w.open)
   return (
     <Card glow={color} className={w.span}>
       <p className="relative font-mono text-[11px] tracking-[0.2em] uppercase" style={{ color }}>
@@ -323,46 +352,62 @@ function WorkCard({ w, color }: { w: Work; color: string }) {
           ))}
         </dl>
       )}
-      {w.points && (
-        <ul className="relative mt-4 grid gap-2 text-sm text-muted-foreground">
-          {w.points.map((x) => (
-            <li key={x} className="flex gap-3">
-              <span className="mt-2.5 h-px w-3 shrink-0" style={{ background: color }} />
-              {x}
-            </li>
-          ))}
-        </ul>
+      {hasMore && (
+        <button
+          type="button"
+          aria-expanded={more}
+          aria-controls={id}
+          onClick={() => setMore((m) => !m)}
+          className="relative mt-4 inline-flex min-h-10 items-center gap-2 self-start rounded-full border border-white/15 px-4 text-sm text-muted-foreground transition-colors hover:text-foreground sm:hidden"
+        >
+          {more ? 'Hide details' : 'Show details'}
+          <span aria-hidden className={cn('transition-transform', more && 'rotate-180')}>
+            ↓
+          </span>
+        </button>
       )}
-      {(w.fixed || w.open) && (
-        <div className="relative mt-5 grid gap-4 text-sm sm:grid-cols-2">
-          {w.fixed && (
-            <div>
-              <b className="font-mono text-[11px] tracking-wider text-ok">FOUND AND FIXED</b>
-              <ul className="mt-2 grid gap-1.5 text-muted-foreground">
-                {w.fixed.map((x) => (
-                  <li key={x} className="flex gap-2">
-                    <span className="text-ok">✓</span>
-                    {x}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {w.open && (
-            <div>
-              <b className="font-mono text-[11px] tracking-wider text-warn">STILL OPEN</b>
-              <ul className="mt-2 grid gap-1.5 text-muted-foreground">
-                {w.open.map((x) => (
-                  <li key={x} className="flex gap-2">
-                    <span className="text-warn">○</span>
-                    {x}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      )}
+      <div id={id} className={cn('relative', !more && 'max-sm:hidden')}>
+        {w.points && (
+          <ul className="relative mt-4 grid gap-2 text-sm text-muted-foreground">
+            {w.points.map((x) => (
+              <li key={x} className="flex gap-3">
+                <span className="mt-2.5 h-px w-3 shrink-0" style={{ background: color }} />
+                {x}
+              </li>
+            ))}
+          </ul>
+        )}
+        {(w.fixed || w.open) && (
+          <div className="relative mt-5 grid gap-4 text-sm sm:grid-cols-2">
+            {w.fixed && (
+              <div>
+                <b className="font-mono text-[11px] tracking-wider text-ok">FOUND AND FIXED</b>
+                <ul className="mt-2 grid gap-1.5 text-muted-foreground">
+                  {w.fixed.map((x) => (
+                    <li key={x} className="flex gap-2">
+                      <span className="text-ok">✓</span>
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {w.open && (
+              <div>
+                <b className="font-mono text-[11px] tracking-wider text-warn">STILL OPEN</b>
+                <ul className="mt-2 grid gap-1.5 text-muted-foreground">
+                  {w.open.map((x) => (
+                    <li key={x} className="flex gap-2">
+                      <span className="text-warn">○</span>
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
       {w.tools && (
         <ul className="relative mt-auto flex flex-wrap gap-1.5 pt-5">
           {w.tools.map((t) => (
@@ -386,15 +431,15 @@ function Stage({ s, i }: { s: StageDef; i: number }) {
   }, [center, i, setActive])
 
   return (
-    <section ref={ref} className="relative py-20 sm:py-28">
+    <section ref={ref} className="relative py-12 sm:py-28">
       {/* the node where this stage sits on the rail */}
       <span
         aria-hidden
-        className="absolute top-[5.6rem] -left-[calc(1rem+5px)] size-[11px] rounded-full border-2 bg-background sm:top-[7.6rem] sm:-left-[calc(1.5rem+5px)] lg:-left-[calc(2rem+5px)]"
+        className="absolute top-[3.6rem] -left-[calc(1rem+5px)] size-[11px] rounded-full border-2 bg-background sm:top-[7.6rem] sm:-left-[calc(1.5rem+5px)] lg:-left-[calc(2rem+5px)]"
         style={{ borderColor: s.color }}
       />
       <span id={s.id} className="block scroll-mt-6" />
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-center">
+      <div className="grid gap-8 sm:gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-center">
         <div>
           <motion.p
             initial={{ opacity: 0, x: -12 }}
@@ -444,7 +489,7 @@ function Stage({ s, i }: { s: StageDef; i: number }) {
         </motion.div>
       </div>
 
-      <div className="mt-12 grid gap-4 lg:grid-cols-6">
+      <div className="mt-8 grid gap-4 sm:mt-12 lg:grid-cols-6">
         {s.work.map((w) => (
           <WorkCard key={w.title} w={w} color={s.color} />
         ))}

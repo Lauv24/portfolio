@@ -17,6 +17,9 @@ export function Terminal({ title, lines, speed = 110, className }: { title: stri
   const reduce = useReducedMotion()
   const [n, setN] = useState(0)
   const shown = reduce ? lines.length : n
+  // phones get a short preview of long logs, so a project card doesn't fill two screens
+  const long = lines.length > 6
+  const [all, setAll] = useState(false)
 
   useEffect(() => {
     if (!seen || reduce) return
@@ -32,7 +35,10 @@ export function Terminal({ title, lines, speed = 110, className }: { title: stri
         <span className="size-2.5 rounded-full bg-ok/70" />
         <span className="ml-2 font-mono text-[11px] text-muted-foreground">{title}</span>
       </div>
-      <pre className="overflow-x-auto p-3 font-mono text-[11px] leading-relaxed sm:text-xs" aria-label={lines.map((l) => l[0]).join('\n')}>
+      <pre
+        className={cn('overflow-x-auto p-3 font-mono text-[11px] leading-relaxed sm:text-xs', long && !all && 'max-sm:max-h-36 max-sm:overflow-hidden')}
+        aria-label={lines.map((l) => l[0]).join('\n')}
+      >
         {/* every line is laid out from the start (just invisible), so printing never changes the page height */}
         {lines.map(([t, c], i) => (
           <div key={i} className={cn('min-h-[1.2em] whitespace-pre-wrap break-words', c ?? 'text-muted-foreground', i >= shown && 'invisible')}>
@@ -43,6 +49,19 @@ export function Terminal({ title, lines, speed = 110, className }: { title: stri
           </div>
         ))}
       </pre>
+      {long && (
+        <button
+          type="button"
+          aria-expanded={all}
+          onClick={() => setAll((a) => !a)}
+          className={cn(
+            'flex min-h-10 w-full items-center justify-center border-t border-white/10 font-mono text-[11px] text-muted-foreground hover:text-foreground sm:hidden',
+            !all && 'relative -mt-px shadow-[0_-24px_24px_-4px_#07080a]',
+          )}
+        >
+          {all ? 'show less' : `show all ${lines.length} lines`}
+        </button>
+      )}
     </div>
   )
 }

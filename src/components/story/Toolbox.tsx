@@ -40,7 +40,7 @@ function Belt() {
     </span>
   )
   return (
-    <div ref={ref} aria-hidden className="relative mt-14 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+    <div ref={ref} aria-hidden className="relative mt-8 overflow-hidden sm:mt-14 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
       <div className="flex w-max animate-[marquee-x_60s_linear_infinite]" style={{ animationPlayState: live ? 'running' : 'paused' }}>
         {row}
         {row}
@@ -51,7 +51,7 @@ function Belt() {
 
 export function Toolbox() {
   return (
-    <section className="relative py-24 sm:py-32">
+    <section className="relative py-14 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <span id="toolbox" className="block scroll-mt-6" />
         <Kicker n="05">toolbox</Kicker>

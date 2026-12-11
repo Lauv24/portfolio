@@ -29,7 +29,7 @@ function Rule({ i, text, incident }: { i: number; text: string; incident: string
   const noteY = useTransform(scrollYProgress, [0.8, 1], [12, 0])
 
   return (
-    <li ref={ref} className="grid gap-4 border-t border-white/10 py-10 sm:py-14 lg:grid-cols-[6rem_1fr_20rem] lg:gap-10">
+    <li ref={ref} className="grid gap-4 border-t border-white/10 py-7 sm:py-14 lg:grid-cols-[6rem_1fr_20rem] lg:gap-10">
       <span className="font-mono text-sm text-lime">{String(i + 1).padStart(2, '0')}</span>
       <p className="font-display text-3xl leading-[1.08] font-semibold tracking-tight sm:text-5xl lg:text-6xl" aria-label={text}>
         {reduce
@@ -46,7 +46,7 @@ function Rule({ i, text, incident }: { i: number; text: string; incident: string
 
 export function Rules() {
   return (
-    <section className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32">
+    <section className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-32">
       <span id="rules" className="block scroll-mt-6" />
       <Kicker n="06">how I build</Kicker>
       <p className="mt-5 max-w-xl text-muted-foreground">Five rules. Each one exists because something broke without it.</p>

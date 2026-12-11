@@ -47,14 +47,14 @@ export function Journey() {
   const line = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
   return (
-    <section className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32">
+    <section className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-32">
       <span id="experience" className="block scroll-mt-6" />
       <Kicker n="07" color="#ff6b6b">
         experience
       </Kicker>
       <SplitTitle text="Payments at national scale, then everything at a SaaS." className="mt-5 max-w-4xl text-4xl leading-[1.05] sm:text-6xl" />
 
-      <ol ref={ref} className="relative mt-14 grid gap-14 pl-8 sm:pl-12">
+      <ol ref={ref} className="relative mt-8 grid gap-10 pl-8 sm:mt-14 sm:gap-14 sm:pl-12">
         <div aria-hidden className="absolute top-2 bottom-2 left-[7px] w-px bg-white/10 sm:left-[11px]" />
         <motion.div
           aria-hidden
