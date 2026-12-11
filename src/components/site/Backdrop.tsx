@@ -6,7 +6,7 @@ export function Backdrop() {
         className="absolute inset-0 opacity-[0.55]"
         style={{
           backgroundImage:
-            'linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px)',
+            'linear-gradient(color-mix(in srgb, var(--color-white) 4.5%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--color-white) 4.5%, transparent) 1px, transparent 1px)',
           backgroundSize: '64px 64px',
           maskImage: 'radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 80%)',
         }}

@@ -152,7 +152,7 @@ const MNEMO: Line[] = [
   ['  [ADD] Likes pasta', 'text-ok'],
   ['/new', 'text-muted-foreground/60'],
   ['you> What should I cook tonight?', 'text-foreground'],
-  ['  recalled: Likes pasta | Dislikes pizza | Name is Dave', 'text-[#a78bfa]'],
+  ['  recalled: Likes pasta | Dislikes pizza | Name is Dave', 'text-(--violet)'],
   ['bot> One-pot creamy tomato basil pasta...', 'text-lime'],
 ]
 
@@ -183,7 +183,7 @@ function Meters() {
           </div>
           <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/5">
             <motion.div
-              className="h-full origin-left rounded-full bg-gradient-to-r from-[#2dd4bf]/40 to-[#2dd4bf]"
+              className="h-full origin-left rounded-full bg-gradient-to-r from-(--teal)/40 to-(--teal)"
               style={{ width: `${v}%` }}
               variants={{ off: { scaleX: 0 }, on: { scaleX: 1, transition: { duration: 1.1, ease, delay: 0.1 + i * 0.12 } } }}
             />
@@ -196,11 +196,11 @@ function Meters() {
 
 export function AireviewCard({ className }: { className?: string }) {
   return (
-    <Card glow="#c6f432" className={className}>
+    <Card glow="var(--lime)" className={className}>
       <div className="grid gap-6 xl:grid-cols-[0.9fr_1.5fr]">
         <div className="flex flex-col">
-          <Head name="aireview" tag="open source · code review · v2.0.0" color="#c6f432" line="An AI reviewer for your diff, with team rules, --fix, a GitHub Action, and terminal, JSON, SARIF or HTML output. Zero dependencies." />
-          <Stats color="#c6f432" items={[['12/12', 'planted bugs caught'], ['5/5', 'cross-file bugs'], ['0', 'dependencies']]} />
+          <Head name="aireview" tag="open source · code review · v2.0.0" color="var(--lime)" line="An AI reviewer for your diff, with team rules, --fix, a GitHub Action, and terminal, JSON, SARIF or HTML output. Zero dependencies." />
+          <Stats color="var(--lime)" items={[['12/12', 'planted bugs caught'], ['5/5', 'cross-file bugs'], ['0', 'dependencies']]} />
           <Links repo="https://github.com/Lauv24/aireview" extra={['Live PR review', 'https://github.com/Lauv24/aireview/pull/2']} />
         </div>
         <Terminal title="~/shop" lines={AIREVIEW} speed={120} className="self-start" />
@@ -211,8 +211,8 @@ export function AireviewCard({ className }: { className?: string }) {
 
 export function SpendCard({ className }: { className?: string }) {
   return (
-    <Card glow="#2dd4bf" className={className}>
-      <Head name="Spend reconciliation" tag="open source · reconciliation" color="#2dd4bf" line="Drop in a price book and a purchase log, any column names. It maps the columns, checks the data in SQL, and flags overcharges, odd sizes, duplicates and drift." />
+    <Card glow="var(--teal)" className={className}>
+      <Head name="Spend reconciliation" tag="open source · reconciliation" color="var(--teal)" line="Drop in a price book and a purchase log, any column names. It maps the columns, checks the data in SQL, and flags overcharges, odd sizes, duplicates and drift." />
       <Meters />
       <p className="relative mt-4 font-mono text-[11px] text-muted-foreground">
         101,000 lines, 4,000 planted problems · 1,010,000 lines in 13 s · drift caught 24/24
@@ -224,10 +224,10 @@ export function SpendCard({ className }: { className?: string }) {
 
 export function MnemoCard({ className }: { className?: string }) {
   return (
-    <Card glow="#a78bfa" className={className}>
-      <Head name="Mnemo" tag="open source · memory for LLM apps" color="#a78bfa" line="Turns conversations into facts, updates them when you change your mind, and recalls them in a new chat. Ships an MCP server." />
+    <Card glow="var(--violet)" className={className}>
+      <Head name="Mnemo" tag="open source · memory for LLM apps" color="var(--violet)" line="Turns conversations into facts, updates them when you change your mind, and recalls them in a new chat. Ships an MCP server." />
       <Terminal title="mnemo chat" lines={MNEMO} speed={160} className="relative mt-5" />
-      <Stats color="#a78bfa" items={[['22/23', 'scenarios pass'], ['11/22', 'naive baseline'], ['0.24→0.50', 'recall precision']]} />
+      <Stats color="var(--violet)" items={[['22/23', 'scenarios pass'], ['11/22', 'naive baseline'], ['0.24→0.50', 'recall precision']]} />
       <Links repo="https://github.com/Lauv24/mnemo" live="https://mnemo-memory.streamlit.app" />
     </Card>
   )
@@ -305,10 +305,10 @@ export function RagCard({ className }: { className?: string }) {
 
 export function DroneCard({ className }: { className?: string }) {
   return (
-    <Card glow="#ffb454" className={className}>
-      <Head name="Drone analyst" tag="open source · vision + telemetry" color="#ffb454" line="An AI analyst for a docked security drone: fuses telemetry with video frames, logs what it sees and raises alerts." />
+    <Card glow="var(--amber)" className={className}>
+      <Head name="Drone analyst" tag="open source · vision + telemetry" color="var(--amber)" line="An AI analyst for a docked security drone: fuses telemetry with video frames, logs what it sees and raises alerts." />
       <Terminal title="patrol.log · simulated day" lines={DRONE} speed={420} className="relative mt-5" />
-      <Stats color="#ffb454" items={[['995', 'frames, one day'], ['~10k', 'frame benchmark'], ['42', 'tests']]} />
+      <Stats color="var(--amber)" items={[['995', 'frames, one day'], ['~10k', 'frame benchmark'], ['42', 'tests']]} />
       <p className="relative mt-3 font-mono text-[11px] text-muted-foreground">Gemini · CLIP / BLIP · YOLOv8n · offline fallbacks</p>
       <Links repo="https://github.com/Lauv24/drone-security-analyst-agent" />
     </Card>
