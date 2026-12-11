@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
 import { GithubIcon, LinkedinIcon } from '@/components/site/BrandIcons'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
+import { jumpTo } from '@/lib/jump'
 import { openResume } from '@/lib/resume'
 import { CONTACT } from '@/lib/site'
 import { cn } from '@/lib/utils'
@@ -13,7 +14,16 @@ export const openCommands = () => window.dispatchEvent(new Event(EVT))
 
 type Cmd = { id: string; group: string; label: string; hint?: string; keys: string; icon: ReactNode; run: () => void | string }
 
-const go = (id: string) => () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+// the open dialog locks page scrolling until its close animation ends, so wait for that first
+const go = (id: string) => () => {
+  const start = performance.now()
+  const wait = () => {
+    const locked = document.querySelector('[role="dialog"]') || getComputedStyle(document.body).overflow === 'hidden'
+    if (locked && performance.now() - start < 1500) requestAnimationFrame(wait)
+    else jumpTo(id)
+  }
+  requestAnimationFrame(wait)
+}
 const copy = (text: string, done: string) => () => {
   void navigator.clipboard?.writeText(text)
   return done
