@@ -49,7 +49,7 @@ function Row({ icon, label, value, href, copy, onClick, i }: { icon: ReactNode; 
         onClick={onClick}
         target={ext ? '_blank' : undefined}
         rel={ext ? 'noreferrer' : undefined}
-        className={`relative flex min-h-20 items-center gap-3 overflow-hidden px-2 py-5 sm:min-h-28 sm:gap-8 sm:px-4 ${copy ? 'pr-14 sm:pr-24' : ''}`}
+        className={`relative flex min-h-16 items-center gap-3 overflow-hidden px-2 py-4 sm:min-h-20 sm:gap-8 sm:px-4 ${copy ? 'pr-14 sm:pr-24' : ''}`}
       >
         {/* fill wipes in from the left on hover */}
         <span aria-hidden className="absolute inset-0 origin-left scale-x-0 bg-lime transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-x-100" />
@@ -59,7 +59,7 @@ function Row({ icon, label, value, href, copy, onClick, i }: { icon: ReactNode; 
         <span className="relative hidden w-32 shrink-0 font-mono text-xs tracking-wider text-muted-foreground uppercase transition-colors group-hover:text-background/70 sm:block">
           {label}
         </span>
-        <span className="relative min-w-0 flex-1 truncate font-display text-base font-semibold min-[400px]:text-lg transition-colors group-hover:text-background sm:text-4xl">
+        <span className="relative min-w-0 flex-1 truncate font-display text-base font-semibold min-[400px]:text-lg transition-colors group-hover:text-background sm:text-3xl">
           {value}
         </span>
         {!copy && <ArrowUpRight className="relative size-6 shrink-0 text-muted-foreground transition-all group-hover:rotate-45 group-hover:text-background sm:size-8" aria-hidden />}
@@ -85,9 +85,9 @@ function Row({ icon, label, value, href, copy, onClick, i }: { icon: ReactNode; 
 
 export function Finale() {
   return (
-    <section className="relative overflow-hidden pt-24 sm:pt-32">
+    <section className="relative overflow-hidden pt-14 sm:pt-20">
       <Marquee />
-      <div className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 sm:pt-28">
+      <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 sm:pt-16">
         <span id="contact" className="block scroll-mt-6" />
         <Kicker n="08">output: contact</Kicker>
         <motion.h2
@@ -95,7 +95,7 @@ export function Finale() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.8, ease }}
-          className="mt-5 max-w-4xl font-display text-5xl leading-[0.95] font-semibold tracking-tight text-balance sm:text-7xl lg:text-8xl"
+          className="mt-5 max-w-4xl font-display text-5xl leading-[0.95] font-semibold tracking-tight text-balance sm:text-7xl"
         >
           Got messy data? <span className="text-lime">Send it over.</span>
         </motion.h2>
@@ -103,7 +103,7 @@ export function Finale() {
           Open to analytics, BI and AI-automation roles. Based in Mumbai.
         </p>
 
-        <ul className="mt-12 border-t border-white/10">
+        <ul className="mt-8 border-t border-white/10">
           <Row i={0} icon={<Mail />} label="Email" value={CONTACT.email} href={`mailto:${CONTACT.email}`} copy={CONTACT.email} />
           <Row i={1} icon={<Phone />} label="Phone" value={CONTACT.phoneDisplay} href={`tel:${CONTACT.phone}`} copy={CONTACT.phone} />
           <Row i={2} icon={<LinkedinIcon />} label="LinkedIn" value="manav-gandhi" href={CONTACT.linkedin} />
@@ -117,7 +117,7 @@ export function Finale() {
 
 export function BigFooter() {
   return (
-    <footer className="relative overflow-hidden pt-20">
+    <footer className="relative overflow-hidden pt-10">
       <motion.p
         aria-hidden
         initial={{ y: '40%', opacity: 0 }}

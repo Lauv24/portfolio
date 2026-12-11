@@ -83,7 +83,7 @@ export function DataCube() {
     <section
       ref={section}
       aria-label="How scattered data becomes one source of truth (illustration)"
-      className={cn('relative', reduce ? 'h-auto py-24' : 'h-[300vh] md:h-[340vh]')}
+      className={cn('relative', reduce ? 'h-auto py-24' : 'h-[170vh] md:h-[190vh]')}
     >
       <div className={cn('overflow-hidden', reduce ? 'relative min-h-[80vh]' : 'sticky top-0 h-dvh')}>
         {/* the 3D scene */}

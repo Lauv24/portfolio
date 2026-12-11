@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
-import { Download, Menu, X } from 'lucide-react'
-import { useState } from 'react'
+import { Download, Menu, Search, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
 
 import { openCommands } from '@/components/site/CommandBar'
 import { Button } from '@/components/ui/button'
@@ -49,15 +49,7 @@ export function Nav() {
         </ul>
 
         <div className="ml-auto flex items-center gap-1.5 md:ml-0">
-          <button
-            type="button"
-            onClick={openCommands}
-            aria-label="Open command bar"
-            title="Command bar (/ or Ctrl+K)"
-            className="hidden h-10 items-center gap-2 rounded-xl border border-white/10 px-3 font-mono text-xs text-muted-foreground transition-colors hover:border-lime/40 hover:text-lime lg:inline-flex"
-          >
-            <kbd className="rounded border border-white/15 px-1.5 leading-5">/</kbd> jump
-          </button>
+          <JumpButton />
           <Button asChild variant="ghost" size="sm" className="hidden h-10 sm:inline-flex">
             <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" onClick={openResume}>
               <Download aria-hidden /> Resume
@@ -111,5 +103,90 @@ export function Nav() {
         )}
       </AnimatePresence>
     </header>
+  )
+}
+
+const HINT_KEY = 'mg-jump-hint-seen'
+
+/** The "Jump to /" button. On a first visit it pulses and a small note points at it, so people learn the shortcut exists. */
+function JumpButton() {
+  const [hint, setHint] = useState(false)
+  useEffect(() => {
+    if (localStorage.getItem(HINT_KEY) || !matchMedia('(min-width: 768px)').matches) return
+    const show = window.setTimeout(() => setHint(true), 2200)
+    const hide = window.setTimeout(() => done(), 2200 + 9000)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) done()
+    }
+    addEventListener('keydown', onKey)
+    return () => {
+      window.clearTimeout(show)
+      window.clearTimeout(hide)
+      removeEventListener('keydown', onKey)
+    }
+  }, [])
+  const done = () => {
+    localStorage.setItem(HINT_KEY, '1')
+    setHint(false)
+  }
+
+  return (
+    <div className="relative hidden md:block">
+      <button
+        type="button"
+        onClick={() => {
+          done()
+          openCommands()
+        }}
+        aria-label="Search and jump to any section (press /)"
+        title="Search and jump anywhere (/ or Ctrl+K)"
+        className={cn(
+          'relative inline-flex h-10 items-center gap-2 rounded-xl border px-3 text-xs transition-colors hover:border-lime/50 hover:text-lime',
+          hint ? 'border-lime/60 text-lime' : 'border-white/10 text-muted-foreground',
+        )}
+      >
+        {hint && <span aria-hidden className="absolute -inset-1 animate-ping rounded-2xl border border-lime/50 motion-reduce:hidden" />}
+        <Search className="size-3.5" aria-hidden /> Jump to <kbd className="rounded border border-white/15 px-1.5 font-mono leading-5">/</kbd>
+      </button>
+      <AnimatePresence>
+        {hint && (
+          <motion.div
+            role="status"
+            initial={{ opacity: 0, y: -6, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.96 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute top-full right-0 mt-3 w-72 rounded-2xl border border-lime/40 bg-background/95 p-4 text-left shadow-[0_20px_50px_-15px_rgb(0_0_0/0.9)] backdrop-blur-xl"
+          >
+            <span aria-hidden className="absolute -top-[6px] right-10 size-3 rotate-45 border-t border-l border-lime/40 bg-background" />
+            <p className="flex items-center gap-2 text-sm font-medium text-foreground">
+              <span className="inline-grid size-7 place-items-center rounded-lg border border-white/20 bg-white/5 font-mono text-sm text-lime shadow-[0_3px_0_rgba(255,255,255,.12)] motion-safe:animate-[keytap_1.4s_ease-in-out_infinite]">
+                /
+              </span>
+              Short on time? Jump straight there.
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              Press <b className="font-mono text-foreground">/</b> anytime, or click this button, to search my work, jump to a role, open a demo
+              or copy my email.
+            </p>
+            <div className="mt-3 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  done()
+                  openCommands()
+                }}
+                className="rounded-lg bg-lime px-3 py-1.5 text-xs font-semibold text-background"
+              >
+                Try it
+              </button>
+              <button type="button" onClick={done} className="rounded-lg px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground">
+                Got it
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   )
 }

@@ -47,14 +47,14 @@ export function Journey() {
   const line = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
   return (
-    <section className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32">
+    <section className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
       <span id="experience" className="block scroll-mt-6" />
       <Kicker n="07" color="#ff6b6b">
         experience
       </Kicker>
       <SplitTitle text="Payments at national scale, then everything at a SaaS." className="mt-5 max-w-4xl text-4xl leading-[1.05] sm:text-6xl" />
 
-      <ol ref={ref} className="relative mt-14 grid gap-14 pl-8 sm:pl-12">
+      <ol ref={ref} className="relative mt-10 grid gap-10 pl-8 sm:pl-12">
         <div aria-hidden className="absolute top-2 bottom-2 left-[7px] w-px bg-white/10 sm:left-[11px]" />
         <motion.div
           aria-hidden
@@ -81,7 +81,7 @@ export function Journey() {
             <div>
               <h3 className="font-display text-2xl font-semibold sm:text-3xl">{s.role}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{s.org}</p>
-              <ul className="mt-5 grid max-w-3xl gap-2.5 text-muted-foreground">
+              <ul className="mt-4 grid max-w-3xl gap-2 text-muted-foreground">
                 {s.points.map((p) => (
                   <li key={p} className="flex gap-3">
                     <span className="mt-2.5 h-px w-4 shrink-0" style={{ background: s.color }} />
@@ -90,7 +90,7 @@ export function Journey() {
                 ))}
               </ul>
               {s.tags && (
-                <ul className="mt-5 flex flex-wrap gap-1.5">
+                <ul className="mt-4 flex flex-wrap gap-1.5">
                   {s.tags.map((t) => (
                     <li key={t} className="rounded-md bg-white/5 px-2 py-1 font-mono text-[11px] text-muted-foreground">
                       {t}

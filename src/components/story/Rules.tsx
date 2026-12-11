@@ -23,20 +23,20 @@ function Word({ w, range, p }: { w: string; range: [number, number]; p: MotionVa
 function Rule({ i, text, incident }: { i: number; text: string; incident: string }) {
   const ref = useRef<HTMLLIElement>(null)
   const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.9', 'start 0.4'] })
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.95', 'start 0.6'] })
   const words = text.split(' ')
   const note = useTransform(scrollYProgress, [0.8, 1], [0, 1])
   const noteY = useTransform(scrollYProgress, [0.8, 1], [12, 0])
 
   return (
-    <li ref={ref} className="grid gap-4 border-t border-white/10 py-10 sm:py-14 lg:grid-cols-[6rem_1fr_20rem] lg:gap-10">
+    <li ref={ref} className="grid gap-3 border-t border-white/10 py-6 sm:py-8 lg:grid-cols-[4rem_1fr_22rem] lg:items-center lg:gap-10">
       <span className="font-mono text-sm text-lime">{String(i + 1).padStart(2, '0')}</span>
-      <p className="font-display text-3xl leading-[1.08] font-semibold tracking-tight sm:text-5xl lg:text-6xl" aria-label={text}>
+      <p className="font-display text-2xl leading-[1.1] font-semibold tracking-tight sm:text-4xl" aria-label={text}>
         {reduce
           ? text
           : words.map((w, k) => <Word key={k} w={w} p={scrollYProgress} range={[k / words.length, (k + 1) / words.length]} />)}
       </p>
-      <motion.p style={reduce ? undefined : { opacity: note, y: noteY }} className="self-end text-sm leading-relaxed text-muted-foreground">
+      <motion.p style={reduce ? undefined : { opacity: note, y: noteY }} className="text-sm leading-relaxed text-muted-foreground">
         <b className="mb-1 block font-mono text-[11px] tracking-wider text-warn">WHAT BROKE FIRST</b>
         {incident}
       </motion.p>
@@ -46,11 +46,11 @@ function Rule({ i, text, incident }: { i: number; text: string; incident: string
 
 export function Rules() {
   return (
-    <section className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32">
+    <section className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
       <span id="rules" className="block scroll-mt-6" />
       <Kicker n="06">how I build</Kicker>
       <p className="mt-5 max-w-xl text-muted-foreground">Five rules. Each one exists because something broke without it.</p>
-      <ol className="mt-10 border-b border-white/10">
+      <ol className="mt-8 border-b border-white/10">
         {RULES.map(([t, inc], i) => (
           <Rule key={t} i={i} text={t} incident={inc} />
         ))}

@@ -5,15 +5,17 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { GithubIcon, LinkedinIcon } from '@/components/site/BrandIcons'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { openResume } from '@/lib/resume'
+import { jumpTo } from '@/lib/jump'
 import { CONTACT } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 const EVT = 'mg:open-commands'
-export const openCommands = () => window.dispatchEvent(new Event(EVT))
+/** Open the command bar, optionally with a search already typed in. */
+export const openCommands = (query = '') => window.dispatchEvent(new CustomEvent(EVT, { detail: query }))
 
 type Cmd = { id: string; group: string; label: string; hint?: string; keys: string; icon: ReactNode; run: () => void | string }
 
-const go = (id: string) => () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+const go = (id: string) => () => jumpTo(id)
 const copy = (text: string, done: string) => () => {
   void navigator.clipboard?.writeText(text)
   return done
@@ -59,7 +61,11 @@ export function CommandBar() {
         setOpen(true)
       }
     }
-    const onEvt = () => setOpen(true)
+    const onEvt = (e: Event) => {
+      const q0 = (e as CustomEvent<string>).detail
+      if (typeof q0 === 'string' && q0) setQ(q0)
+      setOpen(true)
+    }
     window.addEventListener('keydown', onKey)
     window.addEventListener(EVT, onEvt)
     return () => {

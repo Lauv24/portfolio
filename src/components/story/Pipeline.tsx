@@ -1,5 +1,7 @@
-import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { AnimatePresence, motion, useInView } from 'motion/react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+
+import { announceStage, interceptHashLinks, isStage, onShowStage, STAGE_IDS } from '@/lib/jump'
 
 import { cn } from '@/lib/utils'
 
@@ -194,8 +196,6 @@ const STAGES: StageDef[] = [
 
 /* ---------------------------------------------------------------- rail */
 
-const Active = createContext<(i: number) => void>(() => {})
-
 function HeadIcon({ i }: { i: number }) {
   // a data point that changes form at each stage: rows, a spec, a chart, an agent
   const common = { width: 14, height: 14, viewBox: '0 0 14 14', fill: 'currentColor', 'aria-hidden': true }
@@ -231,67 +231,73 @@ function HeadIcon({ i }: { i: number }) {
   )
 }
 
-function Rail({ active, target }: { active: number; target: React.RefObject<HTMLDivElement | null> }) {
-  const reduce = useReducedMotion()
-  const [h, setH] = useState(0)
-  const [live, setLive] = useState(false)
-  const { scrollYProgress } = useScroll({ target, offset: ['start 0.5', 'end 0.5'] })
-  const p = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 })
-  const y = useTransform(p, (v) => v * h)
-  const inView = useInView(target, { margin: '0px' })
-  useEffect(() => setLive(inView && !reduce), [inView, reduce])
-
-  // measure the rail itself: the parent's ref is not attached yet when this child's layout effect runs
-  const self = useRef<HTMLDivElement>(null)
-  useLayoutEffect(() => {
-    const el = self.current
-    if (!el) return
-    const ro = new ResizeObserver(() => setH(el.offsetHeight))
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [])
-
+/** The pipe, laid flat: four stages you click through instead of scrolling past.
+ *  Nodes sit on the pipe; titles sit below it, so the line never runs through text. */
+function StageSwitcher({ active, onPick }: { active: number; onPick: (i: number) => void }) {
   const color = STAGES[active].color
   return (
-    <div ref={self} aria-hidden className="pointer-events-none absolute top-0 bottom-0 left-4 w-px sm:left-6 lg:left-8">
-      <div className="absolute inset-0 bg-white/10" />
-      <motion.div
-        className="absolute inset-0 origin-top"
-        style={{ scaleY: reduce ? 1 : p, background: 'linear-gradient(#2dd4bf, #a78bfa 35%, #ffb454 62%, #c6f432 88%)' }}
-      />
-      {/* data packets streaming down the pipe. Clipped, or their slide adds blank page below the footer */}
-      <div className="absolute inset-y-0 -left-1 w-[9px] overflow-hidden">
-        {[0, 1, 2, 3, 4].map((k) => (
-          <div
-            key={k}
-            className="absolute inset-0 animate-[travel_9s_linear_infinite]"
-            style={{ animationDelay: `${-k * 1.8}s`, animationPlayState: live ? 'running' : 'paused' }}
-          >
-            <span className="absolute left-[2px] size-[5px] rounded-full bg-white/50" />
-          </div>
-        ))}
-      </div>
-      {/* the head: follows your scroll and changes shape per stage */}
-      <motion.div style={{ y: reduce ? 0 : y }} className="absolute -top-4 -left-4">
-        <motion.div
-          animate={{ backgroundColor: color, boxShadow: `0 0 24px 6px ${color}66` }}
-          transition={{ duration: 0.5 }}
-          className="grid size-8 place-items-center rounded-full text-background"
-        >
-          <AnimatePresence mode="wait">
-            <motion.span
-              key={active}
-              initial={{ scale: 0, rotate: -90 }}
-              animate={{ scale: 1, rotate: 0 }}
-              exit={{ scale: 0, rotate: 90 }}
-              transition={{ duration: 0.25 }}
-              className="grid place-items-center"
+    <div className="sticky top-[4.75rem] z-20 -mx-2 rounded-2xl border border-white/10 bg-background/85 px-2 pt-3 pb-2.5 backdrop-blur-xl sm:mx-0 sm:px-4">
+      <div role="tablist" aria-label="Pipeline stages" className="relative grid grid-cols-4">
+        {/* the pipe: runs through the centres of the nodes (pt-0 + size-9 / 2 = 1.125rem), from the first node to the last */}
+        <div aria-hidden className="pointer-events-none absolute top-[1.125rem] right-[12.5%] left-[12.5%] h-[3px] -translate-y-1/2 rounded-full bg-white/[0.07]">
+          <motion.div
+            className="absolute inset-y-0 left-0 rounded-full"
+            initial={false}
+            animate={{ width: `${(active / 3) * 100}%` }}
+            transition={{ duration: 0.6, ease }}
+            style={{ background: 'linear-gradient(90deg, #2dd4bf, #a78bfa 35%, #ffb454 65%, #c6f432)', backgroundSize: '400% 100%' }}
+          />
+          {/* a data packet flowing down the pipe */}
+          <span className="absolute inset-0 overflow-hidden rounded-full">
+            <span className="absolute top-0 h-full w-10 animate-[packet_2.8s_linear_infinite] bg-gradient-to-r from-transparent via-white/70 to-transparent motion-reduce:hidden" />
+          </span>
+        </div>
+        {STAGES.map((s, i) => {
+          const on = i === active
+          const done = i < active
+          return (
+            <button
+              key={s.id}
+              role="tab"
+              aria-selected={on}
+              aria-controls="stage-panel"
+              onClick={() => onPick(i)}
+              className="group relative flex flex-col items-center gap-2 rounded-xl px-1 pb-1 text-center outline-none focus-visible:ring-2 focus-visible:ring-lime/60"
             >
-              <HeadIcon i={active} />
-            </motion.span>
-          </AnimatePresence>
-        </motion.div>
-      </motion.div>
+              <motion.span
+                initial={false}
+                animate={{
+                  backgroundColor: on ? s.color : '#121419',
+                  boxShadow: on ? `0 0 0 4px ${s.color}22, 0 0 24px 4px ${s.color}55` : '0 0 0 0 transparent',
+                  scale: on ? 1.08 : 1,
+                }}
+                transition={{ duration: 0.4 }}
+                className="relative z-10 grid size-9 shrink-0 place-items-center rounded-full border-2 transition-colors group-hover:border-current"
+                style={{ borderColor: on || done ? s.color : 'rgba(255,255,255,.16)', color: on ? '#0a0b0d' : s.color }}
+              >
+                <HeadIcon i={i} />
+              </motion.span>
+              <span className="leading-tight">
+                <span className="hidden font-mono text-[10px] tracking-[0.18em] sm:block" style={{ color: on ? s.color : 'var(--muted-foreground)' }}>
+                  STAGE {s.n}
+                </span>
+                <span
+                  className={cn(
+                    'block text-[11px] font-medium transition-colors sm:text-sm',
+                    on ? 'text-foreground' : 'text-muted-foreground group-hover:text-foreground',
+                  )}
+                >
+                  {s.role}
+                </span>
+              </span>
+            </button>
+          )
+        })}
+      </div>
+      <span className="sr-only" aria-live="polite">
+        Showing stage {active + 1} of 4: {STAGES[active].role}
+      </span>
+      <span aria-hidden className="pointer-events-none absolute inset-x-6 -bottom-px h-px" style={{ background: `linear-gradient(90deg, transparent, ${color}, transparent)` }} />
     </div>
   )
 }
@@ -374,24 +380,9 @@ function WorkCard({ w, color }: { w: Work; color: string }) {
   )
 }
 
-function Stage({ s, i }: { s: StageDef; i: number }) {
-  const setActive = useContext(Active)
-  const ref = useRef<HTMLElement>(null)
-  // "current" = the stage crossing the middle of the screen
-  const center = useInView(ref, { margin: '-50% 0px -50% 0px' })
-  useEffect(() => {
-    if (center) setActive(i)
-  }, [center, i, setActive])
-
+function Stage({ s }: { s: StageDef }) {
   return (
-    <section ref={ref} className="relative py-20 sm:py-28">
-      {/* the node where this stage sits on the rail */}
-      <span
-        aria-hidden
-        className="absolute top-[5.6rem] -left-[calc(1rem+5px)] size-[11px] rounded-full border-2 bg-background sm:top-[7.6rem] sm:-left-[calc(1.5rem+5px)] lg:-left-[calc(2rem+5px)]"
-        style={{ borderColor: s.color }}
-      />
-      <span id={s.id} className="block scroll-mt-6" />
+    <section className="relative pt-10 pb-6 sm:pt-14">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-center">
         <div>
           <motion.p
@@ -456,8 +447,27 @@ function Stage({ s, i }: { s: StageDef; i: number }) {
 
 export function Pipeline() {
   const ref = useRef<HTMLDivElement>(null)
+  const top = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
   const inPipe = useInView(ref, { margin: '-30% 0px -30% 0px' })
+
+  useEffect(() => onShowStage(setActive), [])
+  useEffect(() => interceptHashLinks(), [])
+  useEffect(() => announceStage(active), [active])
+  // a shared link like /#bi opens on that stage
+  useEffect(() => {
+    const id = location.hash.slice(1)
+    if (isStage(id)) {
+      setActive(STAGE_IDS.indexOf(id))
+      requestAnimationFrame(() => document.getElementById('stages')?.scrollIntoView({ block: 'start' }))
+    }
+  }, [])
+
+  const pick = (i: number, scroll = false) => {
+    setActive(i)
+    if (scroll) top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+  const next = active < STAGES.length - 1 ? STAGES[active + 1] : null
 
   return (
     <div id="pipeline" className="relative mx-auto max-w-7xl px-4 pt-16 sm:px-6">
@@ -472,30 +482,56 @@ export function Pipeline() {
             'radial-gradient(60% 50% at 85% 20%, color-mix(in srgb, currentColor 11%, transparent), transparent 70%), radial-gradient(50% 45% at 5% 90%, color-mix(in srgb, currentColor 7%, transparent), transparent 70%)',
         }}
       />
-      <div className="pl-8 sm:pl-12 lg:pl-16">
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase"
-        >
-          the pipeline · raw → running
-        </motion.p>
-        <SplitTitle text="Four stages. Four roles. One person." className="mt-4 max-w-4xl text-4xl leading-[1.05] sm:text-6xl" />
-        <p className="mt-5 max-w-xl text-muted-foreground">
-          Most teams hand data between an analyst, a business analyst, a BI developer and an engineer. Follow one dot down the page:
-          I do each stage, and I have the work to show for it.
-        </p>
-      </div>
+      <motion.p
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        className="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase"
+      >
+        the pipeline · raw → running
+      </motion.p>
+      <SplitTitle text="Four stages. Four roles. One person." className="mt-4 max-w-4xl text-4xl leading-[1.05] sm:text-6xl" />
+      <p className="mt-5 max-w-xl text-muted-foreground">
+        Most teams hand data between an analyst, a business analyst, a BI developer and an engineer. I do each stage, and I have the
+        work to show for it. Pick a stage.
+      </p>
 
       <div ref={ref} className="relative mt-10">
-        <Rail active={active} target={ref} />
-        <div className={cn('pl-8 sm:pl-12 lg:pl-16')}>
-          <Active.Provider value={setActive}>
-            {STAGES.map((s, i) => (
-              <Stage key={s.id} s={s} i={i} />
-            ))}
-          </Active.Provider>
+        {/* anchors for /#analyst, /#ba, /#bi and /#ai */}
+        <div id="stages" ref={top} className="scroll-mt-24">
+          {STAGES.map((s) => (
+            <span key={s.id} id={s.id} className="block scroll-mt-24" />
+          ))}
+        </div>
+        <StageSwitcher active={active} onPick={(i) => pick(i)} />
+        <div id="stage-panel" role="tabpanel">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={active}
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -40 }}
+              transition={{ duration: 0.35, ease }}
+            >
+              <Stage s={STAGES[active]} />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+        <div className="flex justify-end pb-10">
+          {next ? (
+            <button
+              type="button"
+              onClick={() => pick(active + 1, true)}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-sm transition-colors hover:bg-white/5"
+              style={{ borderColor: next.color + '66', color: next.color }}
+            >
+              Next stage: {next.role} <span aria-hidden>→</span>
+            </button>
+          ) : (
+            <a href="#toolbox" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-5 text-sm text-muted-foreground transition-colors hover:text-foreground">
+              That is all four. See the toolbox <span aria-hidden>↓</span>
+            </a>
+          )}
         </div>
       </div>
     </div>

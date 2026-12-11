@@ -6,6 +6,7 @@ import { Backdrop } from '@/components/site/Backdrop'
 import { Nav } from '@/components/site/Nav'
 import { CommandBar } from '@/components/site/CommandBar'
 import { ResumeDialog } from '@/components/site/ResumeDialog'
+import { SectionRail } from '@/components/site/SectionRail'
 import { BigFooter, Finale } from '@/components/story/Finale'
 import { Journey } from '@/components/story/Journey'
 import { Pipeline } from '@/components/story/Pipeline'
@@ -35,6 +36,7 @@ function App() {
       <BigFooter />
       <ResumeDialog />
       <CommandBar />
+      <SectionRail />
     </MotionConfig>
   )
 }

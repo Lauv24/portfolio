@@ -9,6 +9,7 @@ import { BorderBeam } from '@/components/ui/border-beam'
 import { NumberTicker } from '@/components/ui/number-ticker'
 import { ShimmerLink } from '@/components/ui/shimmer-link'
 import { Spotlight } from '@/components/ui/spotlight'
+import { jumpTo, STAGE_IDS } from '@/lib/jump'
 import { openResume } from '@/lib/resume'
 import { RESUME_URL } from '@/lib/site'
 
@@ -101,16 +102,20 @@ function RoleLine() {
   return (
     <ul className="mt-6 flex flex-wrap gap-2" aria-label="Roles">
       {ROLES.map(([r, c], i) => (
-        <li
-          key={r}
-          className="relative rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors duration-500 sm:text-sm"
-          style={{
-            borderColor: on === i ? c : 'rgba(255,255,255,.12)',
-            color: on === i ? c : 'var(--muted-foreground)',
-            background: on === i ? c + '14' : 'transparent',
-          }}
-        >
-          {r}
+        <li key={r}>
+          <button
+            type="button"
+            onClick={() => jumpTo(STAGE_IDS[i])}
+            title={`Jump to ${r}`}
+            className="relative inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors duration-500 hover:!border-current hover:!text-current sm:text-sm"
+            style={{
+              borderColor: on === i ? c : 'rgba(255,255,255,.12)',
+              color: on === i ? c : 'var(--muted-foreground)',
+              background: on === i ? c + '14' : 'transparent',
+            }}
+          >
+            {r} <span aria-hidden className="opacity-60">↘</span>
+          </button>
         </li>
       ))}
     </ul>
