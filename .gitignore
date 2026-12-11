@@ -28,3 +28,6 @@ dist-ssr
 .env.*
 __pycache__/
 .vercel
+
+# Design mockups and backups (local only)
+mockups/
