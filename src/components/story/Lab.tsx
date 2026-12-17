@@ -322,6 +322,40 @@ export function RagCard({ className }: { className?: string }) {
   )
 }
 
+const ORDERS: Line[] = [
+  ['$ ask "What was our total revenue in 2017?"', 'text-foreground'],
+  ['one SELECT · read-only · definition used: revenue', 'text-muted-foreground/60'],
+  ['₹11,80,65,460   item prices on delivered orders, no freight', 'text-[#ff8a6b]'],
+  [''],
+  ['$ ask "What was our profit in 2017?"', 'text-foreground'],
+  ['Not answered: the database holds no cost figures', 'text-warn'],
+  [''],
+  ['confident wrong answers, out of 160 in the final test', 'text-foreground'],
+  ['  table and column names only   20'],
+  ['  with business definitions      3   −10.6 points, 95% CI 4.4 to 17.5', 'text-ok'],
+]
+
+export function OrdersCard({ className }: { className?: string }) {
+  return (
+    <Card glow="#ff8a6b" className={className}>
+      <div className="grid gap-6 xl:grid-cols-[0.9fr_1.5fr]">
+        <div className="flex flex-col">
+          <Head
+            name="Ask the Orders"
+            tag="open source · text-to-SQL"
+            color="#ff8a6b"
+            line="Ask a shop's database a question in plain English and get the number, the SQL and the business definitions behind it. It asks when a question is unclear and says so when the data can't answer. Tested on 80 held-out questions with two models."
+          />
+          <Stats color="#ff8a6b" items={[['20→3', 'confident wrong, of 160'], ['97%', 'correct answers'], ['99,441', 'real orders']]} />
+          <p className="relative mt-3 font-mono text-[11px] text-muted-foreground">Python · DuckDB · sqlglot · Qwen 4 + Gemini</p>
+          <Links repo="https://github.com/Lauv24/text-to-sql" extra={['Results', 'https://github.com/Lauv24/text-to-sql/blob/main/results/FINAL.md']} />
+        </div>
+        <Terminal title="ask-the-orders" lines={ORDERS} speed={130} className="self-start" />
+      </div>
+    </Card>
+  )
+}
+
 export function DroneCard({ className }: { className?: string }) {
   return (
     <Card glow="#ffb454" className={className}>
