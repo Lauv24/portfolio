@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 
 import { CountUp } from './fx'
 import { ease, SplitTitle } from './kit'
-import { AireviewCard, Card, DroneCard, LlmCard, MnemoCard, RagCard, SpendCard } from './Lab'
+import { AireviewCard, Card, DroneCard, LlmCard, MnemoCard, OrdersCard, RagCard, SpendCard } from './Lab'
 import { AutomateViz, BuildViz, DetectViz, SpecViz } from './visuals'
 
 /* ---------------------------------------------------------------- content */
@@ -189,12 +189,13 @@ const STAGES: StageDef[] = [
       },
     ],
     extra: (
-      <Swipe label="5 open-source projects">
+      <Swipe label="6 open-source projects">
         <AireviewCard className={cn('lg:col-span-6', SLIDE)} />
         <MnemoCard className={cn('lg:col-span-3', SLIDE)} />
         <DroneCard className={cn('lg:col-span-3', SLIDE)} />
         <LlmCard className={cn('lg:col-span-6', SLIDE)} />
         <RagCard className={cn('lg:col-span-6', SLIDE)} />
+        <OrdersCard className={cn('lg:col-span-6', SLIDE)} />
       </Swipe>
     ),
   },
