@@ -16,7 +16,7 @@ export function TiltCard({ children, className, max = 8 }: { children: ReactNode
   const glareY = useTransform(sy, (v) => `${v * 100}%`)
   const glare = useTransform(
     [glareX, glareY],
-    ([x, y]) => `radial-gradient(420px circle at ${x} ${y}, rgb(255 255 255 / 0.18), transparent 55%)`,
+    ([x, y]) => `radial-gradient(420px circle at ${x} ${y}, var(--glare), transparent 55%)`,
   )
 
   const onMove = (e: PointerEvent<HTMLDivElement>) => {

@@ -1,11 +1,12 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
-import { Download, Menu, Search, X } from 'lucide-react'
+import { Download, Menu, Moon, Search, Sun, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import { openCommands } from '@/components/site/CommandBar'
 import { Button } from '@/components/ui/button'
 import { openResume } from '@/lib/resume'
 import { RESUME_URL, SECTIONS } from '@/lib/site'
+import { getTheme, onTheme, toggleTheme, type Theme } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 
 export function Nav() {
@@ -50,6 +51,7 @@ export function Nav() {
 
         <div className="ml-auto flex items-center gap-1.5 md:ml-0">
           <JumpButton />
+          <ThemeToggle />
           <Button asChild variant="ghost" size="sm" className="hidden h-10 sm:inline-flex">
             <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" onClick={openResume}>
               <Download aria-hidden /> Resume
@@ -196,5 +198,37 @@ function JumpButton() {
         )}
       </AnimatePresence>
     </div>
+  )
+}
+
+/** Sun / moon switch. Shows the theme you would switch to. */
+function ThemeToggle() {
+  const [theme, setThemeState] = useState<Theme>(getTheme)
+  useEffect(() => onTheme(setThemeState), [])
+  const next = theme === 'dark' ? 'light' : 'dark'
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        const r = e.currentTarget.getBoundingClientRect()
+        toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 })
+      }}
+      aria-label={`Switch to ${next} theme`}
+      title={`Switch to ${next} theme`}
+      className="relative grid size-10 place-items-center overflow-hidden rounded-xl border border-white/10 text-muted-foreground transition-colors hover:border-lime/50 hover:text-lime"
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={theme}
+          initial={{ y: 14, rotate: -90, opacity: 0 }}
+          animate={{ y: 0, rotate: 0, opacity: 1 }}
+          exit={{ y: -14, rotate: 90, opacity: 0 }}
+          transition={{ duration: 0.25 }}
+          className="grid place-items-center"
+        >
+          {theme === 'dark' ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
+        </motion.span>
+      </AnimatePresence>
+    </button>
   )
 }
