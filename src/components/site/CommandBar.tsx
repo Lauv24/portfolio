@@ -50,6 +50,7 @@ const CMDS: Cmd[] = [
   { id: 'mnemo', group: 'Live demos', label: 'Mnemo', hint: 'memory for LLM apps', keys: 'mnemo demo memory', icon: <ExternalLink />, run: open('https://mnemo-memory.streamlit.app') },
   { id: 'spend', group: 'Live demos', label: 'Spend reconciliation', hint: 'streamlit', keys: 'spend reconciliation demo', icon: <ExternalLink />, run: open('https://spend-reconciliation.streamlit.app') },
   { id: 'aireview', group: 'Live demos', label: 'aireview on a real PR', keys: 'aireview review pr demo', icon: <ExternalLink />, run: open('https://github.com/Lauv24/aireview/pull/2') },
+  { id: 'orders', group: 'Live demos', label: 'Ask the Orders', hint: 'questions to SQL', keys: 'ask orders sql text demo', icon: <ExternalLink />, run: open('https://ask-the-orders.vercel.app') },
 ]
 
 export function CommandBar() {

@@ -348,7 +348,7 @@ export function OrdersCard({ className }: { className?: string }) {
           />
           <Stats color="#ff8a6b" items={[['20→3', 'confident wrong, of 160'], ['97%', 'correct answers'], ['99,441', 'real orders']]} />
           <p className="relative mt-3 font-mono text-[11px] text-muted-foreground">Python · DuckDB · sqlglot · Qwen 4 + Gemini</p>
-          <Links repo="https://github.com/Lauv24/text-to-sql" extra={['Results', 'https://github.com/Lauv24/text-to-sql/blob/main/results/FINAL.md']} />
+          <Links repo="https://github.com/Lauv24/text-to-sql" live="https://ask-the-orders.vercel.app" extra={['Results', 'https://github.com/Lauv24/text-to-sql/blob/main/results/FINAL.md']} />
         </div>
         <Terminal title="ask-the-orders" lines={ORDERS} speed={130} className="self-start" />
       </div>
