@@ -35,7 +35,7 @@ export function AutomateViz() {
     <div ref={ref} className="grid h-full grid-cols-[1fr_1.4fr] gap-3 font-mono text-[11px]">
       <div className="relative overflow-hidden rounded-xl border border-white/10 bg-black/40">
         <span className="absolute top-2 left-3 text-muted-foreground">inbox</span>
-        <div className="absolute inset-x-0 top-1/2 h-px bg-[#2dd4bf] shadow-[0_0_18px_4px_rgba(45,212,191,.5)]" />
+        <div className="absolute inset-x-0 top-1/2 h-px bg-(--teal) shadow-[0_0_18px_4px_rgba(45,212,191,.5)]" />
         <AnimatePresence mode="popLayout">
           <motion.div
             key={t}
@@ -80,7 +80,7 @@ export function AutomateViz() {
                 transition={{ duration: 0.6 }}
                 className="grid grid-cols-[1fr_1fr_auto] gap-2 border-b border-white/5 py-1.5"
               >
-                <span className="text-[#2dd4bf]">{d.id}</span>
+                <span className="text-(--teal)">{d.id}</span>
                 <span className="truncate text-muted-foreground">{d.who}</span>
                 <span>{d.amt}</span>
               </motion.li>
@@ -233,7 +233,7 @@ export function SpecViz() {
         transition={{ duration: 0.6, ease }}
         className="rounded-xl border border-white/15 bg-panel-2 p-2.5 text-muted-foreground sm:p-3"
       >
-        <span className="text-[10px] tracking-wider text-[#a78bfa] uppercase">the ask</span>
+        <span className="text-[10px] tracking-wider text-(--violet) uppercase">the ask</span>
         <p className="mt-1 font-sans text-xs leading-snug text-foreground sm:mt-2 sm:text-sm">"Can we see how much people use the app?"</p>
       </motion.div>
       <div className="relative rounded-xl border border-white/10 bg-black/40 p-3">
@@ -258,7 +258,7 @@ export function SpecViz() {
             <li key={k} className="grid grid-cols-[3.5rem_1fr] gap-2 border-b border-white/5 pb-1.5">
               <span className="text-muted-foreground">{k}</span>
               <motion.span
-                className="truncate text-[#a78bfa]"
+                className="truncate text-(--violet)"
                 animate={{ opacity: i < filled ? 1 : 0, x: i < filled ? 0 : -8 }}
                 transition={{ duration: 0.4, ease }}
               >
