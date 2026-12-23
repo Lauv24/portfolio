@@ -26,7 +26,7 @@ CONTACT = [
 SUMMARY = (
     "AI-native Data Analyst and AI Engineer with 1.5+ years of experience in payments fraud analytics (NPCI) and SaaS "
     "operations (Lockated). Skilled in SQL, Python, statistical analysis, data interpretation and storytelling, "
-    "with hands-on experience in business analysis, data strategy and production LLM agents. Built 6 "
+    "with hands-on experience in business analysis, data strategy and production LLM agents. Built 7 "
     "open-source AI projects with published benchmarks."
 )
 
@@ -57,13 +57,15 @@ EXPERIENCE = [
 
 PROJECTS = [
     ("aireview", "AI code reviewer and GitHub Action", "Python, LLM APIs, SARIF", "github.com/Lauv24/aireview",
-     "Built a tool that reviews git changes against team rules and suggests fixes, with fallback across LLM providers; caught 12/12 planted bugs and 5/5 cross-file bugs in a 14-change benchmark."),
+     "Built a reviewer that checks git diffs against team rules, with LLM fallback; caught 12/12 planted and 5/5 cross-file bugs."),
     ("LLM from scratch", "GPT transformer built by hand", "Python, PyTorch, CUDA", "github.com/Lauv24/llm-from-scratch",
      "Implemented a BPE tokenizer and 3.4M-parameter GPT, trained on 61M tokens; RoPE/SwiGLU cut loss 2.9% vs GPT-2 style."),
     ("RAG from scratch", "cited Q&A over docs", "Python, BM25, embeddings, LLMs", "github.com/Lauv24/rag-from-scratch",
      "Hand-wrote BM25, vector search and rank fusion; +0.094 nDCG@10 over keyword search (p = 0.001), 82% answers correct."),
+    ("Ask the Orders", "text-to-SQL over e-commerce data", "Python, DuckDB SQL, sqlglot, LLMs", "ask-the-orders.vercel.app",
+     "Turned plain-English questions into checked SQL; business definitions cut confident wrong answers from 20/160 to 3/160."),
     ("Spend Reconciliation", "AI data-quality pipeline", "Python, DuckDB SQL, LLMs, Streamlit", "spend-reconciliation.streamlit.app",
-     "Automated column mapping, SQL reconciliation and anomaly detection, reaching 99.1% precision and 99.3% recall on 101,000 lines; processed 1,010,000 lines in 13 seconds and detected spend drift (PSI) in 24/24 cases."),
+     "Automated column mapping, SQL reconciliation and anomaly detection: 99.1% precision, 99.3% recall; 1,010,000 lines in 13 s."),
     ("Mnemo", "memory layer for LLM apps", "Python, Qdrant, SQLite, MCP, Streamlit", "mnemo-memory.streamlit.app",
      "Recalls user facts across chats; passed 22/23 scenarios (baseline 11/22), doubled recall precision to 0.50 as an MCP server."),
     ("Drone Security Analyst Agent", "vision AI agent", "Python, Gemini, YOLOv8", "github.com/Lauv24/drone-security-analyst-agent",
@@ -106,7 +108,7 @@ def build_pdf(path: Path, size: float) -> int:
     h1 = ParagraphStyle("h1", fontName="Helvetica-Bold", fontSize=21, leading=23)
     head = ParagraphStyle("hl", fontName="Helvetica-Bold", fontSize=10.5, leading=13, textColor=blue)
     contact = ParagraphStyle("c", parent=body, fontSize=size - 0.6, leading=lead)
-    h2 = ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=10.3, leading=12, textColor=blue, spaceBefore=5)
+    h2 = ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=10.3, leading=12, textColor=blue, spaceBefore=4)
     role = ParagraphStyle("r", parent=body, fontName="Helvetica-Bold", fontSize=size + 0.5, leading=lead + 0.5)
     right = ParagraphStyle("rr", parent=role, alignment=TA_RIGHT)
     org = ParagraphStyle("o", parent=body, fontName="Helvetica-Oblique")
@@ -139,7 +141,7 @@ def build_pdf(path: Path, size: float) -> int:
     s += section("Projects")
     for i, (name, what, stack, url, text) in enumerate(PROJECTS):
         if i:
-            s.append(Spacer(1, 2))
+            s.append(Spacer(1, 1))
         s.append(Paragraph(f"<b>{esc(name)}</b>: {esc(what)} | {esc(stack)} | {link(url, 'https://' + url)}", body))
         s.append(Paragraph(esc(text), bullet, bulletText="•"))
     s += section("Skills")
