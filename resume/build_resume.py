@@ -24,10 +24,9 @@ CONTACT = [
 ]
 
 SUMMARY = (
-    "AI-native Data Analyst and AI Engineer with 1.5+ years of experience in payments fraud analytics (NPCI) and SaaS "
-    "operations (Lockated). Skilled in SQL, Python, statistical analysis, data interpretation and storytelling, "
-    "with hands-on experience in business analysis, data strategy and production LLM agents. Built 7 "
-    "open-source AI projects with published benchmarks."
+    "Data Analyst with nearly 2 years of experience in payments fraud analytics (NPCI) and SaaS operations (Lockated). "
+    "Designed 30+ usage dashboards, delivered 9 operational dashboards and built 2 AI agents that read purchase orders and invoices. "
+    "Works mainly with SQL, Python, BI tools and the Claude API."
 )
 
 EXPERIENCE = [
@@ -36,12 +35,13 @@ EXPERIENCE = [
         "dates": "Feb 2026 - Present",
         "org": "Lockated / GoPhygital Innovations, Mumbai | Analytics, BI and Automation",
         "bullets": [
-            (None, "Led data strategy and requirements for 14+ dashboards across a 15-product SaaS suite, defining metrics, event taxonomy, instrumentation logic and wireframes, and taking each build through UAT to production."),
-            (None, "Built 9 operational dashboards (200+ hours of work, the most on a 5-analyst team) and Looker Studio revenue dashboards tracking INR 144M in active purchase orders across 30+ clients."),
-            (None, "Developed 2 LLM document agents (PO intake, expense invoices) that turn scanned PDFs from Gmail and Zimbra into validated records for 2 entities, with duplicate blocking and prompt-injection protection."),
-            (None, "Engineered a production CRM from scratch (Apps Script REST API, proposal engine, PDF automation) with a self-service report builder, charts created from plain-English questions and a Claude API workflow that emails clients."),
-            (None, "Automated invoicing with 7 triggers across 2 entities (de-duplication, expired-PO recovery, reminders, TAT tracking) and merged 3 production databases into one Billing Master table refreshed every 15 minutes."),
-            (None, "Ran a hands-on Claude AI workshop for colleagues new to AI and mentored teammates on dashboards and reporting."),
+            (None, "Designed 30+ usage dashboards across a 15-product SaaS suite, the first product-specific dashboards at the company: defined every metric and event (event taxonomy), and wrote the tracking logic and wireframes for the developers."),
+            (None, "Delivered 9 operational dashboards, the most on a 5-analyst team, from development to testing (UAT) and production."),
+            (None, "Created Looker Studio revenue dashboards that track active purchase orders, billing risk and expiry for 30+ clients."),
+            (None, "Built 2 AI document agents that turn emailed PDFs (purchase orders, expense invoices) into checked records, with guardrails against duplicates and prompt injection."),
+            (None, "Merged 3 production databases into one billing table refreshed every 15 minutes, and automated invoicing for 2 entities: duplicate removal, expired purchase order recovery, reminders and delay tracking."),
+            (None, "Developed a production CRM in Google Apps Script with a REST API, proposals, PDF automation, a self-service report builder (charts, pivots, KPIs, plain-English questions) and a Claude API workflow that emails clients."),
+            (None, "Ran a hands-on Claude AI workshop for colleagues and mentored teammates on dashboards and reporting."),
         ],
     },
     {
@@ -49,36 +49,41 @@ EXPERIENCE = [
         "dates": "Dec 2024 - Dec 2025",
         "org": "National Payments Corporation of India (NPCI), Mumbai | Paid Internship",
         "bullets": [
-            (None, "Applied statistical analysis and data mining to 1.5-2 million daily UPI, RuPay and IMPS transactions; engineered behavioural profiling features that reduced fraud false positives by double-digit percentages."),
-            (None, "Deployed 3 enterprise Apache Superset dashboards (RuPay and UPI 360, Fraud vs Non-Fraud, Model Performance) and automated reporting, cutting manual effort by 40%."),
+            (None, "Analysed 1.5-2 million UPI, RuPay and IMPS transactions a day to find fraud patterns, seasonal trends and anomalies."),
+            (None, "Wrote complex SQL queries to detect fraud rings, mule accounts and high-velocity suspicious transactions."),
+            (None, "Engineered account profiling features (velocity, recency, counterparty diversity, transaction flow) and graph features that link accounts in fraud clusters, to improve fraud detection models and reduce false positives."),
+            (None, "Deployed 3 Apache Superset dashboards for leadership and fraud teams (RuPay and UPI 360, Fraud vs Non-Fraud, Model Performance), and added Population Stability Index (PSI) checks to model monitoring to flag data drift early."),
+            (None, "Automated regular reporting and worked with data engineers on ETL pipelines and with the Fraud Risk and Investigation team."),
         ],
     },
 ]
 
+PROJECT_NOTE = "Personal projects, built with AI coding tools. The code is public on GitHub."
 PROJECTS = [
+    ("Ask the Orders", "ask e-commerce data in plain English", "Python, DuckDB SQL, sqlglot, LLMs", "ask-the-orders.vercel.app",
+     "Turns questions into checked SQL; written business definitions cut confident wrong answers from 20 of 160 to 3 of 160."),
+    ("Spend Reconciliation", "checks bills", "Python, DuckDB SQL (CTEs, window functions), LLMs", "spend-reconciliation.streamlit.app",
+     "Finds billing mistakes with 99.1% precision and 99.3% recall on test data; checks 1,010,000 lines in 13 seconds."),
+    ("RAG from scratch", "answers with sources", "Python, BM25, embeddings, LLMs", "github.com/Lauv24/rag-from-scratch",
+     "Combines keyword and vector search: +0.094 nDCG@10 over keyword search alone (p = 0.001), 82% of answers correct."),
     ("aireview", "AI code reviewer and GitHub Action", "Python, LLM APIs, SARIF", "github.com/Lauv24/aireview",
-     "Built a reviewer that checks git diffs against team rules, with LLM fallback; caught 12/12 planted and 5/5 cross-file bugs."),
-    ("LLM from scratch", "GPT transformer built by hand", "Python, PyTorch, CUDA", "github.com/Lauv24/llm-from-scratch",
-     "Implemented a BPE tokenizer and 3.4M-parameter GPT, trained on 61M tokens; RoPE/SwiGLU cut loss 2.9% vs GPT-2 style."),
-    ("RAG from scratch", "cited Q&A over docs", "Python, BM25, embeddings, LLMs", "github.com/Lauv24/rag-from-scratch",
-     "Hand-wrote BM25, vector search and rank fusion; +0.094 nDCG@10 over keyword search (p = 0.001), 82% answers correct."),
-    ("Ask the Orders", "text-to-SQL over e-commerce data", "Python, DuckDB SQL, sqlglot, LLMs", "ask-the-orders.vercel.app",
-     "Turned plain-English questions into checked SQL; business definitions cut confident wrong answers from 20/160 to 3/160."),
-    ("Spend Reconciliation", "AI data-quality pipeline", "Python, DuckDB SQL, LLMs, Streamlit", "spend-reconciliation.streamlit.app",
-     "Automated column mapping, SQL reconciliation and anomaly detection: 99.1% precision, 99.3% recall; 1,010,000 lines in 13 s."),
+     "Checks code changes against team rules; caught 12 of 12 planted bugs and 5 of 5 cross-file bugs."),
     ("Mnemo", "memory layer for LLM apps", "Python, Qdrant, SQLite, MCP, Streamlit", "mnemo-memory.streamlit.app",
-     "Recalls user facts across chats; passed 22/23 scenarios (baseline 11/22), doubled recall precision to 0.50 as an MCP server."),
-    ("Drone Security Analyst Agent", "vision AI agent", "Python, Gemini, YOLOv8", "github.com/Lauv24/drone-security-analyst-agent",
-     "Fuses drone telemetry with video to log events, raise alerts and answer questions; 42 tests, 10,000-frame benchmark."),
+     "Recalls user facts across chats; passed 22 of 23 test scenarios (baseline 11 of 22) and runs as an MCP server."),
+]
+
+MORE = [
+    ("LLM from scratch", "3.4M-parameter GPT, PyTorch", "github.com/Lauv24/llm-from-scratch"),
+    ("Drone Security Agent", "LangChain, LangGraph, Gemini, YOLOv8", "github.com/Lauv24/drone-security-analyst-agent"),
 ]
 
 SKILLS = [
-    ("Data Analysis", "SQL, Python, Pandas, Excel, Google Workspace, statistical analysis, data mining, anomaly detection"),
-    ("Business Intelligence", "Power BI, Tableau, Looker Studio, Apache Superset, data visualization, dashboard design, KPIs"),
-    ("Business Analysis", "requirements gathering, metric definition, event taxonomy, wireframing, UAT, stakeholder management"),
-    ("Soft Skills", "Communication, Problem Solving, Critical Thinking, Leadership, Teamwork, Collaboration, Time Management, Attention to Detail, Adaptability, Mentoring, Public Speaking"),
-    ("AI and Automation", "LLM agents, Claude API, PyTorch, deep learning, prompt engineering, RAG, vector search, MCP, OCR, n8n, Apps Script"),
-    ("Data Engineering", "MySQL, MS SQL Server, Supabase, SQLite, ETL, REST APIs, JavaScript, Streamlit, Git, GitHub Actions"),
+    ("Data Analysis", "SQL, Python, Pandas, Excel, Google Sheets, Google Workspace, statistical analysis, exploratory data analysis (EDA), data cleaning, data validation, data quality, data mining, anomaly detection, feature engineering, machine learning"),
+    ("Business Intelligence", "Power BI, Tableau, Looker Studio, Apache Superset, Chart.js, data visualization, dashboard design, KPIs"),
+    ("Business Analysis", "requirements gathering, documentation, event taxonomy, wireframing, UAT, stakeholder management"),
+    ("AI and Automation", "LLM agents, tool calling, Claude API, prompt engineering, RAG, vector search, LLM evaluation, guardrails, MCP, OCR, PyTorch, deep learning, n8n, Google Apps Script"),
+    ("Data Engineering", "MySQL, SQL Server, Supabase, SQLite, data modelling, ETL, REST APIs, JavaScript, Git, GitHub Actions"),
+    ("Soft Skills", "communication, teamwork, leadership, mentoring, problem solving, critical thinking, collaboration"),
 ]
 
 EDUCATION = [
@@ -86,7 +91,7 @@ EDUCATION = [
 ]
 SCHOOL = "HSC, KJ Somaiya College of Science and Commerce (2020) | SSC, DAV Public School, Airoli (2018)"
 
-CERTS = "Data Analysis and Visualization (Accenture) | Power BI Simulation (PwC) | AWS Data Analytics (AICTE) | Career Essentials in Generative AI (Microsoft)"
+CERTS = "Data Analysis and Visualization (Accenture) | Power BI Simulation (PwC) | AWS Data Analytics (AICTE) | Career Essentials in Generative AI (Microsoft) | Machine Learning and Deep Learning (Udemy)"
 LEADERSHIP = "School and College Captain | Football Team Captain at school and college | Volunteer, Arham Yuva Seva Group (2 years)"
 
 BLUE_HEX = "1F3F8F"
@@ -118,7 +123,7 @@ def build_pdf(path: Path, size: float) -> int:
 
     doc = SimpleDocTemplate(str(path), pagesize=A4, leftMargin=12 * mm, rightMargin=12 * mm, topMargin=9 * mm, bottomMargin=8 * mm,
                             title=f"{NAME} - Resume", author=NAME, subject=HEADLINE)
-    W = A4[0] - 24 * mm
+    W = A4[0] - 24 * mm - 12  # the page frame keeps 6pt free on each side
 
     def section(t):
         return [Paragraph(t.upper(), h2), HRFlowable(width="100%", thickness=0.8, color=HexColor("#9AA6C4"), spaceBefore=1, spaceAfter=2)]
@@ -138,12 +143,13 @@ def build_pdf(path: Path, size: float) -> int:
         s += [row(esc(job["title"]), esc(job["dates"]), 0 if i == 0 else 4), Paragraph(esc(job["org"]), org)]
         for lead_in, text in job["bullets"]:
             s.append(Paragraph((f"<b>{esc(lead_in)}</b> " if lead_in else "") + esc(text), bullet, bulletText="•"))
-    s += section("Projects")
+    s += section("Projects") + [Paragraph(esc(PROJECT_NOTE), org)]
     for i, (name, what, stack, url, text) in enumerate(PROJECTS):
         if i:
             s.append(Spacer(1, 1))
         s.append(Paragraph(f"<b>{esc(name)}</b>: {esc(what)} | {esc(stack)} | {link(url, 'https://' + url)}", body))
         s.append(Paragraph(esc(text), bullet, bulletText="•"))
+    s.append(Paragraph("<b>Also built:</b> " + " | ".join(f"{link(name, 'https://' + url)} ({esc(what)})" for name, what, url in MORE), body))
     s += section("Skills")
     s += [Paragraph(f"<b>{esc(k)}:</b> {esc(v)}", body) for k, v in SKILLS]
     s += section("Education")
@@ -256,12 +262,20 @@ def build_docx(path: Path) -> None:
         for lead_in, text in job["bullets"]:
             bullet(lead_in, text)
     heading("Projects")
+    run(para(), PROJECT_NOTE, italic=True)
     for i, (name, what, stack, url, text) in enumerate(PROJECTS):
-        p = para(2 if i else 0)
+        p = para(2)
         run(p, name, bold=True)
         run(p, f": {what} | {stack} | ")
         hyperlink(p, url, "https://" + url)
         bullet(None, text)
+    p = para(2)
+    run(p, "Also built: ", bold=True)
+    for i, (name, what, url) in enumerate(MORE):
+        if i:
+            run(p, " | ")
+        hyperlink(p, name, "https://" + url)
+        run(p, f" ({what})")
     heading("Skills")
     for k, v in SKILLS:
         p = para()

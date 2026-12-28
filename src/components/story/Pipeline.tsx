@@ -62,8 +62,8 @@ const STAGES: StageDef[] = [
         line: 'Catching more fraud usually means flagging more genuine customers. The job was to move that trade-off.',
         points: [
           'Analysed daily UPI, RuPay and IMPS transactions.',
-          'Engineered behavioural profiling features that cut false positives by double-digit percentages.',
-          'Automated the reporting, cutting manual effort by 40%.',
+          'Engineered account profiling and graph features to improve fraud detection and reduce false positives.',
+          'Automated the regular reporting.',
         ],
         tools: ['SQL', 'Python', 'Apache Superset'],
         span: 'lg:col-span-3',
@@ -80,7 +80,7 @@ const STAGES: StageDef[] = [
     line: 'Turn a vague ask into a spec a developer can build without guessing.',
     stats: [
       ['15', 'products in the suite I specify for'],
-      ['14+', 'dashboards specified from scratch'],
+      ['30+', 'usage dashboards designed from scratch'],
       ['UAT', 'every dashboard tested before production'],
     ],
     viz: <SpecViz />,
@@ -140,7 +140,7 @@ const STAGES: StageDef[] = [
         tag: 'NPCI · enterprise',
         title: 'Three fraud dashboards',
         line: 'RuPay and UPI 360 Analytics, Fraud vs Non-Fraud, and Model Performance.',
-        stats: [['3', 'dashboards'], ['−40%', 'manual reporting']],
+        stats: [['3', 'dashboards'], ['1.5–2M', 'transactions a day']],
         tools: ['Apache Superset', 'SQL'],
         span: 'lg:col-span-2',
       },
