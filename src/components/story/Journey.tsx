@@ -12,7 +12,7 @@ const STOPS: Stop[] = [
     org: 'Lockated / GoPhygital Innovations · Mumbai',
     color: '#c6f432',
     points: [
-      'Own analytics for a 15-product suite: metrics, events, instrumentation and chart specs. 14+ dashboards specified.',
+      'Own analytics for a 15-product suite: metrics, events, instrumentation and chart specs. 30+ usage dashboards designed.',
       'Largest individual build load on a 5-analyst team: 9 dashboards to production, about 200+ hours.',
       'Built the finance automation, a CRM from zero, a self-service Report Studio and a Claude-API email workflow.',
       'Ran an internal Claude workshop for beginners.',
@@ -26,8 +26,8 @@ const STOPS: Stop[] = [
     color: '#ff6b6b',
     points: [
       'Analysed 1.5 to 2 million UPI, RuPay and IMPS transactions a day.',
-      'Behavioural profiling features cut false positives by double-digit percentages.',
-      'Three enterprise dashboards on Apache Superset; automated reporting saved 40% of manual effort.',
+      'Built account profiling and graph features to improve fraud detection and reduce false positives.',
+      'Three enterprise dashboards on Apache Superset, plus automated regular reporting.',
     ],
     tags: ['Apache Superset', 'SQL', 'Python'],
   },
