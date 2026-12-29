@@ -38,7 +38,7 @@ EXPERIENCE = [
      "org": "Lockated / GoPhygital Innovations, Mumbai | Data, BI and Automation",
      "bullets": [
          (None, "Designed 30+ usage dashboards across 15 products, from requirements to metric and event definitions."),
-         (None, "Took 9 operational dashboards from testing (UAT) to live, and built revenue dashboards for 30+ clients."),
+         (None, "Took 9 operational dashboards from testing (UAT) to live, and built internal revenue dashboards."),
          (None, "Merged 3 production databases into one billing table that refreshes every 15 minutes."),
          (None, "Built an internal CRM, and 2 AI agents that turn emailed purchase orders and invoices into checked records."),
      ]},
