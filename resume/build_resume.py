@@ -72,7 +72,7 @@ SKILLS = [
     ("Business Intelligence", "Power BI, Tableau, Looker Studio, Apache Superset, dashboard design, KPIs, metrics, reporting, data visualization"),
     ("Data Engineering", "PySpark, Databricks, Delta Lake, ETL, data pipelines, data modelling, feature engineering, MySQL, SQL Server, REST APIs, Git, CI/CD"),
     ("AI and Automation", "agentic AI, LLM agents, Claude API, Gemini API, LangChain, LangGraph, tool calling, structured output, prompt engineering, RAG, embeddings, vector search, AI evaluation, prompt injection checks, MCP, machine learning, PyTorch, n8n, Claude Code"),
-    ("Working with People", "requirements gathering, wireframes, stakeholder management, collaboration, documentation, UAT, communication, problem-solving"),
+    ("Working with People", "leadership, teamwork, collaboration, clear communication, problem-solving, mentoring, process improvement, requirements gathering, stakeholder management, wireframes, documentation, UAT"),
 ]
 
 EDUCATION = [("Bachelor's degree (B.E.), Computer Science (Honors: Cyber Security)", "A.P. Shah Institute of Technology, Mumbai University | Aug 2024 | CGPA 8.40", "")]
