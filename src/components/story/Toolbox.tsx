@@ -5,22 +5,22 @@ import { ease, Kicker, SplitTitle, useLive } from './kit'
 const GROUPS: { role: string; color: string; tools: string[] }[] = [
   {
     role: 'Data Analyst',
-    color: '#2dd4bf',
+    color: 'var(--teal)',
     tools: ['SQL', 'Python', 'Excel', 'Google Sheets', 'Behavioural features', 'Fraud analytics', 'Drift checks (PSI)', 'Reconciliation'],
   },
   {
     role: 'Business Analyst',
-    color: '#a78bfa',
+    color: 'var(--violet)',
     tools: ['Metric definitions', 'Event taxonomy', 'Instrumentation specs', 'Wireframing', 'UAT', 'Developer handoff', 'Workshops'],
   },
   {
     role: 'BI Developer',
-    color: '#ffb454',
+    color: 'var(--amber)',
     tools: ['Power BI', 'Looker Studio', 'Apache Superset', 'Chart.js', 'Pivot & KPI design', 'MySQL', 'Supabase'],
   },
   {
     role: 'AI Engineer',
-    color: '#c6f432',
+    color: 'var(--lime)',
     tools: ['Claude API', 'Gemini', 'LLM extraction', 'OCR', 'MCP', 'Apps Script', 'REST APIs', 'AWS SES', 'Streamlit', 'GitHub Actions'],
   },
 ]

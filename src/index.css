@@ -121,7 +121,61 @@
   --chart-4: #a78bfa;
   --chart-5: #4ade80;
   --radius: 0.75rem;
+  --glare: rgb(255 255 255 / 0.18);
+  --teal: #2dd4bf;
+  --violet: #a78bfa;
+  --amber: #ffb454;
+  --coral: #ff6b6b;
   color-scheme: dark;
+}
+
+/* Light theme: same layout, warm paper ground, deeper lime so it reads on white.
+   Swapping white and black means every "white/10" border or "black/30" overlay flips with the theme. */
+html.light {
+  --background: #f5f6f1;
+  --foreground: #101215;
+  --panel: #ffffff;
+  --panel-2: #eef0e9;
+  --card: #ffffff;
+  --card-foreground: #101215;
+  --popover: #ffffff;
+  --popover-foreground: #101215;
+  --lime: #4f7a00;
+  --lime-soft: rgb(79 122 0 / 0.1);
+  --primary: #4f7a00;
+  --primary-foreground: #ffffff;
+  --secondary: #eceee7;
+  --secondary-foreground: #101215;
+  --muted: #eceee7;
+  --muted-foreground: #565d69;
+  --accent: #e5e8df;
+  --accent-foreground: #101215;
+  --destructive: #d92d2d;
+  --ok: #15803d;
+  --warn: #b45309;
+  --bad: #d92d2d;
+  --border: rgb(16 18 21 / 0.1);
+  --input: rgb(16 18 21 / 0.14);
+  --ring: #4f7a00;
+  --chart-1: #4f7a00;
+  --chart-2: #0284c7;
+  --chart-3: #c2410c;
+  --chart-4: #7c3aed;
+  --chart-5: #15803d;
+  --color-white: #101215;
+  --color-black: #ffffff;
+  --glare: rgb(255 255 255 / 0.6);
+  --teal: #0f766e;
+  --violet: #6d28d9;
+  --amber: #b45309;
+  --coral: #c92a2a;
+  color-scheme: light;
+}
+/* theme switch: the browser snapshots the page and the new theme grows out of the button as a circle (see lib/theme.ts) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @layer base {
@@ -139,7 +193,7 @@
   }
   ::selection {
     background: var(--lime);
-    color: #0a0b0d;
+    color: var(--background);
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
