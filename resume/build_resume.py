@@ -68,10 +68,10 @@ PROJECTS = [
 MORE = [("RAG from scratch", "answers with sources", "github.com/Lauv24/rag-from-scratch"), ("Mnemo", "memory for AI apps", "mnemo-memory.streamlit.app"), ("LLM from scratch", "PyTorch", "github.com/Lauv24/llm-from-scratch")]
 
 SKILLS = [
-    ("Data Analysis", "SQL (CTEs, window functions), Python, Pandas, Excel (macros, VBA, pivot tables), Google Sheets, statistical analysis, exploratory data analysis (EDA), data cleaning, data validation, data quality, anomaly detection"),
+    ("Data Analysis", "SQL (CTEs, window functions), Python, Pandas, Excel (macros, VBA, pivot tables, XLOOKUP, Power Query, conditional formatting), Google Sheets, statistical analysis, exploratory data analysis (EDA), data cleaning, data validation, data quality, anomaly detection"),
     ("Business Intelligence", "Power BI, Tableau, Looker Studio, Apache Superset, dashboard design, KPIs, metrics, reporting, data visualization"),
     ("Data Engineering", "PySpark, Databricks, Delta Lake, ETL, data pipelines, data modelling, feature engineering, MySQL, SQL Server, REST APIs, Git, CI/CD"),
-    ("AI and Automation", "agentic AI, LLM agents, Claude API, Gemini API, LangChain, LangGraph, tool calling, structured output, prompt engineering, RAG, embeddings, vector search, AI evaluation, prompt injection checks, MCP, machine learning, PyTorch, n8n, Claude Code"),
+    ("AI and Automation", "agentic AI, LLM agents, Claude API, Gemini API, LangChain, LangGraph, tool calling, structured output, prompt engineering, RAG, embeddings, vector search, AI evaluation, prompt injection checks, MCP, machine learning, PyTorch, n8n, Claude Code, ChatGPT"),
     ("Working with People", "leadership, teamwork, collaboration, clear communication, problem-solving, mentoring, process improvement, requirements gathering, stakeholder management, wireframes, documentation, UAT"),
 ]
 
